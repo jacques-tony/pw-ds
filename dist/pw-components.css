@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.118.5 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.119.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -2797,6 +2797,11 @@ html[data-ds="v2"] body .gsim pw-widget-chat[static] .pwct-foot:not(:is([data-pw
 html[data-ds="v2"] body .gsim pw-widget-chat[static] .pwct-log:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){padding-left:12px!important;padding-right:12px!important}
 html[data-ds="v2"] body .gsim.classic pw-hud[docked] pw-card.pwhd-shell:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a)>.pwc-content{padding:4px 12px!important}
 html[data-ds="v2"] body .gsim pw-widget-chat[static] .pwbg-head>.pwbg-acts:not(:has(pw-button:not([hidden]):not([data-a="collapse"]):not([data-a="lock"]))):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){display:none!important}
+html[data-ds="v2"] body pw-widget-options pw-card.pwop-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){margin-top:-2px!important}
+html[data-ds="v2"] body pw-widget-options .pwop-nav:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){margin-top:calc(var(--pw-space-6) * -1 + 2px)!important}
+html[data-ds="v2"] body pw-widget-options pw-button.pwop-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){top:-37px!important;right:16px!important}
+html[data-ds="v2"] body pw-widget-options .pwop-ttl .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){margin-left:-2px!important;position:relative;top:-1px}
+html[data-ds="v2"] body pw-widget-options .pwop-ttl .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b){gap:12px!important}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none!important}
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}

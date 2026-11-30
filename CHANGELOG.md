@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.119.0
+- Opções (v2): header no padrão dos widgets (ícone a 16px, título a 44px, fechar centralizado a 16px da borda) e sem a linha dupla do divisor.
+- Opções › Interface: "Painéis esquerdos" e novo "Painéis direitos" (1 ou 2, padrão 1) só aparecem no modo clássico.
+- Modo clássico: com 2 painéis de um lado aparece um segundo painel; o painel inferior (bate-papo + HUD acoplada) estreita junto. Ao voltar para 1, os widgets do 2º painel vão para o 1º.
+
 ## 0.118.5
 - Bate-papo fixo (modo clássico): padding lateral de 12px no header, mensagens e rodapé (antes 16px); o botão de próximo canal encosta nos 12px.
 - HUD acoplada: padding lateral de 12px (4px em cima e embaixo). Valor do HP e seta esquerda alinham com o ícone do bate-papo; botão de esconder atalhos e seta direita alinham com o próximo canal.
