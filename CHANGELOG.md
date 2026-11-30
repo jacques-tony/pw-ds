@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.124.1
+- Opacidade padrão das interfaces: 90% → 95% (100% ao aproximar o mouse).
+
 ## 0.124.0
 - pw-widget-spells `compact`: agora mantém o tamanho e mostra só mover, menu e assistente de combo (esconde as magias).
 - pw-widget-spells `integrated` + item "Integrar à HUD inferior / Separar da HUD inferior" no menu: a barra entra na HUD inferior, centralizada abaixo das hotkeys e do HP/XP, sem fundo próprio e sem alça; a HUD (`pw-hud[spells]`) reserva o espaço. Funciona nos perfis completo e reduzido e no modo clássico. Evento `integrate`.
