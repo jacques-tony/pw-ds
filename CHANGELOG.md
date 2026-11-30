@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.120.1
+- Opacidade: removido o slider "Todas as interfaces"; as interfaces ficam em 90% por padrão (100% ao aproximar o mouse). Sliders de interface (base, painéis laterais, minimapa, chat, HUD) agora têm mínimo de 60%.
+
 ## 0.120.0
 - Tokens v2: corpo dos painéis/widgets com o azul do site — `--v2-panel-top:#0A2352` → `--v2-panel-bot:#071C41` (`--v2-panel:#09204A`). Headers (`--v2-strip`) sem mudança.
 
