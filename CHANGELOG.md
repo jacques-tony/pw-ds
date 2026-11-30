@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.118.4
+- HUD acoplada (modo clássico): linha de cima toda centralizada na vertical (barras, Lv. e botões), barras de HP/XP finas (6px) com o valor ao lado, 12px entre as barras e os botões da direita, espaçamentos de 12px na horizontal e 4px entre as linhas.
+
 ## 0.118.3
 - Modo clássico (HUD acoplada): barras de HP/XP mais finas (8px), padding de 4px em todos os lados e divisor de volta antes do botão de esconder atalhos.
 
