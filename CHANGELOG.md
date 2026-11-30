@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.126.4
+- HUD acoplada (perfil completo): botões de atalho e de perfil/esconder atalhos sempre a 12px das bordas, inclusive com as hotkeys escondidas e ao trocar de perfil.
+
 ## 0.126.3
 - HUD acoplada (modo clássico, perfil completo): com as hotkeys escondidas o avatar fica no centro (antes ia 420px para a direita).
 
