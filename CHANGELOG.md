@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.120.0
+- Tokens v2: corpo dos painéis/widgets com o azul do site — `--v2-panel-top:#0A2352` → `--v2-panel-bot:#071C41` (`--v2-panel:#09204A`). Headers (`--v2-strip`) sem mudança.
+
 ## 0.119.0
 - Opções (v2): header no padrão dos widgets (ícone a 16px, título a 44px, fechar centralizado a 16px da borda) e sem a linha dupla do divisor.
 - Opções › Interface: "Painéis esquerdos" e novo "Painéis direitos" (1 ou 2, padrão 1) só aparecem no modo clássico.
