@@ -3072,6 +3072,20 @@ html[data-ds="v2"] body pw-widget-options .pwop-nav:not(:is([data-pw-theme="mewt
 html[data-ds="v2"] body pw-widget-options pw-button.pwop-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){top:-37px!important;right:16px!important}
 html[data-ds="v2"] body pw-widget-options .pwop-ttl .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){margin-left:-2px!important;position:relative;top:-1px}
 html[data-ds="v2"] body pw-widget-options .pwop-ttl .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b){gap:12px!important}
+html[data-ds="v2"] body pw-widget-pokemon .pwpk-balls:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a),html[data-ds="v2"] body pw-widget-pokemon .pwpk-cd:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a),html[data-ds="v2"] body pw-widget-pokemon .pwpk-hp .pwp-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){display:none!important}
+html[data-ds="v2"] body pw-widget-pokemon .pwpk-top:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){display:flex!important;align-items:center!important;gap:12px!important;padding:0!important;margin:0!important}
+html[data-ds="v2"] body pw-widget-pokemon pw-card.pwpk-pic:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){width:40px!important;height:40px!important;min-width:40px;flex:none!important;margin:0!important}
+html[data-ds="v2"] body pw-widget-pokemon pw-card.pwpk-pic img:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){width:100%!important;height:100%!important;object-fit:contain!important}
+html[data-ds="v2"] body pw-widget-pokemon .pwpk-info:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){flex:1;min-width:0;display:flex!important;flex-direction:column;gap:4px!important;margin:0!important}
+html[data-ds="v2"] body pw-widget-pokemon .pwpk-bars:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){display:block!important;margin:0!important;gap:0!important}
+html[data-ds="v2"] body pw-widget-pokemon .pwpk-hp .pwp-track:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){height:6px!important;border-radius:999px!important}
+html[data-ds="v2"] body pw-widget-pokemon .pwpk-nm,html[data-ds="v2"] body pw-widget-pokemon .pwpk-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;white-space:nowrap}
+html[data-ds="v2"] body pw-widget-pokemon .pwpk-nm b{font:700 15px/1.1 "Archivo",system-ui,sans-serif;color:var(--v2-paper,#fff);overflow:hidden;text-overflow:ellipsis}
+html[data-ds="v2"] body pw-widget-pokemon .pwpk-nm small{font:700 12px/1 "Archivo",system-ui,sans-serif;color:var(--pw-tone-success,#3ddc84)}
+html[data-ds="v2"] body pw-widget-pokemon .pwpk-nm small.on{color:var(--pw-tone-warning,#ffcc4d)}
+html[data-ds="v2"] body pw-widget-pokemon .pwpk-meta{font:700 12px/1 "Archivo",system-ui,sans-serif;color:var(--v2-paper,#fff)}
+html[data-ds="v2"] body pw-widget-pokemon .pwpk-meta span:last-child{color:color-mix(in srgb,var(--v2-paper,#fff) 70%,transparent)}
+html[data-ds="v2"] body pw-widget-pokemon .pwbg-body:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){padding:12px!important}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none!important}
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -8717,3 +8731,14 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
   requestAnimationFrame(()=>[$('gsimDockL'),$('gsimDockR'),L2,R2,B].forEach(d=>d&&d.layout&&d.layout()))}
  o.addEventListener('change',e=>{var k=e.detail&&e.detail.key;if(k==='viewmode'){setTimeout(()=>{apply();rows()},50)}if(k==='panels'||k==='panelsr')apply()});
  new MutationObserver(()=>rows()).observe(o,{childList:true,subtree:true});rows()})();</script>
+<script>/* v2 · widget Pokémon compacto: foto pequena, nome + CD, barra de vida fina, valor e porcentagem */
+(function(){var V=()=>document.documentElement.getAttribute('data-ds')==='v2',fmt=n=>Number(n||0).toLocaleString('pt-BR');
+ function up(w){var info=w.querySelector('.pwpk-info');if(!info)return;var nm=info.querySelector('.pwpk-nm'),mt=info.querySelector('.pwpk-meta');
+  if(!V()){if(nm)nm.remove();if(mt)mt.remove();return}
+  var pic=w.querySelector('.pwpk-pic'),hp=w.querySelector('.pwpk-hp'),cd=w.querySelector('.pwpk-cd'),bars=info.querySelector('.pwpk-bars');
+  if(!nm){nm=document.createElement('div');nm.className='pwpk-nm';nm.innerHTML='<b></b><small></small>';info.insertBefore(nm,info.firstChild)}
+  if(!mt){mt=document.createElement('div');mt.className='pwpk-meta';mt.innerHTML='<span></span><span></span>';info.appendChild(mt)}
+  var n=(pic&&pic.getAttribute('aria-label'))||'',v=hp?+hp.getAttribute('value'):0,m=hp?+hp.getAttribute('max'):0,c=cd?(cd.getAttribute('label')||''):'',on=cd&&+cd.getAttribute('value')>0;
+  var set=(e,t)=>{if(e.textContent!==t)e.textContent=t};set(nm.firstChild,n);set(nm.lastChild,c);nm.lastChild.classList.toggle('on',!!on);set(mt.firstChild,fmt(v)+' / '+fmt(m));set(mt.lastChild,(m?Math.round(v/m*100):0)+'%')}
+ function all(){document.querySelectorAll('pw-widget-pokemon').forEach(w=>{try{up(w)}catch(e){}})}
+ var t=0;new MutationObserver(m=>{if(m.every(x=>x.target.closest&&x.target.closest('.pwpk-nm,.pwpk-meta')))return;clearTimeout(t);t=setTimeout(all,30)}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['value','max','label','aria-label','data-ds']});all()})();</script>

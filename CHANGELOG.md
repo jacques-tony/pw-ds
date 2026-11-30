@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.121.0
+- pw-widget-pokemon (v2): corpo compacto no modelo de card — foto 40px, nome do Pokémon com o status de CD à direita (verde; amarelo em recarga), barra de vida fina (6px), valor formatado (22.194 / 22.194) e porcentagem. Sem as pokébolas. Header mantido. Altura 148 → 129px.
+
 ## 0.120.1
 - Opacidade: removido o slider "Todas as interfaces"; as interfaces ficam em 90% por padrão (100% ao aproximar o mouse). Sliders de interface (base, painéis laterais, minimapa, chat, HUD) agora têm mínimo de 60%.
 
