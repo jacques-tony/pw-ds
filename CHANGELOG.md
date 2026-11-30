@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.118.3
+- Modo clássico (HUD acoplada): barras de HP/XP mais finas (8px), padding de 4px em todos os lados e divisor de volta antes do botão de esconder atalhos.
+
 ## 0.118.2
 - Modo clássico: HUD acoplada com padding de 12px nas quatro extremidades.
 - Bate-papo (v1 e v2): clicar direto no canal (Registro do servidor, World Chat…) troca de canal, não só as setas.
