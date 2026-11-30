@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.127.0
+- HUD v2 perfil completo com atalhos escondidos (estendido e clássico): some o card, os 5 botões de ação e o "HP % | XP %" com o divisor; fica só o avatar com os anéis e o Lv. Os botões de perfil e de mostrar atalhos ficam 8px à direita do avatar, centralizados na altura dele.
+
 ## 0.126.5
 - HUD v2: avatar exatamente centralizado no perfil completo sem atalhos (antes 6px à direita).
 - Ao sair do modo clássico com as hotkeys escondidas, a HUD reduzida volta com a mesma largura de quando mostra as hotkeys (antes encolhia).
