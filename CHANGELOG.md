@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.125.0
+- HUD inferior (v2): hotkeys vazias sem o ícone de pokébola.
+- pw-widget-spells: removida a integração com a HUD inferior (atributo `integrated` e item do menu).
+- Spells compacta: sem o divisor entre a alça e o menu; ao abrir o assistente de combo as magias voltam a aparecer para montar o combo e a janela abre na largura normal.
+- Barra superior do protótipo: sem o ícone do Assistente de Combo.
+
 ## 0.124.1
 - Opacidade padrão das interfaces: 90% → 95% (100% ao aproximar o mouse).
 
