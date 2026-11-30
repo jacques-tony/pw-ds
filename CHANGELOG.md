@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.118.1
+- Modo clássico (v2): painéis laterais e inferior desenham o mesmo modal dos widgets, com as 4 bordas arredondadas e nada por baixo.
+- HUD acoplada: sem avatar; as hotkeys completam a largura toda com slots vazios (ao sair do modo clássico volta à quantidade anterior).
+
 ## 0.118.0
 - Modo clássico (v2): a HUD inferior fica acoplada em cima do bate-papo, na largura do painel inferior, no perfil reduzido (barras esticam, hotkeys ocupam a largura). Uma só borda entre HUD e bate-papo. Ao voltar para Estendido, a HUD volta a flutuar no perfil anterior.
 - pw-card (v2): novo atributo `corners="tl tr br bl"` (1 arredonda, 0 deixa reto) para juntar cartões sem borda dupla.
