@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.126.5
+- HUD v2: avatar exatamente centralizado no perfil completo sem atalhos (antes 6px à direita).
+- Ao sair do modo clássico com as hotkeys escondidas, a HUD reduzida volta com a mesma largura de quando mostra as hotkeys (antes encolhia).
+- Verificado: Estendido ↔ Clássico × perfil completo/reduzido × atalhos visíveis/escondidos — HUD centralizada, avatar no centro no completo, largura estável e botões a 12px no clássico.
+
 ## 0.126.4
 - HUD acoplada (perfil completo): botões de atalho e de perfil/esconder atalhos sempre a 12px das bordas, inclusive com as hotkeys escondidas e ao trocar de perfil.
 
