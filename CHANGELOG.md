@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.123.0
+- pw-widget-spells: novo atributo `compact` (slots de 22px, paddings e espaçamentos menores) e item "Versão compacta / Versão normal" no menu da barra; evento `compact`.
+- Modo clássico (v2): 2px de espaço entre widgets empilhados no mesmo painel e entre os painéis (laterais, 2º painel e inferior), igual ao magnetismo do modo estendido. HUD e bate-papo continuam unidos.
+
 ## 0.122.0
 - v2 · controles em azul direto nos componentes: pw-switch ligado, pw-slider (trilha e polegar), pw-checkbox/pw-radio marcados usam `--v2-border`. Os seletores do menu Opções viram `variant="secondary"` (azul, como no Battle). Divisores das linhas de Opções em `--v2-line`.
 - Modo clássico: a opacidade do bate-papo agora aparece (o fundo do painel inferior não fica mais por baixo dele); o slider Chat vale também com o chat fixo; painéis laterais seguem os 90% padrão.

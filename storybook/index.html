@@ -3106,6 +3106,15 @@ html[data-ds="v2"] pw-slider input:not(:is([data-pw-theme="mewtwo"],[theme="mewt
 html[data-ds="v2"] :is(pw-checkbox[checked],pw-checkbox[indeterminate],pw-radio[checked]) .pwc-box:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){background:var(--v2-border)!important}
 html[data-ds="v2"] :is(pw-checkbox,pw-radio) .pwc-box:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a)::after{background:var(--v2-paper,#F2F0EA)!important}
 html[data-ds="v2"] pw-widget-options .pwop-row:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){border-color:var(--v2-line)!important}
+/* pw-widget-spells[compact]: versão compacta da barra */
+html body pw-widget-spells[compact] .pwsp-bar:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){padding:4px 6px!important;gap:4px!important}
+html body pw-widget-spells[compact] .pwsp-list:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){gap:2px!important}
+html body pw-widget-spells[compact] .pwsp-slot:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){width:22px!important;height:22px!important;min-width:22px!important;--slot:22px}
+html body pw-widget-spells[compact] .pwsp-slot:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a) img{width:100%!important;height:100%!important}
+html body pw-widget-spells[compact] .pwsp-slot .num,html body pw-widget-spells[compact] .pwsp-slot pw-badge:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){transform:scale(.75);transform-origin:top left}
+html body pw-widget-spells[compact] :is(.pwsp-menu,.pwsp-combo):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){--bh:22px!important;width:22px!important;height:22px!important;min-width:22px!important}
+html body pw-widget-spells[compact] .pwsp-grip:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){transform:scale(.8)}
+html[data-ds="v2"] .gsim #gsimDockL2:not(#a){left:226px}html[data-ds="v2"] .gsim #gsimDockR2:not(#a){right:226px}html[data-ds="v2"] .gsim #gsimDockB:not(#a){left:calc(var(--dkl,224px) + 2px + var(--dkx,0px));right:calc(var(--dkr,224px) + 2px + var(--dkx2,0px))}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none!important}
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -7688,7 +7697,7 @@ customElements.define('pw-widget-loot',PWWidgetLoot);
 
 /* ---------- pw-widget-spells: barra de spells (até 12), horizontal/vertical, recarga, mover, bloquear, editar e redefinir ordem ---------- */
 class PWWidgetSpells extends HTMLElement{
-  static get observedAttributes(){return ['orientation','locked','slot-tone','combo-key']}
+  static get observedAttributes(){return ['orientation','locked','slot-tone','combo-key','compact']}
   get spells(){return this._s}
   set spells(v){this._s=(Array.isArray(v)?v:[]).slice(0,12);this._def=this._s.map(x=>x&&x.id);if(this._init)this._render()}
   connectedCallback(){if(this._init)return;this._init=true;var json=this.querySelector('script[type="application/json"]');if(json){try{this.spells=JSON.parse(json.textContent)}catch(e){}}if(!this._s)this.spells=[];
@@ -7696,11 +7705,12 @@ class PWWidgetSpells extends HTMLElement{
     this.innerHTML='<div class="pwsp-bar"><pw-card variant="tertiary" tone="neutral" class="pwsp-bg" aria-hidden="true"></pw-card><span class="pwsp-grip" role="button" tabindex="0" aria-label="Mover barra de spells (setas)" data-tip="Arraste para mover">'+pwIcon('grip')+'</span><span class="pwsp-lock" role="img" aria-label="Barra bloqueada" data-tip="Bloqueada · desbloqueie pelo menu">'+pwIcon('lock')+'</span><div class="pwsp-list"></div><pw-card variant="tertiary" tone="neutral" interactive state="idle" class="pwsp-slot pwsp-combo" role="button" tabindex="0" aria-label="Assistente de combo" data-tip="Assistente de combo">'+pwIcon('zap')+'</pw-card>'+
       '<pw-button id="'+u+'m" class="pwsp-menu" appearance="outline" size="sm" fx="none" particles="0" icon="menu" data-tip="Opções da barra" aria-label="Opções da barra" aria-haspopup="menu"></pw-button>'+
       '<pw-button class="pwsp-done" size="sm" fx="none" particles="0" icon="check" data-tip-title="Salvar ordem" data-tip="Arraste as spells para mudar a ordem · Enter salva" aria-label="Salvar ordem"></pw-button></div>'+
-      '<pw-control-group for="'+u+'m" size="sm" label="Opções da barra de spells">'+[['orient','rotate-cw','Mudar orientação'],['lock','lock','Bloquear'],['edit','pencil','Editar ordem'],['reset','refresh','Redefinir ordem']].map(o=>'<pw-control-group-item value="'+o[0]+'" icon="'+o[1]+'">'+o[2]+'</pw-control-group-item>').join('')+'</pw-control-group>';
+      '<pw-control-group for="'+u+'m" size="sm" label="Opções da barra de spells">'+[['orient','rotate-cw','Mudar orientação'],['compact','collapse','Versão compacta'],['lock','lock','Bloquear'],['edit','pencil','Editar ordem'],['reset','refresh','Redefinir ordem']].map(o=>'<pw-control-group-item value="'+o[0]+'" icon="'+o[1]+'">'+o[2]+'</pw-control-group-item>').join('')+'</pw-control-group>';
     var L=this.querySelector('.pwsp-list'),M=this.querySelector('pw-control-group');
     new MutationObserver(()=>this.classList.toggle('menu-open',M.hasAttribute('open'))).observe(M,{attributes:true,attributeFilter:['open']});
     M.addEventListener('select',e=>{var v=e.detail.value;
       if(v==='orient')this.setAttribute('orientation',this.getAttribute('orientation')==='vertical'?'horizontal':'vertical');
+      else if(v==='compact')this.toggleAttribute('compact');
       else if(v==='lock')this.toggleAttribute('locked');else if(v==='edit')this.edit(true);else if(v==='reset')this.resetOrder();
       else if(v==='combo')this.dispatchEvent(new CustomEvent('combo',{bubbles:true,detail:{spells:this._s.slice()}}))});
     this.querySelector('.pwsp-done').addEventListener('click',()=>this.edit(false));var cb=this.querySelector('.pwsp-combo'),fc=()=>{if(!this.hasAttribute('editing'))this.dispatchEvent(new CustomEvent('combo',{bubbles:true,detail:{spells:this._s.slice()}}))};cb.addEventListener('click',fc);cb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fc()}});
@@ -7710,7 +7720,7 @@ class PWWidgetSpells extends HTMLElement{
       if(this.hasAttribute('editing')&&e.shiftKey&&all[k]){this._swap(+s.dataset.i,+all[k].dataset.i);var t=L.querySelector('.pwsp-slot[data-i="'+all[k].dataset.i+'"]');if(t)t.focus();return}if(all[k])all[k].focus()});
     this._moveInit();this._render()}
   disconnectedCallback(){cancelAnimationFrame(this._raf)}
-  attributeChangedCallback(n){if(!this._init)return;if(n==='slot-tone'||n==='combo-key'){this._render();return}if(n==='locked'){var it=this.querySelector('pw-control-group-item[value="lock"]');if(it){it.setAttribute('label',this.hasAttribute('locked')?'Desbloquear':'Bloquear');it.setAttribute('icon',this.hasAttribute('locked')?'unlock':'lock')}if(this.hasAttribute('locked'))this.edit(false)}
+  attributeChangedCallback(n){if(!this._init)return;if(n==='slot-tone'||n==='combo-key'){this._render();return}if(n==='compact'){var ci=this.querySelector('pw-control-group-item[value="compact"]');if(ci){var on=this.hasAttribute('compact');ci.setAttribute('label',on?'Versão normal':'Versão compacta');ci.setAttribute('icon',on?'fullscreen':'collapse')}this.dispatchEvent(new CustomEvent('compact',{bubbles:true,detail:{compact:this.hasAttribute('compact')}}));return}if(n==='locked'){var it=this.querySelector('pw-control-group-item[value="lock"]');if(it){it.setAttribute('label',this.hasAttribute('locked')?'Desbloquear':'Bloquear');it.setAttribute('icon',this.hasAttribute('locked')?'unlock':'lock')}if(this.hasAttribute('locked'))this.edit(false)}
     this.setAttribute('aria-orientation',this.getAttribute('orientation')||'horizontal');this.dispatchEvent(new CustomEvent(n==='locked'?'lock':'orientation',{bubbles:true,detail:{locked:this.hasAttribute('locked'),orientation:this.getAttribute('orientation')}}))}
   _render(){var E=pwEsc,L=this.querySelector('.pwsp-list');if(!L)return;var cbx=this.querySelector('.pwsp-combo');if(cbx){cbx.setAttribute('tone',this.getAttribute('slot-tone')||'brand');var ck=this.getAttribute('combo-key')||'',bd=cbx.querySelector('.num');if(ck&&!bd){cbx.insertAdjacentHTML('beforeend','<pw-badge class="num" tone="neutral" size="xs"></pw-badge>');bd=cbx.querySelector('.num')}if(bd){bd.hidden=!ck;bd.textContent=ck}cbx.setAttribute('aria-label','Assistente de combo'+(ck?', tecla '+ck:''))}var v=this.getAttribute('orientation')==='vertical';
     L.innerHTML=this._s.map((x,i)=>{if(!x)return '';var c=this._cd[x.id];return '<pw-card variant="tertiary" tone="'+E(this.getAttribute('slot-tone')||'brand')+'" interactive state="idle" class="pwsp-slot'+(c?' cooling':'')+'" data-i="'+i+'"'+(x.imageOff?' data-off':'')+' role="button" tabindex="'+(i?-1:0)+'" aria-label="'+E(x.name||'Spell '+(i+1))+', tecla '+E(x.key||String(i+1))+'" '+(this.hasAttribute('editing')?'':'data-tip-title="'+E(x.name||'')+'" data-tip="'+E((x.cd?'Recarga '+x.cd+'s':'')+(x.hint?(x.cd?' · ':'')+x.hint:''))+'" data-tip-pos="'+(v?'right':'top')+'"')+'>'+
@@ -8004,8 +8014,8 @@ class PWDock extends HTMLElement{
   undock(w,silent){if(w._dock!==this)return;this._ro.unobserve(w);w._dock=null;w.removeAttribute('docked');w._chamf=null;var u=w._undock||{};w.style.width=u.width||'';if(!this._vert())w.style.height=u.height||'';if(silent!=='keep'){}
     this.layout();if(w._mark)w._mark();if(silent!==true)this.dispatchEvent(new CustomEvent('undock',{bubbles:true,detail:{widget:w}}))}
   layout(){if(this._lay)return;this._lay=1;requestAnimationFrame(()=>{this._lay=0;if(this._rz){var g=this._rz;g.hidden=this.hidden;g.style.left=(this.offsetLeft+64)+'px';g.style.width=Math.max(0,this.offsetWidth-128)+'px';g.style.top=(this.offsetTop-4)+'px'}var x=this.offsetLeft,y=this.offsetTop,W=this.clientWidth,H=this.clientHeight,ws=this.widgets.sort((a,b)=>(a._dockOrder||0)-(b._dockOrder||0));
-    if(this._vert()){var t=y;ws.forEach(w=>{if(w.classList.contains('dragging'))return;w.style.left=x+'px';w.style.right='auto';w.style.bottom='auto';w.style.top=t+'px';w.style.width=W+'px';t+=w.offsetHeight-2})}
-    else ws.forEach(w=>{if(w.classList.contains('dragging'))return;var ov=+(this.getAttribute('overlap')||0);w.style.left=(x-ov)+'px';w.style.top=y+'px';w.style.right='auto';w.style.bottom='auto';w.style.width=(W+ov*2)+'px';w.style.height=H+'px'});this._chamf()})}
+    if(this._vert()){var t=y;ws.forEach(w=>{if(w.classList.contains('dragging'))return;w.style.left=x+'px';w.style.right='auto';w.style.bottom='auto';w.style.top=t+'px';w.style.width=W+'px';t+=w.offsetHeight+(document.documentElement.getAttribute('data-ds')==='v2'?2:-2)})}
+    else ws.forEach(w=>{if(w.classList.contains('dragging'))return;var ov=document.documentElement.getAttribute('data-ds')==='v2'?0:+(this.getAttribute('overlap')||0);w.style.left=(x-ov)+'px';w.style.top=y+'px';w.style.right='auto';w.style.bottom='auto';w.style.width=(W+ov*2)+'px';w.style.height=H+'px'});this._chamf()})}
   /* chanfros: cantos inferiores retos (encontram a borda da tela ou o bate-papo); superiores retos só quando tocam a borda da tela */
   _chamf(){var p=this.offsetParent;if(!p)return;var PW=p.clientWidth,PH=p.clientHeight,e=2,
     k=(l,t,r)=>[l<=e?0:1,r>=PW-e?0:1,0,0].join(' ');
@@ -8747,7 +8757,7 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
  function rows(){var on=(o._v&&o._v.viewmode)==='Clássico';o.querySelectorAll('[data-row="panels"],[data-row="panelsr"]').forEach(r=>r.hidden=!on)}
  function apply(){var c=cls(),l=c&&val('panels')==='2',r=c&&val('panelsr')==='2';
   [[L2,l],[R2,r]].forEach(([d,on])=>{if(!d)return;if(!on&&d.widgets){d.widgets.slice().forEach(w=>{var u=w._undock||{};d.undock(w);if(!c)Object.assign(w.style,{left:u.left,top:u.top,right:u.right,bottom:u.bottom,height:u.height||w.style.height});else{var t=d===L2?$('gsimDockL'):$('gsimDockR');if(t)t.dock(w)}})}d.hidden=!on;d.layout&&d.layout()});
-  g.style.setProperty('--dkl',(l?448:224)+'px');g.style.setProperty('--dkr',(r?448:224)+'px');
+  g.style.setProperty('--dkl',(l?448:224)+'px');g.style.setProperty('--dkr',(r?448:224)+'px');g.style.setProperty('--dkx',l?'2px':'0px');g.style.setProperty('--dkx2',r?'2px':'0px');
   requestAnimationFrame(()=>[$('gsimDockL'),$('gsimDockR'),L2,R2,B].forEach(d=>d&&d.layout&&d.layout()))}
  o.addEventListener('change',e=>{var k=e.detail&&e.detail.key;if(k==='viewmode'){setTimeout(()=>{apply();rows()},50)}if(k==='panels'||k==='panelsr')apply()});
  new MutationObserver(()=>rows()).observe(o,{childList:true,subtree:true});rows()})();</script>
