@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.126.0
+- Modo clássico (v2): a HUD acoplada abre por padrão no perfil completo (avatar circular no centro, anéis de HP/XP, hotkeys dos dois lados preenchendo a largura do painel). O botão de perfil volta e alterna para o reduzido, agora com o avatar à esquerda como no estendido. Ao sair do clássico, volta ao perfil anterior.
+
 ## 0.125.4
 - Modo clássico (v2): widgets dos painéis laterais voltam a ocupar a largura toda do painel (sem o respiro lateral); mantém 4px no topo e 2px entre widgets.
 
