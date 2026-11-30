@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.118.2
+- Modo clássico: HUD acoplada com padding de 12px nas quatro extremidades.
+- Bate-papo (v1 e v2): clicar direto no canal (Registro do servidor, World Chat…) troca de canal, não só as setas.
+
 ## 0.118.1
 - Modo clássico (v2): painéis laterais e inferior desenham o mesmo modal dos widgets, com as 4 bordas arredondadas e nada por baixo.
 - HUD acoplada: sem avatar; as hotkeys completam a largura toda com slots vazios (ao sair do modo clássico volta à quantidade anterior).

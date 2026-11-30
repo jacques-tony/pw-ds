@@ -3047,6 +3047,10 @@ html[data-ds="v2"] body .gsim pw-card[corners="1 1 0 0"]:not(#a),html[data-ds="v
 html[data-ds="v2"] .gsim.classic pw-hud[docked] .pwhd-avatar:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]){display:none!important}
 html[data-ds="v2"] body .gsim pw-dock:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){background:transparent!important}
 html[data-ds="v2"] body .gsim pw-dock>pw-card.pwdk-bg>svg.pwc-frame:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){-webkit-mask-image:none!important;mask-image:none!important}
+html[data-ds="v2"] body .gsim.classic pw-hud[docked] pw-card.pwhd-shell:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a)>.pwc-content{padding:12px!important}
+html[data-ds="v2"] body .gsim.classic pw-hud[docked] .pwhd-body:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){column-gap:0!important}
+html[data-ds="v2"] body .gsim.classic pw-hud[docked] .pwhd-hotbar:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){justify-content:space-between!important}
+html[data-ds="v2"] body .gsim.classic pw-hud[docked] .pwhd-slots:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){margin-bottom:0!important}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none!important}
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -8540,7 +8544,7 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
   var mt=w.closest('[data-pw-theme="mewtwo"],[theme="mewtwo"]')||w.getAttribute('theme')==='mewtwo';
   if(V()&&!mt){if(bar.parentNode!==hd){hd.insertBefore(bar,acts);if(!bar._pd){bar._pd=1;bar.addEventListener('pointerdown',e=>e.stopPropagation());bar.addEventListener('click',e=>{if(bar.parentNode===body)return;var d=w._d;if(!d||!w.select)return;var ids=d.channels.map(x=>x.id),k=ids.indexOf(d.active);
     var pb=e.target.closest('pw-button[data-c]');if(pb&&(pb.dataset.c==='prev'||pb.dataset.c==='next')){var n=k+(pb.dataset.c==='next'?1:-1);if(n>=0&&n<ids.length)w.select(ids[n]);setTimeout(all,30);return}
-    var t=e.target.closest('.pwct-tab');if(t&&!e.target.closest('pw-button')){var i=[...bar.querySelectorAll('.pwct-tab')].indexOf(t);if(i>=0&&ids[i]!=null)w.select(ids[i]);t.scrollIntoView({block:'nearest',inline:'nearest'});setTimeout(all,30)}})}}}
+    var t=e.target.closest('.pwct-tab');if(t){var tid=t.dataset.tab;if(tid!=null&&ids.indexOf(tid)>-1)w.select(tid);t.scrollIntoView({block:'nearest',inline:'nearest'});setTimeout(all,30)}})}}}
   else if(bar.parentNode!==body){body.insertBefore(bar,body.firstChild)}
   var d=w._d||{channels:[]},ids=(d.channels||[]).map(x=>x.id),ai=ids.indexOf(d.active),tabs=ids;
   var pv=bar.querySelector('[data-c="prev"]'),nx=bar.querySelector('[data-c="next"]');
