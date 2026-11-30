@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.122.0
+- v2 · controles em azul direto nos componentes: pw-switch ligado, pw-slider (trilha e polegar), pw-checkbox/pw-radio marcados usam `--v2-border`. Os seletores do menu Opções viram `variant="secondary"` (azul, como no Battle). Divisores das linhas de Opções em `--v2-line`.
+- Modo clássico: a opacidade do bate-papo agora aparece (o fundo do painel inferior não fica mais por baixo dele); o slider Chat vale também com o chat fixo; painéis laterais seguem os 90% padrão.
+
 ## 0.121.2
 - Minimapa (v2): os botões saem do card flutuante e ficam numa base própria no rodapé do widget (44px, divisor de 2px, cantos inferiores arredondados). O mapa termina acima da base; as coordenadas continuam por cima do mapa.
 
