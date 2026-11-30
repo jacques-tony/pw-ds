@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.125.1 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.125.2 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -3017,7 +3017,7 @@ html[data-ds="v2"] pw-slider input:not(:is([data-pw-theme="mewtwo"],[theme="mewt
 html[data-ds="v2"] :is(pw-checkbox[checked],pw-checkbox[indeterminate],pw-radio[checked]) .pwc-box:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){background:var(--v2-border)!important}
 html[data-ds="v2"] :is(pw-checkbox,pw-radio) .pwc-box:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a)::after{background:var(--v2-paper,#F2F0EA)!important}
 html[data-ds="v2"] pw-widget-options .pwop-row:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){border-color:var(--v2-line)!important}
-html[data-ds="v2"] .gsim #gsimDockL2:not(#a){left:226px}html[data-ds="v2"] .gsim #gsimDockR2:not(#a){right:226px}html[data-ds="v2"] .gsim #gsimDockB:not(#a){left:calc(var(--dkl,224px) + 2px + var(--dkx,0px));right:calc(var(--dkr,224px) + 2px + var(--dkx2,0px))}
+html[data-ds="v2"] .gsim #gsimDockL2:not(#a){left:222px}html[data-ds="v2"] .gsim #gsimDockR2:not(#a){right:222px}html[data-ds="v2"] .gsim #gsimDockB:not(#a){left:calc(var(--dkl,224px) - 2px - var(--dkx,0px));right:calc(var(--dkr,224px) - 2px - var(--dkx2,0px))}
 /* pw-widget-spells[compact]: só mover, menu e assistente de combo */
 html body pw-widget-spells[compact]:not(.sc-cfg) .pwsp-list:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){display:none!important}
 html[data-ds="v2"] body pw-hud .pwhd-slot.empty:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a) .pwc-content>svg{display:none!important}
