@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.127.1
+- HUD v2 perfil completo: avatar com o círculo inteiro (a arte é ampliada 20% por trás do recorte; antes as laterais apareciam cortadas). Vale no estendido e no clássico, com e sem atalhos.
+
 ## 0.127.0
 - HUD v2 perfil completo com atalhos escondidos (estendido e clássico): some o card, os 5 botões de ação e o "HP % | XP %" com o divisor; fica só o avatar com os anéis e o Lv. Os botões de perfil e de mostrar atalhos ficam 8px à direita do avatar, centralizados na altura dele.
 
