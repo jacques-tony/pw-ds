@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.118.5
+- Bate-papo fixo (modo clássico): padding lateral de 12px no header, mensagens e rodapé (antes 16px); o botão de próximo canal encosta nos 12px.
+- HUD acoplada: padding lateral de 12px (4px em cima e embaixo). Valor do HP e seta esquerda alinham com o ícone do bate-papo; botão de esconder atalhos e seta direita alinham com o próximo canal.
+
 ## 0.118.4
 - HUD acoplada (modo clássico): linha de cima toda centralizada na vertical (barras, Lv. e botões), barras de HP/XP finas (6px) com o valor ao lado, 12px entre as barras e os botões da direita, espaçamentos de 12px na horizontal e 4px entre as linhas.
 
