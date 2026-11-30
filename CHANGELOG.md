@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.124.0
+- pw-widget-spells `compact`: agora mantém o tamanho e mostra só mover, menu e assistente de combo (esconde as magias).
+- pw-widget-spells `integrated` + item "Integrar à HUD inferior / Separar da HUD inferior" no menu: a barra entra na HUD inferior, centralizada abaixo das hotkeys e do HP/XP, sem fundo próprio e sem alça; a HUD (`pw-hud[spells]`) reserva o espaço. Funciona nos perfis completo e reduzido e no modo clássico. Evento `integrate`.
+
 ## 0.123.0
 - pw-widget-spells: novo atributo `compact` (slots de 22px, paddings e espaçamentos menores) e item "Versão compacta / Versão normal" no menu da barra; evento `compact`.
 - Modo clássico (v2): 2px de espaço entre widgets empilhados no mesmo painel e entre os painéis (laterais, 2º painel e inferior), igual ao magnetismo do modo estendido. HUD e bate-papo continuam unidos.
