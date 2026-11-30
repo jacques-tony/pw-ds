@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.121.1
+- Mochila (v2): slots vazios sem o ícone de pokébola.
+- Widget Pokémon (v2): imagem dentro de um quadro de 44px com padding de 4px; foto e informações alinhadas à esquerda e o conteúdo ocupa toda a largura até a direita; padding de 12px igual em cima, embaixo e nas laterais (antes 12 em cima e 28 embaixo/laterais). Altura 112px.
+
 ## 0.121.0
 - pw-widget-pokemon (v2): corpo compacto no modelo de card — foto 40px, nome do Pokémon com o status de CD à direita (verde; amarelo em recarga), barra de vida fina (6px), valor formatado (22.194 / 22.194) e porcentagem. Sem as pokébolas. Header mantido. Altura 148 → 129px.
 
