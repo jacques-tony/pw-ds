@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.125.1
+- HUD inferior (v2): experiência em azul (#4BA3FF) em todas as versões — anel do perfil completo, texto "XP" e barra dos perfis reduzido e acoplado.
+
 ## 0.125.0
 - HUD inferior (v2): hotkeys vazias sem o ícone de pokébola.
 - pw-widget-spells: removida a integração com a HUD inferior (atributo `integrated` e item do menu).
