@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.126.3
+- HUD acoplada (modo clássico, perfil completo): com as hotkeys escondidas o avatar fica no centro (antes ia 420px para a direita).
+
 ## 0.126.2
 - HUD acoplada (perfil completo): setas das hotkeys, botões de atalho e botões de perfil/esconder atalhos a 12px das bordas, alinhados ao ícone do bate-papo e ao botão de próximo canal.
 
