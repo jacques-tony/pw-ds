@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.127.2
+- pw-progress `shape="ring"`: o raio desconta a espessura extra do preenchimento, então o anel não é mais cortado nas laterais do canvas (aparecia reto à esquerda e à direita no anel de HP/XP da HUD).
+
 ## 0.127.1
 - HUD v2 perfil completo: avatar com o círculo inteiro (a arte é ampliada 20% por trás do recorte; antes as laterais apareciam cortadas). Vale no estendido e no clássico, com e sem atalhos.
 
