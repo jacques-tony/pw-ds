@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.126.2
+- HUD acoplada (perfil completo): setas das hotkeys, botões de atalho e botões de perfil/esconder atalhos a 12px das bordas, alinhados ao ícone do bate-papo e ao botão de próximo canal.
+
 ## 0.126.1
 - Modo clássico: a HUD acoplada mantém a largura do painel ao mostrar/esconder hotkeys, trocar de perfil e paginar (antes encolhia e deslocava).
 - Perfil completo acoplado: botões de ação (esquerda) e de alternar perfil/atalhos (direita) alinhados às setas das hotkeys.
