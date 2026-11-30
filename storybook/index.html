@@ -3040,6 +3040,10 @@ html[data-bfull] .gsim [data-bop-bg],.gsim [data-near] [data-bop-bg],.gsim [data
 .gsim :not([data-near]) [data-bop-bi]:not([data-near]){background-image:var(--bop-bi)!important}
 .gsim :not([data-near]) [data-bop-bd]:not([data-near]){border-color:var(--bop-bd)!important}
 .gsim pw-hud{--pw-own-op:var(--pw-op-hud,1)}.gsim pw-widget-chat{--pw-own-op:var(--pw-op-chat,1)}.gsim pw-widget-minimap{--pw-own-op:var(--pw-op-mm,1)}.gsim pw-dock{--pw-own-op:var(--pw-op-side,1)}.gsim pw-dock :is(pw-widget-chat,pw-widget-minimap){--pw-own-op:1}
+html[data-ds="v2"] body .gsim.classic pw-hud[docked]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b){transform:none!important;max-width:none!important;margin:0!important;transition:none!important}
+html[data-ds="v2"] .gsim.classic pw-hud[docked] .pwhd-toggle[data-hd="profile"]{display:none!important}
+html[data-ds="v2"] body .gsim pw-card[corners="0 0 1 1"]:not(#a),html[data-ds="v2"] body .gsim pw-card[corners="0 0 1 1"]:not(#a)>.pwe-bg,html[data-ds="v2"] body .gsim pw-card[corners="0 0 1 1"]:not(#a) .pwbg-head,html[data-ds="v2"] body .gsim pw-card[corners="0 0 1 1"]:not(#a)::after{border-top-left-radius:0!important;border-top-right-radius:0!important}
+html[data-ds="v2"] body .gsim pw-card[corners="1 1 0 0"]:not(#a),html[data-ds="v2"] body .gsim pw-card[corners="1 1 0 0"]:not(#a)::after{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none!important}
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -5474,7 +5478,7 @@ function chamfer(W,H,i,c){
 var uidN=0;
 
 class PWCard extends HTMLElement{
-  static get observedAttributes(){return ['variant','interactive','disabled','selected','frame','fill','chamfer','bg-image','bg','bg-opacity','bg-position','bg-fit']}
+  static get observedAttributes(){return ['variant','interactive','disabled','selected','frame','fill','chamfer','corners','bg-image','bg','bg-opacity','bg-position','bg-fit']}
   connectedCallback(){
     if(!this._init){
       this._init=true;this._uid='pwc'+(++uidN);
@@ -5519,13 +5523,13 @@ class PWCard extends HTMLElement{
     bg.style.opacity=this.getAttribute('bg')==='both'?'':'0'}
   _frameRender(){
     var W=Math.round(this.offsetWidth),H=Math.round(this.offsetHeight),V2=document.documentElement.dataset.ds==='v2'&&this.getAttribute('theme')!=='mewtwo'&&!this.closest('[data-pw-theme="mewtwo"],[theme="mewtwo"]');
-    if(V2){if(!W||!H||(W===this._w&&H===this._h&&this._v2===1&&this.getAttribute('variant')===this._v&&this.getAttribute('fill')===this._fl))return;
-      this._w=W;this._h=H;this._v2=1;this._v=this.getAttribute('variant');this._fl=this.getAttribute('fill');var u2=this._uid,vv=this._v||'primary';
+    if(V2){if(!W||!H||(W===this._w&&H===this._h&&this._v2===1&&this.getAttribute('variant')===this._v&&this.getAttribute('fill')===this._fl&&this.getAttribute('corners')===this._cr))return;
+      this._cr=this.getAttribute('corners');this._w=W;this._h=H;this._v2=1;this._v=this.getAttribute('variant');this._fl=this.getAttribute('fill');var u2=this._uid,vv=this._v||'primary';
       /* v2: retângulo arredondado, borda 1px, sem chanfro, brilho ou vidro */
       var big=vv==='primary'||vv==='secondary'||vv==='tech',rx=big?(Math.min(W,H)<80?8:10):(vv==='quaternary'?7:10),
         fill=big?'url(#'+u2+'-v2)':(vv==='quaternary'?'var(--v2-slot)':'var(--v2-card)'),st=big?'var(--v2-border)':'var(--v2-line)';
       this._svg.setAttribute('width',W);this._svg.setAttribute('height',H);this._svg.setAttribute('viewBox','0 0 '+W+' '+H);
-      var tt=this.parentElement&&this.parentElement.classList.contains('pw-titled'),o=1,r0=tt?0:rx,shp='M'+(o+r0)+' '+o+' H'+(W-o-r0)+(r0?' A'+r0+' '+r0+' 0 0 1 '+(W-o)+' '+(o+r0):'')+' V'+(H-o-rx)+' A'+rx+' '+rx+' 0 0 1 '+(W-o-rx)+' '+(H-o)+' H'+(o+rx)+' A'+rx+' '+rx+' 0 0 1 '+o+' '+(H-o-rx)+' V'+(o+r0)+(r0?' A'+r0+' '+r0+' 0 0 1 '+(o+r0)+' '+o:'')+' Z';
+      var tt=this.parentElement&&this.parentElement.classList.contains('pw-titled'),o=1,r0=tt?0:rx,ck=(this.getAttribute('corners')||'1 1 1 1').split(/\s+/).map(Number),a1=r0*(ck[0]??1),a2=r0*(ck[1]??1),a3=rx*(ck[2]??1),a4=rx*(ck[3]??1),shp='M'+(o+a1)+' '+o+' H'+(W-o-a2)+(a2?' A'+a2+' '+a2+' 0 0 1 '+(W-o)+' '+(o+a2):'')+' V'+(H-o-a3)+(a3?' A'+a3+' '+a3+' 0 0 1 '+(W-o-a3)+' '+(H-o):'')+' H'+(o+a4)+(a4?' A'+a4+' '+a4+' 0 0 1 '+o+' '+(H-o-a4):'')+' V'+(o+a1)+(a1?' A'+a1+' '+a1+' 0 0 1 '+(o+a1)+' '+o:'')+' Z';
       this._svg.innerHTML='<defs><linearGradient id="'+u2+'-v2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--v2-panel-top)"/><stop offset="1" style="stop-color:var(--v2-panel-bot)"/></linearGradient></defs><g class="l-art"><path class="l-bg" d="'+shp+'" fill="'+fill+'"/><path d="'+shp+'" fill="none" stroke="'+st+'" stroke-width="2"/></g>';
       return}
     if(this._v2){this._v2=0;this._w=0}
@@ -7949,7 +7953,7 @@ class PWDock extends HTMLElement{
       near=(a,b)=>Math.abs(a-b)<=e+2,ov=(a0,a1,b0,b1)=>Math.max(0,Math.min(a1,b1)-Math.max(a0,b0))/Math.max(1,a1-a0)>.9,cov=side=>ds.some(o=>side==='l'?near(o.r,L)&&ov(T,Bt,o.t,o.b):side==='r'?near(o.l,Rr)&&ov(T,Bt,o.t,o.b):side==='t'?near(o.b,T)&&ov(L,Rr,o.l,o.r):near(o.t,Bt)&&ov(L,Rr,o.l,o.r)),
       hid={t:T<=e||cov('t'),r:Rr>=PW-e||cov('r'),b:Bt>=PH-e||cov('b'),l:L<=e||cov('l')};
     ['t','r','b','l'].forEach(sd=>this.style.setProperty('--dk-'+sd,hid[sd]?'4px':'0px'));
-    var f=v.split(' ').map(Number),c=14,tl=f[0]?c:0,tr=f[1]?c:0;this.style.clipPath='polygon('+tl+'px 0,calc(100% - '+tr+'px) 0,100% '+tr+'px,100% 100%,0 100%,0 '+tl+'px)'
+    var f=v.split(' ').map(Number),c=14,tl=f[0]?c:0,tr=f[1]?c:0;this.style.clipPath=document.documentElement.getAttribute('data-ds')==='v2'?'':'polygon('+tl+'px 0,calc(100% - '+tr+'px) 0,100% '+tr+'px,100% 100%,0 100%,0 '+tl+'px)'
     var ws=this.widgets;ws.forEach(w=>{var wl=w.offsetLeft,wt=w.offsetTop,wr=wl+w.offsetWidth,wb=wt+w.offsetHeight,B=wb>=PH-e;
       w._chamf='1 1 1 1';var c=w.querySelector('.pwbg-card');if(c&&c.getAttribute('chamfer')!==w._chamf)c.setAttribute('chamfer',w._chamf)})}
   /* efeito de magnetismo em volta de todo o widget ao fixar */
@@ -8547,7 +8551,7 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
   if(document.documentElement.getAttribute('data-ds')!=='v2')return;var sl=[...s.querySelectorAll('.pwhd-slot')].filter(x=>x.offsetWidth);if(sl.length<2)return;
   var cs=getComputedStyle(s),gap=parseFloat(cs.columnGap)||0,w=sl[0].offsetWidth,step=w+gap,pad=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0),div=13;
   var ar=[...bar.querySelectorAll('.pwhd-arrow')].reduce((a,x)=>a+(getComputedStyle(x).display!=='none'?x.offsetWidth+(parseFloat(getComputedStyle(bar).columnGap)||0):0),0);
-  var cp=h.getAttribute('profile')==='compact';if(cp)div=13;else div=0;if(cp){var hostE=h.offsetParent||document.body,mx=(hostE.clientWidth||innerWidth)-26,SC=(h.getBoundingClientRect().width/h.offsetWidth)||1,HR=h.getBoundingClientRect(),BR=bar.getBoundingClientRect(),av=mx-((BR.left-HR.left)+(HR.right-BR.right))/SC-ar-pad,nf=Math.max(1,Math.floor((av+gap)/step)),aw=32;if(nf<sl.length){var vis=[...bar.querySelectorAll('.pwhd-arrow')].filter(x=>getComputedStyle(x).display!=='none').length;nf=Math.max(1,Math.floor((av-(2-vis)*(aw+(parseFloat(getComputedStyle(bar).columnGap)||0))+gap)/step))}var cn=Math.min(sl.length,nf);h.removeAttribute('data-pg12');div=0}if(cp&&h.getAttribute('hotkeys')!=='hidden'){h.style.removeProperty('width');requestAnimationFrame(()=>{if(h.getAttribute('hotkeys')!=='hidden'){h._cwp=h._cwp||{};h._cwp.c=h.offsetWidth}})}var avail=bar.clientWidth-ar-pad-div,n=cp?cn:(6-Math.max(0,[...bar.querySelectorAll('.pwhd-arrow')].filter(x=>!x.hasAttribute('disabled')).length-1));var W=n*step-gap+div+(cs.boxSizing==='border-box'?pad:0);s.style.flex='none';s.style.width=W+'px';s.style.maxWidth=W+'px';if(h._arrows&&!h._fitting){h._fitting=1;h._arrows();h._fitting=0}}
+  var cp=h.getAttribute('profile')==='compact';if(cp)div=13;else div=0;if(cp){var hostE=h.offsetParent||document.body,mx=h.hasAttribute('docked')?h.offsetWidth:(hostE.clientWidth||innerWidth)-26,SC=(h.getBoundingClientRect().width/h.offsetWidth)||1,HR=h.getBoundingClientRect(),BR=bar.getBoundingClientRect(),av=mx-((BR.left-HR.left)+(HR.right-BR.right))/SC-ar-pad,nf=Math.max(1,Math.floor((av+gap)/step)),aw=32;if(nf<sl.length){var vis=[...bar.querySelectorAll('.pwhd-arrow')].filter(x=>getComputedStyle(x).display!=='none').length;nf=Math.max(1,Math.floor((av-(2-vis)*(aw+(parseFloat(getComputedStyle(bar).columnGap)||0))+gap)/step))}var cn=Math.min(sl.length,nf);h.removeAttribute('data-pg12');div=0}if(cp&&!h.hasAttribute('docked')&&h.getAttribute('hotkeys')!=='hidden'){h.style.removeProperty('width');requestAnimationFrame(()=>{if(h.getAttribute('hotkeys')!=='hidden'){h._cwp=h._cwp||{};h._cwp.c=h.offsetWidth}})}var avail=bar.clientWidth-ar-pad-div,n=cp?cn:(6-Math.max(0,[...bar.querySelectorAll('.pwhd-arrow')].filter(x=>!x.hasAttribute('disabled')).length-1));var W=n*step-gap+div+(cs.boxSizing==='border-box'?pad:0);s.style.flex='none';s.style.width=W+'px';s.style.maxWidth=W+'px';if(h._arrows&&!h._fitting){h._fitting=1;h._arrows();h._fitting=0}}
  function all(){document.querySelectorAll('pw-hud').forEach(fit)}
  var P=customElements.get('pw-hud');if(P&&!P.prototype._arrW){var o=P.prototype._arrows;P.prototype._arrW=1;P.prototype._arrows=function(){var b=[].map.call(this.querySelectorAll('.pwhd-arrow'),x=>x.hasAttribute('disabled')).join();var r=o.apply(this,arguments);var a=[].map.call(this.querySelectorAll('.pwhd-arrow'),x=>x.hasAttribute('disabled')).join();if(a!==b&&!this._fitting){this._fitting=1;fit(this);this._fitting=0;}return r}}
  window.addEventListener('load',()=>{setTimeout(all,300);if(window.ResizeObserver){var ro=new ResizeObserver(()=>requestAnimationFrame(all));document.querySelectorAll('pw-hud').forEach(h=>ro.observe(h))}});
@@ -8632,7 +8636,7 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
    if(b!=null){if(Math.abs(b-l)>.5)x.animate([{transform:'translateX('+(b-l)/S+'px)'},{transform:'none'}],{duration:260,easing:E})}
    else x.animate([{transform:'translateX('+(d*44)+'px)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:E})});return r}})();</script>
 <script>/* v2 HUD reduzida: ao esconder os atalhos mantém a largura que tinha com eles */
-(function(){new MutationObserver(m=>m.forEach(x=>{var h=x.target;if(h.tagName!=='PW-HUD')return;if(h.getAttribute('hotkeys')==='hidden'&&h._cwp&&h._cwp[h.getAttribute('profile')==='compact'?'c':'f'])h.style.setProperty('width',h._cwp[h.getAttribute('profile')==='compact'?'c':'f']+'px','important');else if(0)h.style.setProperty('width',h._cw+'px','important');else h.style.removeProperty('width')})).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['profile','hotkeys']})})();</script>
+(function(){new MutationObserver(m=>m.forEach(x=>{var h=x.target;if(h.tagName!=='PW-HUD')return;if(h.hasAttribute('docked'))return;if(h.getAttribute('hotkeys')==='hidden'&&h._cwp&&h._cwp[h.getAttribute('profile')==='compact'?'c':'f'])h.style.setProperty('width',h._cwp[h.getAttribute('profile')==='compact'?'c':'f']+'px','important');else if(0)h.style.setProperty('width',h._cw+'px','important');else h.style.removeProperty('width')})).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['profile','hotkeys']})})();</script>
 <script>/* v2 HUD: troca de perfil e mostrar/esconder atalhos com fade simples (sem animar tamanho nem mover elementos) */
 (function(){var P=customElements.get('pw-hud');if(!P||P.prototype._xfW)return;P.prototype._xfW=1;var V=()=>document.documentElement.getAttribute('data-ds')==='v2',om=P.prototype._morph,od=P.prototype._deck;
  function xf(h,swap){var red=matchMedia('(prefers-reduced-motion: reduce)').matches,els=[h];
@@ -8664,3 +8668,14 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
  /* proximidade: 24px em volta do widget */
  var NEAR=24,lx=-1e4,ly=-1e4,raf=0;function near(){raf=0;document.querySelectorAll(W).forEach(w=>{if(!w.offsetWidth)return;var r=w.getBoundingClientRect(),n=lx>r.left-NEAR&&lx<r.right+NEAR&&ly>r.top-NEAR&&ly<r.bottom+NEAR;if(n!==w.hasAttribute('data-near'))w.toggleAttribute('data-near',n)})}
  document.addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;if(!raf)raf=requestAnimationFrame(near)},{passive:true});document.addEventListener('pointerleave',()=>{lx=ly=-1e4;near()})})();</script>
+<script>/* Modo clássico (v2): HUD inferior acoplada em cima do bate-papo, na largura do painel inferior, perfil reduzido */
+(function(){var g=document.getElementById('gsim'),h=document.getElementById('gsimHud'),B=document.getElementById('gsimDockB');if(!g||!h||!B)return;var V=()=>document.documentElement.getAttribute('data-ds')==='v2';
+ function place(){var on=V()&&g.classList.contains('classic')&&!B.hidden;if(!on){if(h.hasAttribute('docked')){h.removeAttribute('docked');['left','width','bottom'].forEach(k=>h.style.removeProperty(k));var sh=h.querySelector('pw-card.pwhd-shell');if(sh)sh.removeAttribute('corners');[document.querySelector('#gsimChat .pwbg-card'),B.querySelector(':scope>.pwdk-bg')].forEach(c0=>{if(c0)c0.removeAttribute('corners')});if(h._preP&&h._preP!==h.profile)h.setAttribute('profile',h._preP);h._preP=null}return}
+  if(!h.hasAttribute('docked')){h._preP=h.profile;h.setAttribute('docked','');if(h.profile!=='compact')h.setAttribute('profile','compact')}
+  var bw=2;var ch=document.getElementById('gsimChat'),R0=ch&&ch._dock===B&&ch.offsetWidth?ch:B;h.style.setProperty('left',R0.offsetLeft+'px','important');h.style.setProperty('width',R0.offsetWidth+'px','important');h.style.setProperty('bottom',(g.offsetHeight-R0.offsetTop-bw)+'px','important');
+  var sh=h.querySelector('pw-card.pwhd-shell');if(sh&&sh.getAttribute('corners')!=='1 1 0 0')sh.setAttribute('corners','1 1 0 0');
+  [document.querySelector('#gsimChat .pwbg-card'),B.querySelector(':scope>.pwdk-bg')].forEach(c=>{if(c&&c.getAttribute('corners')!=='0 0 1 1')c.setAttribute('corners','0 0 1 1')})}
+ var P=customElements.get('pw-dock');if(P&&!P.prototype._hudW){P.prototype._hudW=1;var o=P.prototype.layout;P.prototype.layout=function(){var r=o.apply(this,arguments);requestAnimationFrame(()=>requestAnimationFrame(place));return r}}
+ new MutationObserver(()=>requestAnimationFrame(place)).observe(g,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(()=>requestAnimationFrame(place)).observe(h,{attributes:true,attributeFilter:['profile','hotkeys']});
+ B.addEventListener('resize',()=>place());window.addEventListener('resize',()=>requestAnimationFrame(place))})();</script>
