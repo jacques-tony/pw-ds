@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.125.4
+- Modo clássico (v2): widgets dos painéis laterais voltam a ocupar a largura toda do painel (sem o respiro lateral); mantém 4px no topo e 2px entre widgets.
+
 ## 0.125.3
 - Mochila (v2): removido o traço amarelo da alça de redimensionar no rodapé (o redimensionamento continua funcionando).
 
