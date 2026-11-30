@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.125.3
+- Mochila (v2): removido o traço amarelo da alça de redimensionar no rodapé (o redimensionamento continua funcionando).
+
 ## 0.125.2
 - Modo clássico (v2): painéis voltam a ficar conectados, sobrepondo 2px para uma borda só (lateral, 2º painel e inferior/bate-papo).
 - Widgets dentro dos painéis laterais ficam a 2px da borda interna do painel (4px da beirada), com 2px entre eles — como uma caixa contornando cada widget.
