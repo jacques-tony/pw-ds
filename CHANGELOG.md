@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.132.1
+- Personalizar treinador: a prévia tem exatamente o mesmo tamanho e posição do personagem no mapa (mesmo sprite, nome e título).
+- Zoom (100%–250%, padrão 125%) aproxima a cena inteira — mapa e treinador juntos, centrado no personagem — como uma aproximação de câmera.
+
 ## 0.132.0
 - Simulação: cenário sem o personagem; o treinador agora é desenhado no jogo a partir do visual atual (sprite do outfit, título colorido, nome "testegm" e barra de vida). Ao confirmar a personalização ele muda no mapa.
 - Personalizar treinador (tela cheia): enquanto está aberto, o personagem do mapa some e a prévia fica exatamente no lugar dele; removida a mancha de desfoque que escondia o personagem antigo.
