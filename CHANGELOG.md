@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.135.1 — limpeza
+- Removidas 65 regras de estilo órfãs (cerca de 7,7 KB): usavam classes ou atributos que nenhum componente gera e que não aparecem em nenhuma página de documentação — sobras de versões anteriores (ex.: postura e botões antigos do widget Pokémon, efeitos e combos salvos do antigo Assistente de combo, pílula/zoom antigos do Personalizar, botão + da HUD).
+- Mantidas as variações de API pouco usadas no storybook (tons, tamanhos, tooltip, toast, estados de animação): fazem parte dos componentes e continuam valendo nos dois temas.
+- Classe interna `.pwhd-actions.v2` → `.pwhd-actions.pwhd-actbar`; comentários e textos do storybook sem "v1/v2".
+- Verificação: capturas das 128 seções nos dois temas sem diferença visual fora dos textos editados; testes de HUD, modos clássico/estendido, Personalizar, notificações e barra de spells iguais.
+
 ## 0.135.0 — tema padrão único (quebra de compatibilidade)
 - O antigo visual "v2" passa a ser o **padrão**: não precisa mais de `html[data-ds="v2"]`. O atributo `data-ds` deixa de existir.
 - O antigo visual "v1" vira o **tema clássico**: `data-pw-theme="classico"` no `<html>` (página inteira) ou `data-pw-theme`/`theme="classico"` em qualquer elemento. O Mewtwo continua herdando o clássico, sem mudança visual.
