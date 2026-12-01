@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.128.3
+- Mochila (v2): espaço abaixo da última fileira de slots igual ao de cima (16px; antes 24px).
+
 ## 0.128.2
 - Modo clássico: o primeiro widget de cada painel lateral encosta no topo (sem o espaço de 4px); continua 2px entre widgets.
 
