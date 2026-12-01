@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.133.3
+- Personalizar treinador: removido o texto "cada linha é um tom" da paleta.
+- Conjuntos salvos e cores favoritas podem ser removidos: um × aparece no canto ao passar o mouse (ou focar) e apaga o item.
+
 ## 0.133.2
 - Personalizar treinador: itens selecionados (efeitos, títulos, partes, visuais e linhas do resumo) com o contorno amarelo por dentro e 3px de folga nas listas, sem cortar nem passar da borda; sem efeito de crescer no hover.
 
