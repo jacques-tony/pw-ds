@@ -3252,7 +3252,7 @@ html body pw-widget-outfit[full] .pwfo .pwfo-it:not(#a)>.pwc-content{display:gri
 .gsim-wrap:has(pw-widget-outfit[full]) .gsim-full{display:none!important}
 pw-widget-outfit .pwfo-ic{display:inline-grid;place-items:center;width:18px;height:18px;flex:none;font-style:normal}pw-widget-outfit .pwfo-ic svg{width:100%;height:100%}pw-widget-outfit .pwfo-pi .pwfo-ic{width:22px;height:22px}pw-widget-outfit .pwfo-lk .pwfo-ic,pw-widget-outfit .pwfo-ck .pwfo-ic{width:12px;height:12px}pw-widget-outfit .pwfo-cv{width:14px;height:14px;opacity:.7}
 pw-widget-outfit .pwfo-cover{position:absolute;width:180px;height:180px;transform:translate(-50%,-50%);border-radius:50%;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:radial-gradient(circle,#000 45%,transparent 70%);mask-image:radial-gradient(circle,#000 45%,transparent 70%);pointer-events:none;z-index:1}
-html body pw-widget-outfit .pwfo :is(.pwfo-part,.pwfo-row,.pwfo-it,.pwfo-sum.cur)[aria-checked="true"]:not(#a),html body pw-widget-outfit .pwfo .pwfo-sum.cur:not(#a){box-shadow:0 0 0 2px var(--v2-volt,#FFE14D);border-radius:10px}
+html body pw-widget-outfit .pwfo :is(.pwfo-part,.pwfo-row,.pwfo-it,.pwfo-sum.cur)[aria-checked="true"]:not(#a),html body pw-widget-outfit .pwfo .pwfo-sum.cur:not(#a){box-shadow:inset 0 0 0 2px var(--v2-volt,#FFE14D);border-radius:10px}
 html body pw-widget-outfit .pwfo-tabs pw-button[appearance="outline"]:not(#a)>button{border-color:transparent!important;background:transparent!important}
 html body pw-widget-outfit .pwfo-tabs pw-button[appearance="outline"]:not(#a)>button:hover{background:var(--v2-line)!important}
 .gsim .gsim-player .gp{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
@@ -3273,6 +3273,8 @@ html body pw-widget-outfit .pwfo .pwfo-spr:not(#a){width:64px;height:64px;margin
 pw-widget-outfit .pwfo-chips pw-badge.pwfo-cnt{margin-left:6px}
 html body pw-widget-outfit .pwfo-tabs:not(#a){padding:5px;gap:4px}
 html body pw-widget-outfit .pwfo-tabs pw-button:not(#a)>button,html body pw-widget-outfit .pwfo-tabs pw-button:not(#a)>button:hover,html body pw-widget-outfit .pwfo-tabs pw-button:not(#a)>button:active{transform:none!important;border-radius:8px!important}
+html body pw-widget-outfit .pwfo :is(.pwfo-list,.pwfo-parts,.pwfo-sums,.pwfo-grid):not(#a){padding:3px}
+html body pw-widget-outfit .pwfo :is(.pwfo-row,.pwfo-part,.pwfo-it,.pwfo-sum):not(#a){transform:none!important}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none!important}
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}

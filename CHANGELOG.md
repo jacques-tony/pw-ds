@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.133.2
+- Personalizar treinador: itens selecionados (efeitos, títulos, partes, visuais e linhas do resumo) com o contorno amarelo por dentro e 3px de folga nas listas, sem cortar nem passar da borda; sem efeito de crescer no hover.
+
 ## 0.133.1
 - Personalizar treinador: abas sem o efeito de crescer no hover (não passam mais por cima da borda) e com 3px de folga até a borda do grupo.
 
