@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.127.3 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.127.4 — https://github.com/jacques-tony/pw-ds */
 (function(){
 if(window.PWDS&&window.PWDS.version)return;
 /* estilos embutidos: basta este <script> (funciona também em páginas que não podem carregar CSS externo) */
@@ -2187,7 +2187,7 @@ customElements.define('pw-widget-loot',PWWidgetLoot);
 class PWWidgetSpells extends HTMLElement{
   static get observedAttributes(){return ['orientation','locked','slot-tone','combo-key','compact']}
   get spells(){return this._s}
-  set spells(v){this._s=(Array.isArray(v)?v:[]).slice(0,12);this._def=this._s.map(x=>x&&x.id);if(this._init)this._render()}
+  set spells(v){this._s=(Array.isArray(v)?v:[]).slice(0,8);this._def=this._s.map(x=>x&&x.id);if(this._init)this._render()}
   connectedCallback(){if(this._init)return;this._init=true;var json=this.querySelector('script[type="application/json"]');if(json){try{this.spells=JSON.parse(json.textContent)}catch(e){}}if(!this._s)this.spells=[];
     var u=this._u='pwsp'+(++uidN);this.setAttribute('role','toolbar');if(!this.getAttribute('aria-label'))this.setAttribute('aria-label','Barra de spells');if(!this.getAttribute('orientation'))this.setAttribute('orientation','horizontal');this._cd={};
     this.innerHTML='<div class="pwsp-bar"><pw-card variant="tertiary" tone="neutral" class="pwsp-bg" aria-hidden="true"></pw-card><span class="pwsp-grip" role="button" tabindex="0" aria-label="Mover barra de spells (setas)" data-tip="Arraste para mover">'+pwIcon('grip')+'</span><span class="pwsp-lock" role="img" aria-label="Barra bloqueada" data-tip="Bloqueada · desbloqueie pelo menu">'+pwIcon('lock')+'</span><div class="pwsp-list"></div><pw-card variant="tertiary" tone="neutral" interactive state="idle" class="pwsp-slot pwsp-combo" role="button" tabindex="0" aria-label="Assistente de combo" data-tip="Assistente de combo">'+pwIcon('zap')+'</pw-card>'+
@@ -2597,5 +2597,5 @@ class PWWidgetOutfit extends HTMLElement{
     P.innerHTML=h;var c=P.querySelector('.pwof-only');if(c)c.addEventListener('change',()=>{this._only=c.checked!==undefined?c.checked:c.hasAttribute('checked');this._panel()})}
 }
 customElements.define('pw-widget-outfit',PWWidgetOutfit);
-window.PWDS=Object.assign(window.PWDS||{},{version:"0.127.3"});
+window.PWDS=Object.assign(window.PWDS||{},{version:"0.127.4"});
 })();
