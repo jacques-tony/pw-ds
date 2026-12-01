@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.136.4
+
+- pw-party (tema padrão): badge do atalho na mesma linha da barra de cooldown, à direita (a barra encolhe para caber).
+- Sprite centralizado na área do degradê, sem a badge por cima do rosto.
+
 ## 0.136.3
 
 - pw-party (tema padrão): lado direito do card com o fundo tradicional dos widgets (`--pw-surface-panel-top` → `--pw-surface-panel-bottom`) e borda `--pw-border-accent`, sem transparência própria.
