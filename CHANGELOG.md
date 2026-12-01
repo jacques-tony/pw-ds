@@ -27,6 +27,15 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.136.1
+
+- pw-party (tema padrão): card mais compacto no modo minimalista (184×40) e 240×56 no completo, com o nome do Pokémon.
+- Área do sprite 25% menor; sprite em close no rosto e recortado dentro do card; degradê mais centralizado e maior.
+- Tag do atalho no canto superior esquerdo; selecionado com sombra sutil; hover cresce 4%.
+- Editar ordem volta a deslocar os outros cards com animação.
+- Novo item "Definir atalho" no menu do card: edita a tecla de cada Pokémon (Ctrl+1… ou qualquer combinação).
+- Mover/Editar ordem: fundo com o mesmo padding em cima e embaixo, botão de confirmar alinhado ao primeiro card.
+
 ## 0.136.0
 - pw-party (tema padrão): novo card da equipe — à esquerda a arte animada do Pokémon sobre degradê azul com corte diagonal e a tag do atalho (`pw-badge`), à direita a barra de HP e a de recarga (`pw-progress`), tudo num `pw-card` tertiary de 260×56. O selecionado não cresce mais: só ganha a borda e o corte diagonal amarelos.
 - Novo campo `sprite` no time (`hud.data.team[i].sprite`): GIF animado do Pokémon. No tema clássico a arte aparece na janela esquerda do card quando não há `banner`.
