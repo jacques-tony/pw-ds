@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.132.0
+- Simulação: cenário sem o personagem; o treinador agora é desenhado no jogo a partir do visual atual (sprite do outfit, título colorido, nome "testegm" e barra de vida). Ao confirmar a personalização ele muda no mapa.
+- Personalizar treinador (tela cheia): enquanto está aberto, o personagem do mapa some e a prévia fica exatamente no lugar dele; removida a mancha de desfoque que escondia o personagem antigo.
+
 ## 0.131.0
 - pw-widget-outfit (v2): nova versão em tela cheia ao abrir (`show()`), no modelo "Dois painéis". O jogo fica desfocado nas bordas e nítido no centro, com a prévia do treinador (nome, título e barra) sobre o personagem. Topo: título e abas em pílula (Visual, Títulos, Efeitos, Cores) + Sair/Esc. Painel esquerdo: Visuais com filtros Todos/Liberados/Bloqueados, grade 3×3 com selo de selecionado e cadeado, paginação; Títulos/Efeitos em lista; Cores com as 4 partes, "Pintar todas as partes juntas", Copiar/Colar cores. Painel direito: "Seu visual" (resumo clicável com selo "mudou" e contador de mudanças) + Conjuntos salvos; na aba Cores vira a paleta 7×19 (claro → escuro) com Recentes e Favoritas. Rodapé: Aleatório, desfazer/refazer (Ctrl+Z / Ctrl+Shift+Z), barra de girar/andar/zoom (125%) e Restaurar/Cancelar/Confirmar. Cancelar ou Esc descartam as mudanças.
 
