@@ -27,6 +27,35 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.135.0 — tema padrão único (quebra de compatibilidade)
+- O antigo visual "v2" passa a ser o **padrão**: não precisa mais de `html[data-ds="v2"]`. O atributo `data-ds` deixa de existir.
+- O antigo visual "v1" vira o **tema clássico**: `data-pw-theme="classico"` no `<html>` (página inteira) ou `data-pw-theme`/`theme="classico"` em qualquer elemento. O Mewtwo continua herdando o clássico, sem mudança visual.
+- Quem usa a biblioteca sem atributo e quer manter o visual antigo precisa adicionar `data-pw-theme="classico"`.
+- Tokens do tema padrão renomeados por função (prefixo único `--pw-`):
+  - `--v2-panel-top` → `--pw-surface-panel-top`
+  - `--v2-panel-bot` → `--pw-surface-panel-bottom`
+  - `--v2-panel` → `--pw-surface-panel`
+  - `--v2-strip` → `--pw-surface-header`
+  - `--v2-card` → `--pw-surface-card`
+  - `--v2-slot` → `--pw-surface-slot`
+  - `--v2-field` → `--pw-surface-input`
+  - `--v2-track` → `--pw-surface-track`
+  - `--v2-tab` → `--pw-surface-tab`
+  - `--v2-border` → `--pw-border-accent`
+  - `--v2-line` → `--pw-border-line`
+  - `--v2-paper` → `--pw-text-strong`
+  - `--v2-muted` → `--pw-text-soft`
+  - `--v2-on-volt` → `--pw-on-accent-active`
+  - `--v2-volt` → `--pw-accent-active`
+  - `--v2-blue` → `--pw-accent-blue`
+  - `--v2-green` → `--pw-status-hp`
+  - `--v2-xp` → `--pw-status-xp`
+  - `--v2-red` → `--pw-status-danger`
+  - `--v2-amber` → `--pw-status-attention`
+- `tokens.json`: `primitivos`, `derivados`, `padrao` (sobrescritas do tema padrão) e `temas` (`classico`, `mewtwo` e os 18 tipos).
+- Storybook: o seletor v1/v2 virou Tema: Padrão / Clássico (guardado em `pwds-tema`; a escolha antiga `pwds-ver` é lida uma vez).
+- Verificação: capturas das 128 seções antes e depois, nos dois temas, sem diferença visual (só ruído do relógio da simulação). O tema clássico aplicado num elemento dá o mesmo resultado que na página inteira.
+
 ## 0.134.0
 - Personalizar treinador › Cores: partes na ordem do jogo (Cabeça, Corpo, Pernas, Pés, Pele, Acessório). A Pele tem paleta própria de 12 tons (#FCE6D6 → #3B2318) em grade 4×3; o Acessório usa a paleta completa. "Pintar todas as partes juntas" não altera a Pele.
 - Biblioteca: 21 comportamentos da v2 que estavam empilhados no fim do storybook (fora do `dist/`) foram incorporados ao bloco da biblioteca e agrupados por componente (pw-progress, pw-hud, pw-widget-minimap, pw-widget-chat, pw-widget-spells, pw-widget-pokemon, pw-widget-exit, pw-widget-notifications, pw-widget-outfit, pw-widget-options). O `pw-ds.js` agora contém tudo o que o storybook mostra; o que ficou no fim é só simulação do jogo.
