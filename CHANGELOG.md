@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.135.2
+- Personalizar treinador › Pele: paleta igual à do jogo (no ar desde 30/11), do mais claro ao mais escuro — #FFE0C4, #F6CFAE, #EDBE9A, #E0AC82, #D09A6E, #BD875B, #A8734A, #8F5F3B, #774C2E, #5E3A22, #452A18, #2F1C10.
+
 ## 0.135.1 — limpeza
 - Removidas 65 regras de estilo órfãs (cerca de 7,7 KB): usavam classes ou atributos que nenhum componente gera e que não aparecem em nenhuma página de documentação — sobras de versões anteriores (ex.: postura e botões antigos do widget Pokémon, efeitos e combos salvos do antigo Assistente de combo, pílula/zoom antigos do Personalizar, botão + da HUD).
 - Mantidas as variações de API pouco usadas no storybook (tons, tamanhos, tooltip, toast, estados de animação): fazem parte dos componentes e continuam valendo nos dois temas.
