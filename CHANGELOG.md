@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.132.2
+- Personagem (mapa e prévia): nome e título não ficam mais por cima do visual (espaço reservado para o sprite ampliado).
+- Personalizar treinador: botão de fechar sem o texto "Sair" e "Esc" ao lado; a informação fica no tooltip "Sair (Esc)".
+
 ## 0.132.1
 - Personalizar treinador: a prévia tem exatamente o mesmo tamanho e posição do personagem no mapa (mesmo sprite, nome e título).
 - Zoom (100%–250%, padrão 125%) aproxima a cena inteira — mapa e treinador juntos, centrado no personagem — como uma aproximação de câmera.
