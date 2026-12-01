@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.127.3
+- Opções › Interface › Opacidade: novo slider "Barra de spells" (60–100%), que controla a opacidade do widget de spells (soma com os 95% padrão; 100% ao aproximar o mouse).
+
 ## 0.127.2
 - pw-progress `shape="ring"`: o raio desconta a espessura extra do preenchimento, então o anel não é mais cortado nas laterais do canvas (aparecia reto à esquerda e à direita no anel de HP/XP da HUD).
 
