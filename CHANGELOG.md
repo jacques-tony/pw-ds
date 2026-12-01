@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.130.0
+- Simulação do jogo: novo cenário (praça com fonte). A área clicável do personagem foi reposicionada sobre o treinador no novo mapa — o clique direito continua abrindo o menu contextual (Examinar, Usar, Escolher roupa, Copiar nome).
+
 ## 0.129.2
 - Notificações: seguem a opacidade padrão das interfaces (95%, 100% ao aproximar o mouse) e o slider "Base dos widgets".
 
