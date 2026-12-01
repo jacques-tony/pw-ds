@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.129.2
+- Notificações: seguem a opacidade padrão das interfaces (95%, 100% ao aproximar o mouse) e o slider "Base dos widgets".
+
 ## 0.129.1
 - pw-widget-notifications: fica no canto superior direito (`--pwnt-top`/`--pwnt-right`, padrão 12px) e empilha alinhada à direita; sempre um único botão "Ver" (`action` vira o dado do evento; `action:false` esconde). Mídia até 56×40px.
 - Boas-vindas com o logo PWU (SVG enviado).
