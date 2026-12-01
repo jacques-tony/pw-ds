@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.136.3
+
+- pw-party (tema padrão): lado direito do card com o fundo tradicional dos widgets (`--pw-surface-panel-top` → `--pw-surface-panel-bottom`) e borda `--pw-border-accent`, sem transparência própria.
+- Equipe passa a seguir a opacidade padrão das interfaces (95%, ajustável pelo controle da HUD; volta a 100% ao aproximar o mouse).
+- Degradê do lado esquerdo mais claro: `--pw-accent-blue` no centro → `--pw-blue-400` → azul do painel.
+
 ## 0.136.2
 
 - pw-party: sprite 15% menor, em escala de pixel uniforme e centralizado no rosto via nova propriedade `face: [x%, y%]` do time.
