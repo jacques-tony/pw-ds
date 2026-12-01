@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.128.4
+- Opções (v2): o menu lateral não cobre mais a borda do modal no canto inferior esquerdo (recuo de 2px e raio de 8px acompanhando o canto).
+
 ## 0.128.3
 - Mochila (v2): espaço abaixo da última fileira de slots igual ao de cima (16px; antes 24px).
 
