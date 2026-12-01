@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.136.6
+
+- pw-party: ajuste fino do `face` no exemplo — Rapidash, Snorlax e Blastoise mais à esquerda; Dragonite mais acima e à esquerda; Gengar mais abaixo e à esquerda.
+
 ## 0.136.5
 
 - pw-party: texto da badge do atalho centralizado (ícone vazio da badge não ocupa mais espaço).
