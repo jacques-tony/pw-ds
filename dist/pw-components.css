@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.128.4 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.129.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -2867,6 +2867,28 @@ html[data-ds="v2"] body pw-widget-exit pw-card-header.pwex-head .pwh-label:not(:
 html[data-ds="v2"] body pw-widget-exit pw-card-header.pwex-head .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a)::before{content:""!important;display:inline-block!important;width:24px;height:24px;margin-right:-8px;background:var(--pwex-ic) center/contain no-repeat;flex:none}
 html[data-ds="v2"] body pw-widget-bag .pwbg-scroll:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){padding-bottom:12px!important}
 html[data-ds="v2"] body pw-widget-options .pwop-nav:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b){margin-left:calc(var(--pw-space-6) * -1 + 2px)!important;margin-bottom:calc((var(--pw-space-6) * 2 + 36px) * -1 + 6px)!important;border-bottom-left-radius:8px!important}
+/* ===================== COMPONENT: pw-widget-notifications (notificações flutuantes) ===================== */
+pw-widget-notifications{position:absolute;left:50%;top:var(--pwnt-top,96px);transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:calc(100% - 16px)}
+pw-widget-notifications .pwnt{pointer-events:auto;position:relative;width:min(400px,calc(100vw - 32px));height:auto!important;min-height:0!important;flex:none!important;--lift:0px}
+pw-widget-notifications .pwnt>.pwc-content{height:auto!important}
+pw-widget-notifications .pwnt>.pwc-content{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:12px!important}
+pw-widget-notifications .pwnt-media{width:40px;height:40px;display:grid;place-items:center;flex:none}
+pw-widget-notifications .pwnt-media img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+pw-widget-notifications .pwnt-media pw-icon{width:28px;height:28px;color:var(--v2-volt,var(--pw-text-title))}
+pw-widget-notifications .pwnt-txt{min-width:0;display:grid;gap:2px}
+pw-widget-notifications .pwnt-t{font:700 15px/1.25 "Archivo",system-ui,sans-serif;color:var(--v2-volt,var(--pw-text-title));margin:0}
+pw-widget-notifications .pwnt-m{font:500 13px/1.35 "Archivo",system-ui,sans-serif;color:var(--v2-paper,var(--pw-text-body));margin:0}
+pw-widget-notifications .pwnt-acts{display:flex;align-items:center;gap:4px}
+pw-widget-notifications .pwnt-x{position:absolute;top:4px;right:4px}
+pw-widget-notifications .pwnt[data-x] .pwnt-acts{margin-right:20px}
+pw-widget-notifications .pwnt-bar{position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--v2-line,rgba(255,255,255,.12));overflow:hidden}
+pw-widget-notifications .pwnt-bar i{display:block;height:100%;width:100%;background:var(--v2-border,var(--pw-filament));transform-origin:left;transform:scaleX(var(--pwnt-p,1))}
+pw-widget-notifications .pwnt[tone="success"] .pwnt-t{color:var(--pw-tone-success,#3ddc84)}
+pw-widget-notifications .pwnt[tone="error"] .pwnt-t{color:var(--pw-tone-error,#ff6b6b)}
+pw-widget-notifications .pwnt[tone="info"] .pwnt-t{color:#4BA3FF}
+pw-widget-notifications .pwnt-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]){--b-fg:var(--v2-paper,#F2F0EA);--b-bd:transparent;--b-bg:transparent;color:var(--v2-paper,#F2F0EA)}
+html body pw-widget-notifications .pwnt-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b)>button{border-color:transparent!important;background:transparent!important;color:color-mix(in srgb,var(--v2-paper,#F2F0EA) 70%,transparent)!important;box-shadow:none!important}
+html body pw-widget-notifications .pwnt-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b)>button:hover{color:var(--v2-paper,#F2F0EA)!important;background:var(--v2-line)!important}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none!important}
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
