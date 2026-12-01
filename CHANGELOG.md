@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.136.7
+
+- pw-party: `face` aceita um terceiro valor opcional de zoom (`face: [x%, y%, zoom]`, padrão 1) para ajustar o tamanho de cada sprite.
+- Enquadramento dos seis Pokémon do exemplo recalibrado pela referência enviada (posição e tamanho por Pokémon).
+
 ## 0.136.6
 
 - pw-party: ajuste fino do `face` no exemplo — Rapidash, Snorlax e Blastoise mais à esquerda; Dragonite mais acima e à esquerda; Gengar mais abaixo e à esquerda.
