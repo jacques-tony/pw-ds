@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.127.5
+- Loot stash (v2): slots vazios sem pokébola; "Coletar" em azul cheio (`variant="secondary"`) e "Enviar para stash" em azul outline; divisor acima dos botões em `--v2-line` (sem dourado).
+
 ## 0.127.4
 - pw-widget-spells: limite de 8 golpes (antes 12).
 - Exemplos com menos golpes: demo vertical com 4; no protótipo cada Pokémon tem a própria quantidade ao ser selecionado — Charizard 8, Blastoise 6, Gengar 5, Clefable 4, Caterpie 2, Metapod 1.
