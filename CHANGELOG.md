@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.136.5
+
+- pw-party: texto da badge do atalho centralizado (ícone vazio da badge não ocupa mais espaço).
+- Pontos de rosto (`face`) recalibrados nos seis Pokémon do exemplo para ficarem no centro da área do sprite.
+
 ## 0.136.4
 
 - pw-party (tema padrão): badge do atalho na mesma linha da barra de cooldown, à direita (a barra encolhe para caber).
