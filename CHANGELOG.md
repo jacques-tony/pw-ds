@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.136.0
+- pw-party (tema padrão): novo card da equipe — à esquerda a arte animada do Pokémon sobre degradê azul com corte diagonal e a tag do atalho (`pw-badge`), à direita a barra de HP e a de recarga (`pw-progress`), tudo num `pw-card` tertiary de 260×56. O selecionado não cresce mais: só ganha a borda e o corte diagonal amarelos.
+- Novo campo `sprite` no time (`hud.data.team[i].sprite`): GIF animado do Pokémon. No tema clássico a arte aparece na janela esquerda do card quando não há `banner`.
+- Protótipo: equipe com Gengar, Rapidash, Snorlax, Venomoth, Dragonite e Blastoise (GIFs animados); a barra de spells acompanha cada um.
+
 ## 0.135.2
 - Personalizar treinador › Pele: paleta igual à do jogo (no ar desde 30/11), do mais claro ao mais escuro — #FFE0C4, #F6CFAE, #EDBE9A, #E0AC82, #D09A6E, #BD875B, #A8734A, #8F5F3B, #774C2E, #5E3A22, #452A18, #2F1C10.
 
