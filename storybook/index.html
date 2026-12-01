@@ -8818,3 +8818,7 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
    if(near&&ho){try_(o.x-x,1);try_(o.x+o.w-(x+w),1);try_(o.x+o.w/2-(x+w/2),1)}
    if(nearx&&vo){try_(o.y-y,0);try_(o.y+o.h-(y+h),0)}});
   if(bx&&Math.abs(dx)<=T)x+=dx;if(by&&Math.abs(dy)<=T)y+=dy;return [x,y]}})();</script>
+<script>/* modo clássico: o bate-papo fixo nunca fica minimizado (volta como estava ao sair) */
+(function(){var g=document.getElementById('gsim'),c=document.getElementById('gsimChat');if(!g||!c)return;
+ function fix(){var cls=g.classList.contains('classic');if(cls&&c.hasAttribute('collapsed')){c._wasCol=1;c.toggle?c.toggle():c.removeAttribute('collapsed');if(c.hasAttribute('collapsed'))c.removeAttribute('collapsed')}else if(!cls&&c._wasCol){c._wasCol=0;if(!c.hasAttribute('collapsed')){c.toggle?c.toggle():c.setAttribute('collapsed','')}}}
+ new MutationObserver(fix).observe(g,{attributes:true,attributeFilter:['class']});new MutationObserver(()=>{if(g.classList.contains('classic')&&c.hasAttribute('collapsed'))fix()}).observe(c,{attributes:true,attributeFilter:['collapsed']})})();</script>

@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.128.1
+- Modo clássico: ao entrar com o bate-papo minimizado ele é expandido (o chat fixo nunca fica minimizado); ao voltar para o estendido ele volta minimizado.
+
 ## 0.128.0
 - Modal Sair (v2): header no padrão dos widgets — 44px, ícone de sair a 16px, título a 44px, fechar a 16px e centralizado; sem a linha divisória dupla.
 - pw-widget-spells: magnetismo ao arrastar — encosta a 2px de widgets, HUD inferior, barra superior e painéis (até 14px de distância), alinha bordas/centro e respeita 2px da borda da tela.
