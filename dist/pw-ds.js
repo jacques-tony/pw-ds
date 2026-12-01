@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.128.1 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.128.2 — https://github.com/jacques-tony/pw-ds */
 (function(){
 if(window.PWDS&&window.PWDS.version)return;
 /* estilos embutidos: basta este <script> (funciona também em páginas que não podem carregar CSS externo) */
@@ -2502,7 +2502,7 @@ class PWDock extends HTMLElement{
   undock(w,silent){if(w._dock!==this)return;this._ro.unobserve(w);w._dock=null;w.removeAttribute('docked');w._chamf=null;var u=w._undock||{};w.style.width=u.width||'';if(!this._vert())w.style.height=u.height||'';if(silent!=='keep'){}
     this.layout();if(w._mark)w._mark();if(silent!==true)this.dispatchEvent(new CustomEvent('undock',{bubbles:true,detail:{widget:w}}))}
   layout(){if(this._lay)return;this._lay=1;requestAnimationFrame(()=>{this._lay=0;if(this._rz){var g=this._rz;g.hidden=this.hidden;g.style.left=(this.offsetLeft+64)+'px';g.style.width=Math.max(0,this.offsetWidth-128)+'px';g.style.top=(this.offsetTop-4)+'px'}var x=this.offsetLeft,y=this.offsetTop,W=this.clientWidth,H=this.clientHeight,ws=this.widgets.sort((a,b)=>(a._dockOrder||0)-(b._dockOrder||0));
-    if(this._vert()){var v2=document.documentElement.getAttribute('data-ds')==='v2',ins=v2?4:0,t=y+ins;ws.forEach(w=>{if(w.classList.contains('dragging'))return;w.style.left=x+'px';w.style.right='auto';w.style.bottom='auto';w.style.top=t+'px';w.style.width=W+'px';t+=w.offsetHeight+(v2?2:-2)})}
+    if(this._vert()){var v2=document.documentElement.getAttribute('data-ds')==='v2',ins=0,t=y;ws.forEach(w=>{if(w.classList.contains('dragging'))return;w.style.left=x+'px';w.style.right='auto';w.style.bottom='auto';w.style.top=t+'px';w.style.width=W+'px';t+=w.offsetHeight+(v2?2:-2)})}
     else ws.forEach(w=>{if(w.classList.contains('dragging'))return;var ov=document.documentElement.getAttribute('data-ds')==='v2'?0:+(this.getAttribute('overlap')||0);w.style.left=(x-ov)+'px';w.style.top=y+'px';w.style.right='auto';w.style.bottom='auto';w.style.width=(W+ov*2)+'px';w.style.height=H+'px'});this._chamf()})}
   /* chanfros: cantos inferiores retos (encontram a borda da tela ou o bate-papo); superiores retos só quando tocam a borda da tela */
   _chamf(){var p=this.offsetParent;if(!p)return;var PW=p.clientWidth,PH=p.clientHeight,e=2,
@@ -2597,5 +2597,5 @@ class PWWidgetOutfit extends HTMLElement{
     P.innerHTML=h;var c=P.querySelector('.pwof-only');if(c)c.addEventListener('change',()=>{this._only=c.checked!==undefined?c.checked:c.hasAttribute('checked');this._panel()})}
 }
 customElements.define('pw-widget-outfit',PWWidgetOutfit);
-window.PWDS=Object.assign(window.PWDS||{},{version:"0.128.1"});
+window.PWDS=Object.assign(window.PWDS||{},{version:"0.128.2"});
 })();

@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.128.2
+- Modo clássico: o primeiro widget de cada painel lateral encosta no topo (sem o espaço de 4px); continua 2px entre widgets.
+
 ## 0.128.1
 - Modo clássico: ao entrar com o bate-papo minimizado ele é expandido (o chat fixo nunca fica minimizado); ao voltar para o estendido ele volta minimizado.
 
