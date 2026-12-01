@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.133.1
+- Personalizar treinador: abas sem o efeito de crescer no hover (não passam mais por cima da borda) e com 3px de folga até a borda do grupo.
+
 ## 0.133.0
 - Personalizar treinador: a área nítida acompanha o personagem e cresce com o zoom (nome e título não ficam mais desfocados em 250%).
 - Filtros dos visuais com contador em `pw-badge` (Todos 7, Liberados 5, Bloqueados 2).
