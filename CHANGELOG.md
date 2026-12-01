@@ -27,6 +27,14 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.136.2
+
+- pw-party: sprite 15% menor, em escala de pixel uniforme e centralizado no rosto via nova propriedade `face: [x%, y%]` do time.
+- Degradê da área do sprite com `--pw-blue-400` no centro.
+- Editar ordem: card arrastado acompanha o cursor sem atraso (sem transição durante a edição).
+- Mover: botão de confirmar centralizado no espaço lateral e alinhado ao primeiro card.
+- "Definir atalho" do Pokémon abre contextual ao lado do card, sem overlay, como nas hotkeys da HUD inferior.
+
 ## 0.136.1
 
 - pw-party (tema padrão): card mais compacto no modo minimalista (184×40) e 240×56 no completo, com o nome do Pokémon.
