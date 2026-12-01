@@ -38,6 +38,27 @@ window.PWDS=Object.assign(window.PWDS||{},{version:%s});
 })();
 ''' % (json.dumps(css_all), js_body, json.dumps(ver))
 (dist / 'pw-ds.js').write_text(js)
+
+# tokens.json: espelho 1:1 das variáveis CSS do DS (v1 = :root, derivados, v2 = html[data-ds="v2"], temas)
+def decls(body):
+    out={}
+    for m in re.finditer(r'(--[\w-]+)\s*:\s*([^;]+?)\s*(?:;|$)', body):
+        out[m.group(1)] = m.group(2).strip()
+    return out
+css_full = between('/* @pwds-css-start */', '/* @pwds-css-end */')
+nocomment = re.sub(r'/\*.*?\*/', '', css_full, flags=re.S)
+v2 = {}; themes = {}
+for m in re.finditer(r'([^{}]+)\{([^{}]*)\}', nocomment):
+    sel = m.group(1).strip(); body = m.group(2)
+    if '--' not in body: continue
+    if sel == 'html[data-ds="v2"]': v2.update(decls(body))
+    else:
+        t = re.fullmatch(r'\[data-pw-theme="([\w-]+)"\]', sel.split(',')[0].strip())
+        if t and body.strip().startswith('--'): themes.setdefault(t.group(1), {}).update(decls(body))
+tok = {'name': 'Poke World Design System', 'version': ver, 'source': 'storybook/index.html',
+       'v1': {'--f-display': '"Cinzel", "Trajan Pro", Georgia, serif', **decls(tokens_body)},
+       'derived': decls(re.sub(r'/\*.*?\*/', '', derived, flags=re.S)), 'v2': v2, 'themes': themes}
+(dist / 'tokens.json').write_text(json.dumps(tok, indent=2, ensure_ascii=False) + '\n')
 pkg = json.loads((root / 'package.json').read_text()); pkg['version'] = ver
 (root / 'package.json').write_text(json.dumps(pkg, indent=2, ensure_ascii=False) + '\n')
 print('dist/ gerado para v' + ver)

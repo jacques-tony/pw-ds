@@ -27,6 +27,14 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.134.0
+- Personalizar treinador › Cores: partes na ordem do jogo (Cabeça, Corpo, Pernas, Pés, Pele, Acessório). A Pele tem paleta própria de 12 tons (#FCE6D6 → #3B2318) em grade 4×3; o Acessório usa a paleta completa. "Pintar todas as partes juntas" não altera a Pele.
+- Biblioteca: 21 comportamentos da v2 que estavam empilhados no fim do storybook (fora do `dist/`) foram incorporados ao bloco da biblioteca e agrupados por componente (pw-progress, pw-hud, pw-widget-minimap, pw-widget-chat, pw-widget-spells, pw-widget-pokemon, pw-widget-exit, pw-widget-notifications, pw-widget-outfit, pw-widget-options). O `pw-ds.js` agora contém tudo o que o storybook mostra; o que ficou no fim é só simulação do jogo.
+- pw-progress `shape="ring"` (anéis de HP/XP desenhados em canvas) passa a fazer parte do componente de barras e progresso.
+- Novo `dist/tokens.json`: espelho 1:1 das variáveis do DS — v1 (384), derivados (18), v2 (114) e temas (Mewtwo e os 18 tipos).
+- XP usa o token `--v2-xp` (#4BA3FF) em vez de cor fixa.
+- Bate-papo v2: o fade das pontas da fileira de abas virou névoa pintada com a cor do header (`--v2-strip`), sem máscara.
+
 ## 0.133.3
 - Personalizar treinador: removido o texto "cada linha é um tom" da paleta.
 - Conjuntos salvos e cores favoritas podem ser removidos: um × aparece no canto ao passar o mouse (ou focar) e apaga o item.

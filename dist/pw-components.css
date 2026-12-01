@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.133.3 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.134.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -1996,7 +1996,7 @@ pw-widget-exit .pwex-acts pw-button{width:100%}
 html[data-ds="v2"]{
   --v2-panel:#09204A;--v2-panel-top:#0A2352;--v2-panel-bot:#071C41;--v2-strip:#173C7C;--v2-border:#3D72CF;--v2-line:rgba(157,240,255,.16);
   --v2-card:rgba(4,18,46,.55);--v2-slot:#0A2452;--v2-field:#091F4A;--v2-track:#061838;--v2-tab:#1A4185;
-  --v2-paper:#F2F0EA;--v2-muted:#A6B1CE;--v2-volt:#FFE14D;--v2-on-volt:#041330;--v2-blue:#1D7AEE;--v2-green:#3DDC84;--v2-xp:#4888F8;--v2-red:#FF5A5A;--v2-amber:#F0A35A;
+  --v2-paper:#F2F0EA;--v2-muted:#A6B1CE;--v2-volt:#FFE14D;--v2-on-volt:#041330;--v2-blue:#1D7AEE;--v2-green:#3DDC84;--v2-xp:#4BA3FF;--v2-red:#FF5A5A;--v2-amber:#F0A35A;
   --pw-font-title:"Archivo",system-ui,sans-serif;--pw-font-body:"Archivo",system-ui,sans-serif;--f-tab:"Archivo",system-ui,sans-serif;
   --pw-metal-0:var(--v2-volt);--pw-metal-1:var(--v2-volt);--pw-metal-2:var(--v2-volt);--pw-metal-3:var(--v2-volt);
   --pw-filament:var(--v2-border);--pw-glow:transparent;--pw-glow-soft:transparent;--pw-on-metal:var(--v2-on-volt);
@@ -2293,8 +2293,11 @@ html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar pw-button>button:not(:is(
 html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar>pw-button:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]){--bpx:0px}
 html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar>pw-button>button:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]){width:24px!important;padding:0!important}
 html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar .pwct-tw:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before,html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar .pwct-tw:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::after{display:none!important}
-html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar .pwct-tabs:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]){-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 12px),transparent)}
-html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar:has(>pw-button.pwct-off[data-c="prev"]) .pwct-tabs:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 12px),transparent)}
+html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar .pwct-tw:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]){position:relative}
+html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar .pwct-tw:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before,html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar .pwct-tw:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::after{content:"";position:absolute;top:0;bottom:0;width:12px;z-index:2;pointer-events:none}
+html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar .pwct-tw:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{left:0;width:8px;background:linear-gradient(90deg,var(--v2-strip),transparent)}
+html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar .pwct-tw:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::after{right:0;background:linear-gradient(270deg,var(--v2-strip),transparent)}
+html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar:has(>pw-button.pwct-off[data-c="prev"]) .pwct-tw:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none}
 html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar .pwct-tab pw-badge:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]){transform:scale(.85)}
 html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]){margin-top:0!important;margin-bottom:0!important;padding:0!important;transform:none!important;top:auto!important}
 html[data-ds="v2"] pw-widget-chat .pwbg-head>.pwct-bar .pwct-tabs:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]){height:32px!important;padding:4px 2px!important;margin:-4px 0!important;box-sizing:border-box;overflow-y:hidden}
@@ -2838,9 +2841,9 @@ html body pw-widget-spells[compact]:not(.sc-cfg) .pwsp-list:not(:is([data-pw-the
 html[data-ds="v2"] body pw-hud .pwhd-slot.empty:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a) .pwc-content>svg{display:none!important}
 html body pw-widget-spells[compact]:not(.sc-cfg) .pwsp-bar:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a)::after{display:none!important}
 html body pw-widget-spells[compact] .pwsc:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){width:470px!important;min-width:470px!important}
-html[data-ds="v2"] body pw-hud .pwhd-stat.xp:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a) .pwp-fill{background:linear-gradient(90deg,#4BA3FF,#4BA3FF)!important}
-html[data-ds="v2"] body pw-hud pw-progress.pwhd-ring.rxp:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a) .pwp-rf{stroke:#4BA3FF!important}
-html[data-ds="v2"] body pw-hud .pwhd-rinfo .x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){color:#4BA3FF!important}
+html[data-ds="v2"] body pw-hud .pwhd-stat.xp:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a) .pwp-fill{background:var(--v2-xp)!important}
+html[data-ds="v2"] body pw-hud pw-progress.pwhd-ring.rxp:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a) .pwp-rf{stroke:var(--v2-xp)!important}
+html[data-ds="v2"] body pw-hud .pwhd-rinfo .x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){color:var(--v2-xp)!important}
 html[data-ds="v2"] body pw-widget-bag .pwbg-resize:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a)::after{display:none!important}
 html[data-ds="v2"] body .gsim.classic pw-hud[docked]:not([profile="compact"]) pw-card.pwhd-shell:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b)>.pwc-content{padding-left:12px!important;padding-right:12px!important}
 html[data-ds="v2"] body .gsim.classic pw-hud[docked]:not([profile="compact"]) .pwhd-body:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b){grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)!important;width:100%!important;justify-content:stretch!important}
@@ -2885,7 +2888,7 @@ pw-widget-notifications .pwnt-bar{position:absolute;left:12px;right:12px;bottom:
 pw-widget-notifications .pwnt-bar i{display:block;height:100%;width:100%;background:var(--v2-border,var(--pw-filament));transform-origin:left;transform:scaleX(var(--pwnt-p,1))}
 pw-widget-notifications .pwnt[tone="success"] .pwnt-t{color:var(--pw-tone-success,#3ddc84)}
 pw-widget-notifications .pwnt[tone="error"] .pwnt-t{color:var(--pw-tone-error,#ff6b6b)}
-pw-widget-notifications .pwnt[tone="info"] .pwnt-t{color:#4BA3FF}
+pw-widget-notifications .pwnt[tone="info"] .pwnt-t{color:var(--v2-xp,#4BA3FF)}
 pw-widget-notifications .pwnt-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]){--b-fg:var(--v2-paper,#F2F0EA);--b-bd:transparent;--b-bg:transparent;color:var(--v2-paper,#F2F0EA)}
 html body pw-widget-notifications .pwnt-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b)>button{border-color:transparent!important;background:transparent!important;color:color-mix(in srgb,var(--v2-paper,#F2F0EA) 70%,transparent)!important;box-shadow:none!important}
 html body pw-widget-notifications .pwnt-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b)>button:hover{color:var(--v2-paper,#F2F0EA)!important;background:var(--v2-line)!important}
@@ -3012,6 +3015,9 @@ pw-widget-outfit :is(.pwfo-setw,.pwfo-favw):is(:hover,:focus-within) .pwfo-rm{op
 pw-widget-outfit .pwfo-rm:hover{background:var(--pw-tone-error,#e5484d);box-shadow:none}
 pw-widget-outfit .pwfo-rm:focus-visible{opacity:1;outline:2px solid var(--v2-paper,#fff)}
 html body pw-widget-outfit .pwfo .pwfo-ends:not(#a){justify-content:space-between}
+pw-widget-outfit .pwfo-skin{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:none}
+pw-widget-outfit .pwfo-skin .pwfo-c{height:56px;border-radius:8px;display:grid;align-items:end;justify-items:start;padding:6px;font:700 11px/1 "Archivo",system-ui,sans-serif;color:rgba(0,0,0,.55)}
+pw-widget-outfit .pwfo-skin .pwfo-c:nth-child(n+8){color:rgba(255,255,255,.7)}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none!important}
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
