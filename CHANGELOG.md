@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.131.0
+- pw-widget-outfit (v2): nova versão em tela cheia ao abrir (`show()`), no modelo "Dois painéis". O jogo fica desfocado nas bordas e nítido no centro, com a prévia do treinador (nome, título e barra) sobre o personagem. Topo: título e abas em pílula (Visual, Títulos, Efeitos, Cores) + Sair/Esc. Painel esquerdo: Visuais com filtros Todos/Liberados/Bloqueados, grade 3×3 com selo de selecionado e cadeado, paginação; Títulos/Efeitos em lista; Cores com as 4 partes, "Pintar todas as partes juntas", Copiar/Colar cores. Painel direito: "Seu visual" (resumo clicável com selo "mudou" e contador de mudanças) + Conjuntos salvos; na aba Cores vira a paleta 7×19 (claro → escuro) com Recentes e Favoritas. Rodapé: Aleatório, desfazer/refazer (Ctrl+Z / Ctrl+Shift+Z), barra de girar/andar/zoom (125%) e Restaurar/Cancelar/Confirmar. Cancelar ou Esc descartam as mudanças.
+
 ## 0.130.0
 - Simulação do jogo: novo cenário (praça com fonte). A área clicável do personagem foi reposicionada sobre o treinador no novo mapa — o clique direito continua abrindo o menu contextual (Examinar, Usar, Escolher roupa, Copiar nome).
 
