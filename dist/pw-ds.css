@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.127.5 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.128.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -3041,6 +3041,11 @@ html[data-ds="v2"] body pw-hud:not([profile="compact"])[hotkeys="hidden"] pw-car
 html[data-ds="v2"] body pw-hud:not([profile="compact"]) .pwhd-profile .pwhd-avatar:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b)>img{left:-2.9px!important;top:-2.9px!important;width:82.8px!important;height:82.8px!important;clip-path:circle(34.5px at 50% 50%)!important;object-fit:cover!important;object-position:50% 8%!important}
 html[data-ds="v2"] body pw-widget-loot .pwbg-slot.empty:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a) .pwc-content>svg{display:none!important}
 html[data-ds="v2"] body pw-widget-loot .pwlt-sep:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){background:var(--v2-line)!important;border-color:var(--v2-line)!important}
+html[data-ds="v2"] body pw-widget-exit pw-card-header.pwex-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){height:44px!important;min-height:44px!important;box-sizing:border-box}
+html[data-ds="v2"] body pw-widget-exit pw-card.pwex-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){margin-top:-2px!important}
+html[data-ds="v2"] body pw-widget-exit pw-button.pwex-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b){top:-37px!important;right:16px!important}
+html[data-ds="v2"] body pw-widget-exit pw-card-header.pwex-head .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b){gap:12px!important;margin-left:-4px!important;position:relative;top:-1px}
+html[data-ds="v2"] body pw-widget-exit pw-card-header.pwex-head .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a)::before{content:""!important;display:inline-block!important;width:24px;height:24px;margin-right:-8px;background:var(--pwex-ic) center/contain no-repeat;flex:none}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none!important}
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}

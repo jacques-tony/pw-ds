@@ -3130,6 +3130,11 @@ html[data-ds="v2"] body pw-hud:not([profile="compact"])[hotkeys="hidden"] pw-car
 html[data-ds="v2"] body pw-hud:not([profile="compact"]) .pwhd-profile .pwhd-avatar:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b)>img{left:-2.9px!important;top:-2.9px!important;width:82.8px!important;height:82.8px!important;clip-path:circle(34.5px at 50% 50%)!important;object-fit:cover!important;object-position:50% 8%!important}
 html[data-ds="v2"] body pw-widget-loot .pwbg-slot.empty:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a) .pwc-content>svg{display:none!important}
 html[data-ds="v2"] body pw-widget-loot .pwlt-sep:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){background:var(--v2-line)!important;border-color:var(--v2-line)!important}
+html[data-ds="v2"] body pw-widget-exit pw-card-header.pwex-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){height:44px!important;min-height:44px!important;box-sizing:border-box}
+html[data-ds="v2"] body pw-widget-exit pw-card.pwex-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a){margin-top:-2px!important}
+html[data-ds="v2"] body pw-widget-exit pw-button.pwex-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b){top:-37px!important;right:16px!important}
+html[data-ds="v2"] body pw-widget-exit pw-card-header.pwex-head .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a):not(#b){gap:12px!important;margin-left:-4px!important;position:relative;top:-1px}
+html[data-ds="v2"] body pw-widget-exit pw-card-header.pwex-head .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"]):not(#a)::before{content:""!important;display:inline-block!important;width:24px;height:24px;margin-right:-8px;background:var(--pwex-ic) center/contain no-repeat;flex:none}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none!important}
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -7781,11 +7786,11 @@ class PWWidgetSpells extends HTMLElement{
   _swap(a,b){if(a===b)return;var s=this._s;this._flip(()=>{var t=s[a];s[a]=s[b];s[b]=t;this._render()});this.dispatchEvent(new CustomEvent('reorder',{bubbles:true,detail:{order:s.map(x=>x&&x.id)}}))}
   resetOrder(){var d=this._def||[];this._flip(()=>{this._s.sort((a,b)=>d.indexOf(a&&a.id)-d.indexOf(b&&b.id));this._render()});this.dispatchEvent(new CustomEvent('reorder',{bubbles:true,detail:{order:this._s.map(x=>x&&x.id),reset:true}}))}
   /* mover pela alça (arrastar ou setas); fica dentro do contêiner; também gruda nos outros widgets */
-  _moveInit(){var g=this.querySelector('.pwsp-grip'),P=()=>this.offsetParent||document.body,clamp=(x,y)=>{var p=P(),m=4;return [Math.max(m,Math.min(p.clientWidth-this.offsetWidth-m,x)),Math.max(m,Math.min(p.clientHeight-this.offsetHeight-m,y))]},
+  _moveInit(){var g=this.querySelector('.pwsp-grip'),P=()=>this.offsetParent||document.body,clamp=(x,y)=>{var p=P(),m=document.documentElement.getAttribute('data-ds')==='v2'?2:4;return [Math.max(m,Math.min(p.clientWidth-this.offsetWidth-m,x)),Math.max(m,Math.min(p.clientHeight-this.offsetHeight-m,y))]},
       set=(x,y,ev)=>{var c=clamp(x,y);this.style.left=c[0]+'px';this.style.top=c[1]+'px';this.style.right='auto';this.style.bottom='auto';this.style.transform='none';if(ev)this.dispatchEvent(new CustomEvent('move',{bubbles:true,detail:{left:c[0],top:c[1]}}))};
     g.addEventListener('pointerdown',e=>{if(e.button!==0||this.hasAttribute('locked'))return;e.preventDefault();var S=(this.getBoundingClientRect().width/this.offsetWidth)||1,x0=e.clientX,y0=e.clientY,l0=this.offsetLeft,t0=this.offsetTop;this.classList.add('moving');
       PWWidgetBag._z=(PWWidgetBag._z||10)+1;this.style.zIndex=PWWidgetBag._z;
-      var mv=ev=>set(l0+(ev.clientX-x0)/S,t0+(ev.clientY-y0)/S),up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);this.classList.remove('moving');set(this.offsetLeft,this.offsetTop,true)};
+      var mv=ev=>{var q=this._snap?this._snap(l0+(ev.clientX-x0)/S,t0+(ev.clientY-y0)/S):[l0+(ev.clientX-x0)/S,t0+(ev.clientY-y0)/S];set(q[0],q[1])},up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);this.classList.remove('moving');set(this.offsetLeft,this.offsetTop,true)};
       document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up)});
     g.addEventListener('keydown',e=>{var d={ArrowUp:[0,-16],ArrowDown:[0,16],ArrowLeft:[-16,0],ArrowRight:[16,0]}[e.key];if(!d||this.hasAttribute('locked'))return;e.preventDefault();set(this.offsetLeft+d[0],this.offsetTop+d[1],true)})}
 }
@@ -8800,3 +8805,16 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
 (function(){var h=document.getElementById('gsimHud'),sp=document.getElementById('gsimSpells');if(!h||!sp)return;var all=(sp.spells||[]).slice(),N={charizard:8,blastoise:6,gengar:5,caterpie:2,metapod:1,clefable:4};
  function set(t){if(!t)return;var k=String(t.name||t.id||'').toLowerCase(),n=N[k]!=null?N[k]:Math.min(8,all.length);sp.spells=all.slice(0,n)}
  h.addEventListener('teamselect',e=>set(e.detail&&e.detail.pokemon));sp.spells=all.slice(0,8)})();</script>
+<script>(function(){var o=window.PW_NAV_ICONS||{},v=(window.PWDS&&PWDS.version)||'0',u=o['exit@24']||('https://cdn.jsdelivr.net/gh/jacques-tony/pw-ds@'+v+'/icons/nav/24/exit.webp');document.querySelectorAll('pw-widget-exit').forEach(w=>w.style.setProperty('--pwex-ic','url("'+u+'")'))})();</script>
+<script>/* pw-widget-spells: magnetismo — encosta a 2px de widgets, HUD inferior, barra superior e painéis, e alinha as bordas */
+(function(){var P=customElements.get('pw-widget-spells');if(!P||P.prototype._snap)return;
+ P.prototype._snap=function(x,y){var p=this.offsetParent;if(!p)return [x,y];var PR=p.getBoundingClientRect(),S=(PR.width/p.offsetWidth)||1,w=this.offsetWidth,h=this.offsetHeight,G=2,T=14;
+  var os=[].slice.call(p.querySelectorAll(':scope>:is(pw-widget-bag,pw-widget-loot,pw-widget-pokemon,pw-widget-minimap,pw-widget-battle,pw-widget-stats,pw-widget-chat,pw-widget-outfit,pw-widget-combo):not([hidden]), :scope>pw-dock:not([hidden]), :scope>pw-hud:not([hidden])>pw-card.pwhd-shell, :scope>pw-navbar:not([collapsed]) .pwnb-bar')).filter(e=>e!==this&&e.offsetWidth).map(e=>{var r=e.getBoundingClientRect();return {x:(r.left-PR.left)/S,y:(r.top-PR.top)/S,w:r.width/S,h:r.height/S}});
+  var bx=null,by=null,dx=T+1,dy=T+1,try_=(d,ax)=>{if(Math.abs(d)<(ax?Math.abs(dx):Math.abs(dy))){if(ax){dx=d;bx=1}else{dy=d;by=1}}};
+  os.forEach(o=>{var vo=Math.min(y+h,o.y+o.h)-Math.max(y,o.y)>-T,ho=Math.min(x+w,o.x+o.w)-Math.max(x,o.x)>-T;
+   if(vo){try_(o.x+o.w+G-x,1);try_(o.x-G-(x+w),1)}
+   if(ho){try_(o.y+o.h+G-y,0);try_(o.y-G-(y+h),0)}
+   var near=Math.abs(o.y+o.h+G-y)<=T||Math.abs(o.y-G-(y+h))<=T,nearx=Math.abs(o.x+o.w+G-x)<=T||Math.abs(o.x-G-(x+w))<=T;
+   if(near&&ho){try_(o.x-x,1);try_(o.x+o.w-(x+w),1);try_(o.x+o.w/2-(x+w/2),1)}
+   if(nearx&&vo){try_(o.y-y,0);try_(o.y+o.h-(y+h),0)}});
+  if(bx&&Math.abs(dx)<=T)x+=dx;if(by&&Math.abs(dy)<=T)y+=dy;return [x,y]}})();</script>
