@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.133.0
+- Personalizar treinador: a área nítida acompanha o personagem e cresce com o zoom (nome e título não ficam mais desfocados em 250%).
+- Filtros dos visuais com contador em `pw-badge` (Todos 7, Liberados 5, Bloqueados 2).
+- Trocar de aba não recria o painel "Seu visual": só atualiza o que mudou (sem piscar); a animação fica para a troca resumo ↔ paleta.
+- Cores: novas partes Pele e Acessório (6 partes no total).
+
 ## 0.132.2
 - Personagem (mapa e prévia): nome e título não ficam mais por cima do visual (espaço reservado para o sprite ampliado).
 - Personalizar treinador: botão de fechar sem o texto "Sair" e "Esc" ao lado; a informação fica no tooltip "Sair (Esc)".

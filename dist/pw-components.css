@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.132.2 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.133.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -2894,7 +2894,7 @@ html[data-ds="v2"] body pw-widget-outfit[full]:not(#a):not(#b){position:absolute
 html body pw-widget-outfit[full]:not(#a):not(#b)>:not(.pwfo){display:none!important}
 pw-widget-outfit:not([full])>.pwfo{display:none}
 pw-widget-outfit .pwfo{position:absolute;inset:0;overflow:hidden;color:var(--v2-paper,#F2F0EA)}
-pw-widget-outfit .pwfo-blur{position:absolute;inset:0;-webkit-backdrop-filter:blur(9px) saturate(.9) brightness(.8);backdrop-filter:blur(9px) saturate(.9) brightness(.8);-webkit-mask-image:radial-gradient(ellipse 15% 30% at 50% 50%,transparent 40%,#000 100%);mask-image:radial-gradient(ellipse 15% 30% at 50% 50%,transparent 40%,#000 100%)}
+pw-widget-outfit .pwfo-blur{position:absolute;inset:0;-webkit-backdrop-filter:blur(9px) saturate(.9) brightness(.8);backdrop-filter:blur(9px) saturate(.9) brightness(.8);-webkit-mask-image:radial-gradient(ellipse var(--mw,15%) var(--mh,30%) at var(--mx,50%) var(--my,50%),transparent 45%,#000 100%);mask-image:radial-gradient(ellipse var(--mw,15%) var(--mh,30%) at var(--mx,50%) var(--my,50%),transparent 45%,#000 100%);transition:-webkit-mask-size .3s}
 pw-widget-outfit .pwfo-blur::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 50%,transparent 30%,rgba(4,14,34,.55) 100%),linear-gradient(180deg,rgba(4,14,34,.55),transparent 18%,transparent 82%,rgba(4,14,34,.6))}
 pw-widget-outfit .pwfo-top{position:absolute;left:50%;top:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:2}
 pw-widget-outfit .pwfo-title{margin:0;font:700 26px/1.1 "Archivo",system-ui,sans-serif;color:var(--v2-paper,#F2F0EA);text-shadow:0 2px 8px rgba(0,0,0,.55)}
@@ -3000,6 +3000,7 @@ html body pw-widget-outfit .pwfo .pwfo-name:not(#a){display:flex;flex-direction:
 html body pw-widget-outfit .pwfo .pwfo-name:not(#a) small{font-size:15px;font-weight:700}html body pw-widget-outfit .pwfo .pwfo-name:not(#a) b{font-size:16px;font-weight:700;color:#3DDC84}
 html body pw-widget-outfit .pwfo .pwfo-name:not(#a) i{width:40px;height:5px;margin-top:3px}
 html body pw-widget-outfit .pwfo .pwfo-spr:not(#a){width:64px;height:64px;margin:36px 0 0;transform:scale(1.7);transform-origin:50% 100%}
+pw-widget-outfit .pwfo-chips pw-badge.pwfo-cnt{margin-left:6px}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{display:none!important}
 html[data-ds="v2"] :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"]) *):not([theme="mewtwo"])::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
