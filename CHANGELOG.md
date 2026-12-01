@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.129.1
+- pw-widget-notifications: fica no canto superior direito (`--pwnt-top`/`--pwnt-right`, padrão 12px) e empilha alinhada à direita; sempre um único botão "Ver" (`action` vira o dado do evento; `action:false` esconde). Mídia até 56×40px.
+- Boas-vindas com o logo PWU (SVG enviado).
+
 ## 0.129.0
 - Novo componente `pw-widget-notifications`: notificações flutuantes no topo da tela feitas com `pw-card` primary e `pw-button`. Imagem ou ícone, título (cor por `tone`: padrão, success, error, info), mensagem, até 2 ações (1ª azul cheia, 2ª outline), fechar e barra de tempo. Pausa no hover/foco, empilha até `max` (3), duração por `duration` (0 = fixa), animação de entrada/saída e `aria-live`. API: `notify({...})`, `clear()`; eventos `show`, `action` (cancelável) e `close` (reason).
 - Protótipo: notificação de boas-vindas ao abrir o jogo; nova seção "Widget Notificação" com exemplos.
