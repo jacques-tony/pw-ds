@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.136.10
+
+- Novo avatar do personagem nas duas HUDs do storybook (simulação e demonstração), nos temas padrão e clássico: recorte só do rosto e cabelo, sem moldura, título ou textos da carta (192×192, WebP).
+
 ## 0.136.9
 
 - pw-widget-spells: assistente de combo atualiza na hora ao trocar o Pokémon (ou as spells) com ele aberto — título, quantidade de espaços e magias.
