@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.136.9
+
+- pw-widget-spells: assistente de combo atualiza na hora ao trocar o Pokémon (ou as spells) com ele aberto — título, quantidade de espaços e magias.
+- Combo guardado por Pokémon (atributo `pokemon`): cada um tem sua sequência e atalho; o badge do atalho na barra acompanha a troca.
+- Simulador: a troca de Pokémon na equipe define `pokemon` na barra de spells.
+
 ## 0.136.8
 
 - pw-widget-spells (assistente de combo): a quantidade de espaços do combo acompanha a quantidade de spells da barra (máx. 8); o limite ao adicionar/arrastar segue o mesmo número.

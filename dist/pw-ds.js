@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.136.8 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.136.9 — https://github.com/jacques-tony/pw-ds */
 (function(){
 if(window.PWDS&&window.PWDS.version)return;
 /* estilos embutidos: basta este <script> (funciona também em páginas que não podem carregar CSS externo) */
@@ -2680,10 +2680,10 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
    '<pw-button variant="ghost" size="sm" fx="none" particles="0" icon="close" data-sc="x" data-label="Fechar" aria-label="Fechar"></pw-button></div>'+
    '<div class="pwsc-ft"><span class="pwsc-key" tabindex="0" role="button" aria-label="Atalho do combo" data-tip="Clique e pressione a tecla" data-tip-pos="bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></svg><kbd>'+E(st.key||'—')+'</kbd></span><span class="sp"></span><pw-button size="sm" variant="ghost" fx="none" particles="0" data-sc="clear">Limpar</pw-button><pw-button size="sm" fx="none" particles="0" data-sc="save">Salvar combo</pw-button></div>';
   w.querySelectorAll('.pwsp-slot[data-i]').forEach(sl=>{var o=sp[+sl.dataset.i],k=o?seq.indexOf(o.id):-1;sl.classList.toggle('sc-used',k>-1);if(k>-1)sl.setAttribute('data-co',k+1);else sl.removeAttribute('data-co')})}
- function open(w){if(w._sc){close(w);return}var P=document.createElement('div');P.className='pwsc';P.setAttribute('role','dialog');P.setAttribute('aria-label','Assistente de combo');w._sc=P;w._scs=JSON.parse(JSON.stringify(w._combo||{seq:[],key:w.getAttribute('combo-key')||''}));w.appendChild(P);var cb=w.querySelector('.pwsp-combo');if(cb)cb.classList.add('on');draw(w);var host=w.offsetParent||document.body,wr=w.getBoundingClientRect(),hr=host.getBoundingClientRect();P.style.bottom='auto';P.style.top='calc(100% + 2px)';if(w.getAttribute('orientation')==='vertical'){P.style.top='auto';P.style.bottom='0';P.style.left='calc(100% + 2px)'}w.classList.add('sc-cfg');if(w.getAttribute('orientation')!=='vertical')P.style.setProperty('--pwsc-w',(w.querySelector('.pwsp-bar')||w).offsetWidth+'px');else P.style.setProperty('--pwsc-w','auto');if(w.getAttribute('orientation')!=='vertical'){var ov=wr.left+P.offsetWidth-hr.right;if(ov>0)P.style.left=(-ov-8)+'px'}
+ function open(w){if(w._sc){close(w);return}var P=document.createElement('div');P.className='pwsc';P.setAttribute('role','dialog');P.setAttribute('aria-label','Assistente de combo');w._sc=P;sync(w);w._scs=JSON.parse(JSON.stringify(w._combo||{seq:[],key:''}));w._scPk=pk(w);w.appendChild(P);var cb=w.querySelector('.pwsp-combo');if(cb)cb.classList.add('on');draw(w);var host=w.offsetParent||document.body,wr=w.getBoundingClientRect(),hr=host.getBoundingClientRect();P.style.bottom='auto';P.style.top='calc(100% + 2px)';if(w.getAttribute('orientation')==='vertical'){P.style.top='auto';P.style.bottom='0';P.style.left='calc(100% + 2px)'}w.classList.add('sc-cfg');if(w.getAttribute('orientation')!=='vertical')P.style.setProperty('--pwsc-w',(w.querySelector('.pwsp-bar')||w).offsetWidth+'px');else P.style.setProperty('--pwsc-w','auto');if(w.getAttribute('orientation')!=='vertical'){var ov=wr.left+P.offsetWidth-hr.right;if(ov>0)P.style.left=(-ov-8)+'px'}
   P.addEventListener('click',e=>{var t=e.target,st=w._scs;var p=t.closest('.pwsc-p');if(p){var k=st.seq.indexOf(p.dataset.id);if(k>-1)st.seq.splice(k,1);else if(st.seq.length<cnt(w))st.seq.push(p.dataset.id);draw(w);return}
    var q=t.closest('.pwsc-s');if(q&&st.seq[+q.dataset.q]){st.seq.splice(+q.dataset.q,1);draw(w);return}
-   var b=t.closest('[data-sc]');if(b){var a=b.dataset.sc;if(a==='x'||a==='cancel')close(w);else if(a==='clear'){st.seq=[];draw(w)}else if(a==='save'){w._combo=JSON.parse(JSON.stringify(st));keyBadge(w);w.dispatchEvent(new CustomEvent('combosave',{bubbles:true,detail:w._combo}));if(window.pwToast)pwToast('Combo salvo',{tone:'success'});close(w)}return}
+   var b=t.closest('[data-sc]');if(b){var a=b.dataset.sc;if(a==='x'||a==='cancel')close(w);else if(a==='clear'){st.seq=[];draw(w)}else if(a==='save'){w._combo=JSON.parse(JSON.stringify(st));(w._combos=w._combos||{})[pk(w)]=w._combo;keyBadge(w);w.dispatchEvent(new CustomEvent('combosave',{bubbles:true,detail:w._combo}));if(window.pwToast)pwToast('Combo salvo',{tone:'success'});close(w)}return}
    var kk=t.closest('.pwsc-key');if(kk){kk.removeAttribute('data-tip');document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));kk.classList.add('rec');kk.querySelector('kbd').textContent='…';var on=ev=>{if(['Shift','Control','Alt','Meta'].includes(ev.key))return;ev.preventDefault();ev.stopPropagation();document.removeEventListener('keydown',on,true);if(ev.key==='Backspace')st.key='';else if(ev.key!=='Escape')st.key=(ev.ctrlKey?'Ctrl+':'')+(ev.altKey?'Alt+':'')+(ev.shiftKey?'Shift+':'')+(ev.key.length===1?ev.key.toUpperCase():ev.key);draw(w)};document.addEventListener('keydown',on,true)}});
   P.addEventListener('dragstart',e=>{var p=e.target.closest('.pwsc-p');if(p)e.dataTransfer.setData('text/pwsc',p.dataset.id)});
   P.addEventListener('dragover',e=>{if(e.target.closest('.pwsc-s'))e.preventDefault()});
@@ -2693,7 +2693,15 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
  function close(w){if(!w._sc)return;w._sc.remove();w._sc=null;w.classList.remove('sc-cfg');w.querySelectorAll('.pwsp-slot[data-co],.sc-used').forEach(x=>{x.removeAttribute('data-co');x.classList.remove('sc-used')});var cb=w.querySelector('.pwsp-combo');if(cb)cb.classList.remove('on')}
  document.addEventListener('click',e=>{if(!V())return;var c=e.target.closest&&e.target.closest('pw-widget-spells .pwsp-combo');if(!c)return;var w=c.closest('pw-widget-spells');if(w.closest('[data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]'))return;e.stopImmediatePropagation();e.preventDefault();open(w)},true);
  document.addEventListener('click',e=>{var sl=e.target.closest&&e.target.closest('pw-widget-spells.sc-cfg .pwsp-slot[data-i]');if(!sl)return;var w=sl.closest('pw-widget-spells'),o=(w.spells||[])[+sl.dataset.i];e.stopImmediatePropagation();e.preventDefault();if(!o)return;var st=w._scs,k=st.seq.indexOf(o.id);if(k>-1)st.seq.splice(k,1);else if(st.seq.length<cnt(w))st.seq.push(o.id);draw(w)},true);
- window.PWSpellCombo={open:open,close:close}})();
+ /* combo por Pokémon: ao trocar o Pokémon (ou as spells) com o assistente aberto, ele se atualiza */
+ function pk(w){return w.getAttribute('pokemon')||'Charizard'}
+ function sync(w){var m=w._combos=w._combos||{},k=pk(w);if(w._comboPk===undefined){w._comboPk=k;if(!w._combo&&w.getAttribute('combo-key'))w._combo={seq:[],key:w.getAttribute('combo-key')};if(w._combo)m[k]=w._combo}
+  if(w._comboPk!==k){w._comboPk=k;w._combo=m[k]||null;keyBadge(w)}
+  var ids=(w.spells||[]).filter(Boolean).map(x=>x.id);if(w._combo)w._combo.seq=(w._combo.seq||[]).filter(id=>ids.indexOf(id)>-1).slice(0,cnt(w))}
+ function refresh(w){sync(w);if(!w._sc)return;var ids=(w.spells||[]).filter(Boolean).map(x=>x.id);if(w._scPk!==pk(w)){w._scPk=pk(w);w._scs=JSON.parse(JSON.stringify(w._combo||{seq:[],key:''}))}
+  w._scs.seq=w._scs.seq.filter(id=>ids.indexOf(id)>-1).slice(0,cnt(w));draw(w)}
+ var C=customElements.get('pw-widget-spells');if(C&&!C.prototype._scHook){C.prototype._scHook=1;var R=C.prototype._render;C.prototype._render=function(){var x=R.apply(this,arguments);try{refresh(this)}catch(e){}return x}}
+ window.PWSpellCombo={open:open,close:close,refresh:refresh}})();
 /* ── pw-hud ── */
 /* v2 HUD completo: hotkeys nos dois lados do avatar; botão + adiciona 2 (uma de cada lado) até o limite da tela; depois, setas andam de 2 em 2 */
 (function(){var P=customElements.get('pw-hud');if(!P||P.prototype._sidesW)return;P.prototype._sidesW=1;var o=P.prototype.render;
@@ -2905,5 +2913,5 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
  var oConf=P.confirm;P.confirm=function(){this._ok=1;var r=oConf.apply(this,arguments);if(!this.hidden)this._ok=0;return r};
  P.close=function(){clearInterval(this._wt2);if(this.hasAttribute('full')&&!this._ok&&this._init0)this._applyS(this._init0);this._ok=0;var r=oClose.apply(this,arguments);this.removeAttribute('full');return r};
 })();
-window.PWDS=Object.assign(window.PWDS||{},{version:"0.136.8"});
+window.PWDS=Object.assign(window.PWDS||{},{version:"0.136.9"});
 })();
