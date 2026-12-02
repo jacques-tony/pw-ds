@@ -27,6 +27,13 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.139.3
+
+- Ícones definitivos de Perfil, Pokéball Brokes (pilha de pokébolas) e Pokelog no menu do perfil (`PW_MENU_ICONS`); o Brokes e o rastreador usam o ícone das pokébolas no cabeçalho (atributo `icon` para trocar).
+- pw-nav-menu: 2px abaixo da barra visível (antes media do elemento inteiro, com a pokébola de recolher).
+- pw-widget-brokes: sprite com tamanho fixo (44px) e sem estourar a linha; seta de ordenação não desloca mais o ícone da pokébola, então números e ícones ficam na mesma coluna.
+- pw-widget-tracker: título “Rastreador” cabendo na largura padrão (cabeçalho um pouco mais justo).
+
 ## 0.139.2
 
 - pw-pagination (tema padrão): botões no padrão das abas — pílula sem contorno, página atual em amarelo (`--pw-selected-bg`), hover e desativado pelos tokens de botão secundário.
