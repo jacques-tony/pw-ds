@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.136.8
+
+- pw-widget-spells (assistente de combo): a quantidade de espaços do combo acompanha a quantidade de spells da barra (máx. 8); o limite ao adicionar/arrastar segue o mesmo número.
+- Painel do combo com largura mínima de 292px para caber atalho, "Limpar" e "Salvar combo" mesmo com poucas spells.
+
 ## 0.136.7
 
 - pw-party: `face` aceita um terceiro valor opcional de zoom (`face: [x%, y%, zoom]`, padrão 1) para ajustar o tamanho de cada sprite.
