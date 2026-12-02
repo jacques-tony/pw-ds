@@ -3535,6 +3535,11 @@ pw-keybind .pwkbd-foot pw-button>button{width:100%;justify-content:center}
 html:not([data-pw-theme="classico"]) pw-tabs .pwt-ghost{display:none!important}
 html:not([data-pw-theme="classico"]) pw-tab{transition:background-color .18s ease,color .18s ease}
 html:not([data-pw-theme="classico"]) pw-tab[data-arriving]{--fill-op:1!important;--stroke-op:1!important;--drop-op:1!important}
+/* pw-pagination no tema padrão: mesmos botões das abas (pílula sem contorno, selecionada em amarelo) */
+html:not([data-pw-theme="classico"]) pw-pagination button:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){border:0!important;border-radius:8px!important;background:var(--pw-btn-secondary-bg)!important;color:var(--pw-text-strong)!important;box-shadow:none!important;transition:background-color .15s,color .15s}
+html:not([data-pw-theme="classico"]) pw-pagination button:hover:not(:disabled):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){background:var(--pw-btn-secondary-hover)!important}
+html:not([data-pw-theme="classico"]) pw-pagination button[aria-current="page"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){background:var(--pw-selected-bg)!important;color:var(--pw-selected-text)!important;font-weight:var(--pw-font-weight-bold)}
+html:not([data-pw-theme="classico"]) pw-pagination button:disabled:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){opacity:var(--pw-btn-disabled-opacity,.45)!important;background:var(--pw-btn-secondary-disabled)!important}
 /* ===================== pw-widget-brokes (Pokéball Brokes) ===================== */
 pw-widget-brokes{position:absolute;z-index:120;display:block;width:820px;max-width:calc(100% - 16px);--bk-col:minmax(0,1fr)}
 pw-widget-brokes[hidden]{display:none}
@@ -3566,10 +3571,9 @@ pw-widget-brokes .pwbk-th .pwbk-ball{width:20px;height:20px}
 pw-widget-brokes .pwbk-rows{display:flex;flex-direction:column;height:calc(var(--bk-per,6) * 52px);overflow:hidden}
 pw-widget-brokes .pwbk-row{box-sizing:border-box;height:52px;flex:none;border-bottom:1px solid var(--pw-border-subtle);transition:background-color .15s}
 pw-widget-brokes .pwbk-row:hover{background:var(--pw-tint-row,rgba(242,240,234,.05))}
-pw-widget-brokes .pwbk-row.trk{box-shadow:inset 3px 0 0 var(--pw-text-accent)}
 pw-widget-brokes .pwbk-mon{display:flex;align-items:center;gap:var(--pw-space-3);min-width:0}
 pw-widget-brokes .pwbk-pic{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--pw-text-muted)}
-pw-widget-brokes .pwbk-pic img{width:112%;height:112%;max-width:none;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+pw-widget-brokes .pwbk-pic img{width:100%;height:100%;max-width:none;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 pw-widget-brokes .pwbk-pic>svg,pw-widget-brokes .pwbk-pic>.pwi-dual{width:20px;height:20px}
 pw-widget-brokes .pwbk-nm{display:flex;flex-direction:column;gap:2px;min-width:0}
 pw-widget-brokes .pwbk-nm b{font:var(--pw-font-weight-semibold) var(--pw-font-size-sm)/1.2 var(--pw-font-body);color:var(--pw-text-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3602,17 +3606,17 @@ body pw-widget-brokes .pwbk-wrap{height:auto!important}
 body pw-widget-brokes pw-card.pwbk-card{flex:none!important;height:auto!important}
 body pw-widget-brokes pw-card.pwbk-card>.pwc-content{display:block!important;padding:0!important;height:auto!important}
 /* ===================== pw-widget-tracker (rastreador do Brokes) ===================== */
-pw-widget-tracker{width:280px}
 pw-widget-tracker .pwtk-sub{display:flex;align-items:center;justify-content:space-between;gap:var(--pw-space-2);font-size:var(--pw-font-size-xs);color:var(--pw-text-muted);margin-bottom:var(--pw-space-2)}
 pw-widget-tracker .pwtk-sub b{color:var(--pw-text-title);font-variant-numeric:tabular-nums}
-pw-widget-tracker .pwtk-row>.pwc-content{flex-direction:row!important;align-items:center;gap:var(--pw-space-2)!important}
-pw-widget-tracker .pwtk-row .pwbw-pic{width:36px;height:36px}
+pw-widget-tracker .pwtk-row{cursor:pointer}
+pw-widget-tracker .pwtk-row>.pwc-content{flex-direction:row!important;align-items:center;gap:6px!important;padding-left:6px!important;padding-right:6px!important}
+pw-widget-tracker .pwtk-row .pwbw-pic{width:32px;height:32px;flex:none}
 pw-widget-tracker .pwtk-row .pwbw-pic{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important}
 pw-widget-tracker .pwtk-row .pwbw-pic img{width:115%;height:115%;max-width:none;object-fit:contain;image-rendering:pixelated}
 pw-widget-tracker .pwtk-info{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-width:0}
 pw-widget-tracker .pwtk-nm{display:flex;min-width:0}
 pw-widget-tracker .pwtk-nm b{font:var(--pw-font-weight-semibold) var(--pw-font-size-sm)/1.2 var(--pw-font-body);color:var(--pw-text-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-pw-widget-tracker .pwtk-tot{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:32px;text-align:right}
+pw-widget-tracker .pwtk-tot{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:24px;text-align:right}
 pw-widget-tracker .pwtk-tot b{font:var(--pw-font-weight-bold) var(--pw-font-size-md,15px)/1 var(--pw-font-body);color:var(--pw-text-accent);font-variant-numeric:tabular-nums}
 pw-widget-tracker .pwtk-tot small{font-weight:400;color:var(--pw-text-muted);font-size:var(--pw-font-size-2xs,11px);line-height:1}
 pw-widget-tracker .pwtk-row pw-button[data-un]{flex:none;opacity:.55;transition:opacity .15s}
@@ -8158,13 +8162,14 @@ class PWWidgetTracker extends PWWidgetBattle{
   get source(){return document.getElementById(this.getAttribute('for'))||document.querySelector('pw-widget-brokes')}
   connectedCallback(){if(this._init)return;this._init=true;var u=this._u='pwtk'+(++uidN);this.setAttribute('role','region');this._b={targets:[]};
     this.innerHTML='<pw-card variant="primary" fill="solid" glow="false" class="pwbg-card"><div class="pwbg-head"><img class="pwbg-ic" alt="" draggable="false" src="'+pwBallUri(PW_BALLS[0])+'"><span class="pwbg-ic2" hidden><img alt=""></span><div class="pwbg-tt"><h2 class="pwbg-title" id="'+u+'t"></h2><button type="button" class="pwbg-back" hidden>Voltar</button></div><div class="pwbg-acts">'+
-      '<pw-button variant="ghost" size="sm" fx="none" particles="0" icon="list" class="pwtk-open" aria-label="Abrir Pokéball Brokes" data-tip="Abrir Pokéball Brokes"></pw-button><pw-button variant="ghost" size="sm" fx="none" particles="0" data-a="collapse"></pw-button><pw-button variant="ghost" size="sm" fx="none" particles="0" data-a="lock"></pw-button><pw-button variant="ghost" size="sm" fx="none" particles="0" icon="close" data-a="close"></pw-button></div></div>'+
+      '<pw-button variant="ghost" size="sm" fx="none" particles="0" data-a="collapse"></pw-button><pw-button variant="ghost" size="sm" fx="none" particles="0" data-a="lock"></pw-button><pw-button variant="ghost" size="sm" fx="none" particles="0" icon="close" data-a="close"></pw-button></div></div>'+
       '<div class="pwbg-body pwbw-body pwtk-body" id="'+u+'b">'+
       '<pw-scroll class="pwbw-scroll"><div class="pwbw-list pwtk-list" role="list" aria-label="Pokémon rastreados"></div></pw-scroll></div></pw-card>'+
       '<div class="pwbg-resize" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Redimensionar rastreador (setas ↑ ↓)" data-tip="Arraste para redimensionar" data-tip-pos="bottom"></div>';
     this.setAttribute('aria-labelledby',u+'t');if(!this.getAttribute('heading'))this.setAttribute('heading','Brokes');
     this.querySelector('.pwbg-acts').addEventListener('click',e=>{var b=e.target.closest('pw-button[data-a]');if(!b)return;var a=b.dataset.a;if(a==='collapse')this.toggle();else if(a==='lock')this.toggleAttribute('locked');else this.close()});
-    this.addEventListener('click',e=>{if(e.target.closest('.pwtk-open,[data-open]')){var s=this.source;if(s){s.show();s.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}return}
+    var openB=q=>{var s=this.source;if(!s)return;s.show();if(q!=null){s._st.f='all';s._st.q=q;s._st.page=1;var Q=s.querySelector('.pwbk-q');if(Q){if(Q._in)Q._in.value=q;var inp=Q.querySelector('input');if(inp)inp.value=q}s._render()}s.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))};
+    this.addEventListener('click',e=>{if(e.target.closest('[data-open]')){openB();return}var rw=e.target.closest('.pwtk-row');if(rw&&!e.target.closest('pw-button[data-un]')){var pp=this.source&&this.source._get(rw.dataset.id);openB(pp?pp.name:null);return}
       var x=e.target.closest('pw-button[data-un]');if(x){var s2=this.source,id=x.dataset.un,row=x.closest('.pwtk-row'),go=()=>{if(s2)s2.track(id,false)};if(row&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var a=row.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(12px)'}],{duration:180,easing:'ease-in'});a.finished.then(go,go)}else go()}});
     this.addEventListener('pointerdown',()=>{PWWidgetBag._z=(PWWidgetBag._z||10)+1;this.style.zIndex=PWWidgetBag._z},true);
     var sc=this.querySelector('.pwbw-scroll'),bd=this.querySelector('.pwbw-body');this._more=()=>{bd.toggleAttribute('data-more',sc.scrollTop+sc.clientHeight<sc.scrollHeight-8);bd.toggleAttribute('data-less',sc.scrollTop>4);bd.style.setProperty('--wb-lt',sc.offsetTop+'px')};sc.addEventListener('scroll',this._more,{passive:true});new ResizeObserver(()=>this._more()).observe(sc);
@@ -8174,8 +8179,8 @@ class PWWidgetTracker extends PWWidgetBattle{
   _render(){var s=this.source,E=pwEsc,L=s&&s._p?s.tracked:[],B=s?s.balls:PW_BALLS,max=s?s.maxTracked:10;
     this.setAttribute('aria-description',L.length+' de '+max+' rastreados');
     this.querySelector('.pwtk-list').innerHTML=L.length?L.map(p=>{var t=pwBkTotal(p),bs=B.filter(b=>(p.balls||{})[b.id]).sort((a,b2)=>(p.balls[b2.id]||0)-(p.balls[a.id]||0));
-      return '<pw-card variant="tertiary" tone="neutral" class="pwbw-row pwtk-row" data-id="'+E(p.id)+'" role="listitem"><span class="pwbw-pic">'+(p.sprite?'<img src="'+E(p.sprite)+'" alt="">':pwIcon('ball'))+'</span><span class="pwtk-info"><span class="pwtk-nm"><b>'+E(p.name)+'</b></span>'+
-        '<span class="pwtk-balls">'+bs.slice(0,bs.length>3?2:3).map(b=>'<span class="pwbk-chip" aria-label="'+E(b.name)+': '+p.balls[b.id]+'"><span class="pwbk-ball">'+pwBallSvg(b)+'</span>'+pwBkNum(p.balls[b.id])+'</span>').join('')+(bs.length>3?'<span class="pwbk-chip more">+'+(bs.length-2)+'</span>':'')+'</span></span><span class="pwtk-tot" aria-label="Total '+t+'"><b>'+pwBkNum(t)+'</b><small>total</small></span>'+
+      return '<pw-card variant="tertiary" tone="neutral" class="pwbw-row pwtk-row" data-id="'+E(p.id)+'" role="listitem" aria-label="'+E(p.name)+': '+t+' pokébolas. Abrir no Pokéball Brokes"><span class="pwbw-pic">'+(p.sprite?'<img src="'+E(p.sprite)+'" alt="">':pwIcon('ball'))+'</span><span class="pwtk-info"><span class="pwtk-nm"><b>'+E(p.name)+'</b></span>'+
+        '<span class="pwtk-balls">'+bs.slice(0,bs.length>2?1:2).map(b=>'<span class="pwbk-chip" aria-label="'+E(b.name)+': '+p.balls[b.id]+'"><span class="pwbk-ball">'+pwBallSvg(b)+'</span>'+pwBkNum(p.balls[b.id])+'</span>').join('')+(bs.length>2?'<span class="pwbk-chip more">+'+(bs.length-1)+'</span>':'')+'</span></span><span class="pwtk-tot" aria-label="Total '+t+'"><b>'+pwBkNum(t)+'</b><small>total</small></span>'+
         '<pw-button variant="ghost" size="xs" fx="none" particles="0" icon="close" data-un="'+E(p.id)+'" aria-label="Parar de rastrear '+E(p.name)+'" data-tip="Parar de rastrear"></pw-button></pw-card>'}).join(''):
       '<pw-empty size="sm" icon="eye" heading="Nada rastreado">Escolha até '+max+' Pokémon no Pokéball Brokes.<pw-button variant="secondary" size="sm" fx="none" particles="0" data-open>Abrir Pokéball Brokes</pw-button></pw-empty>'}
   _limits(){var r=super._limits();if(!this.querySelector('.pwtk-row'))r.min=r.max;return r}

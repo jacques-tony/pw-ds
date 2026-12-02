@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.139.2
+
+- pw-pagination (tema padrão): botões no padrão das abas — pílula sem contorno, página atual em amarelo (`--pw-selected-bg`), hover e desativado pelos tokens de botão secundário.
+- pw-widget-brokes: sem o traço lateral nos rastreados; sprite cabe inteira na linha (não corta na última linha da tabela).
+- pw-widget-tracker: mesma largura da mochila e dos outros widgets (224px); cabeçalho só com recolher, bloquear e fechar; clicar num rastreado abre o Brokes já buscando por ele; 1 pokébola + “+n” por linha.
+
 ## 0.139.1
 
 - pw-nav-menu: abre a 2px da barra superior.
