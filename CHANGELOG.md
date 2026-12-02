@@ -27,6 +27,18 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.139.0
+
+- Novo `pw-widget-brokes` (Pokéball Brokes): pokébolas lançadas por Pokémon.
+  - Tabela com as 7 pokébolas (Poké, Great, Super, Ultra, Elemental, Premier, PWU) uma vez só no cabeçalho; clique em qualquer coluna para ordenar.
+  - Zeros apagados e maior valor da linha em destaque; total por Pokémon.
+  - Busca por nome ou número, abas Todos / Favoritos / Rastreados, paginação, “Por pokébola” (desligado: barra de distribuição + 3 mais usadas).
+  - Ações por linha: só favoritar e rastrear (limite `max-tracked`, padrão 10). Estados vazios para busca, favoritos, rastreados e sem dados.
+  - API: `pokemon`, `balls` (troque os ícones provisórios por `sprite`), `add(id, ball, n)`, `track()`, `favorite()`, eventos `track`, `favorite`, `trackchange`, `opentracker`.
+- Novo `pw-widget-tracker` (rastreador): widget com a casca padrão (recolher, bloquear, fechar, arrastar, redimensionar) ligado ao Brokes por `for`; mostra total e pokébolas usadas de cada rastreado e permite parar de rastrear.
+- Novo `pw-nav-menu`: menu contextual da barra superior ancorado num `pw-nav-item` (`for`). Na simulação, o Perfil abre Perfil, Pokéball Brokes e Pokelog.
+- Storybook: seção Global Navigation › Widget Pokéball Brokes.
+
 ## 0.138.0
 
 - Nova paleta **preta** do tema padrão: `<html data-pw-palette="preto">` (ou em qualquer elemento), `pwSetPalette('preto'|'azul')`, evento `pw-palette`. A azul segue como padrão (sem atributo); o tema clássico não usa paletas.
