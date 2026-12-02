@@ -27,6 +27,20 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.138.0
+
+- Nova paleta **preta** do tema padrão: `<html data-pw-palette="preto">` (ou em qualquer elemento), `pwSetPalette('preto'|'azul')`, evento `pw-palette`. A azul segue como padrão (sem atributo); o tema clássico não usa paletas.
+- Opções › Interface › **Aparência › Tema de cor** (Azul/Preto) e seletor do storybook com "Padrão · azul", "Padrão · preto" e "Clássico"; a escolha fica salva (`pwds-paleta`).
+- Tokens semânticos novos (escaláveis — a paleta só troca valores-base):
+  - Fundos/texto: `--pw-surface-tab-hover`, `--pw-surface-app`, `--pw-text-support`, `--pw-on-status`, `--pw-shade`.
+  - Estados: `--pw-selected-bg/-text`, `--pw-focus-ring`, `--pw-control-on/-fg`, `--pw-tint-hover/-row/-select/-select-soft`, `--pw-border-select`.
+  - Botões: `--pw-btn-{primary,secondary,ghost,danger,success}-{bg,hover,disabled,text}`, `--pw-btn-secondary-border`, `--pw-btn-ghost-hover-text`, `--pw-btn-disabled-opacity`.
+  - Outros: `--pw-sprite-glow/-mid` (equipe), `--pw-tone-mix-base` (cards de tom).
+- Cores fixas azuis dos componentes trocadas por tokens (botões, abas, lista, batalha, loot, outfit, cooldown, avatar, slider, switch, checkbox).
+- `dist/tokens.json` ganha a seção `paletas` (azul e preto).
+- Storybook: nova seção Cores › "Paletas do tema padrão" com a tabela azul × preta.
+- Tabela de atalhos das Opções também usa o `pw-keybind`.
+
 ## 0.137.0
 
 - Novo componente `pw-keybind`: popover contextual e compacto para definir atalho, usado em todo o DS. API: `PWKeybind.open({anchor, placement, above, heading, label, value, conflict, allowClear})` → `Promise<string|null>`.

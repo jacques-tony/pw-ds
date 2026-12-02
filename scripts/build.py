@@ -47,19 +47,22 @@ def decls(body):
     return out
 css_full = between('/* @pwds-css-start */', '/* @pwds-css-end */')
 nocomment = re.sub(r'/\*.*?\*/', '', css_full, flags=re.S)
-v2 = {}; themes = {}
+v2 = {}; themes = {}; palettes = {}
 for m in re.finditer(r'([^{}]+)\{([^{}]*)\}', nocomment):
     sel = m.group(1).strip(); body = m.group(2)
     if '--' not in body: continue
     if sel == 'html:not([data-pw-theme="classico"])': v2.update(decls(body))
+    elif sel.startswith('html:not([data-pw-theme="classico"])[data-pw-palette="'):
+        pv = re.match(r'html:not\(\[data-pw-theme="classico"\]\)\[data-pw-palette="([\w-]+)"\]', sel).group(1)
+        base = decls(body); palettes.setdefault(pv, {}).update({k: v for k, v in base.items() if v2.get(k) != v})
     elif sel == ':is([data-pw-theme="classico"],[theme="classico"])': themes.setdefault('classico', {}).update(decls(body))
     else:
         t = re.fullmatch(r'\[data-pw-theme="([\w-]+)"\]', sel.split(',')[0].strip())
         if t and body.strip().startswith('--'): themes.setdefault(t.group(1), {}).update(decls(body))
 tok = {'name': 'Poke World Design System', 'version': ver, 'source': 'storybook/index.html',
-       'nota': 'Valores efetivos do tema padrão = primitivos + derivados + padrao (padrao sobrescreve). Temas sobrescrevem por elemento: data-pw-theme="classico" (visual antigo v1), "mewtwo" e os 18 tipos.',
+       'nota': 'Valores efetivos do tema padrão = primitivos + derivados + padrao (padrao sobrescreve). Temas sobrescrevem por elemento: data-pw-theme="classico" (visual antigo v1), "mewtwo" e os 18 tipos. Paletas do tema padrão (data-pw-palette na raiz ou em qualquer elemento) trocam só os valores listados em paletas.<nome>; a azul é o padrão (sem atributo).',
        'primitivos': {'--f-display': '"Cinzel", "Trajan Pro", Georgia, serif', **decls(tokens_body)},
-       'derivados': decls(re.sub(r'/\*.*?\*/', '', derived, flags=re.S)), 'padrao': v2, 'temas': themes}
+       'derivados': decls(re.sub(r'/\*.*?\*/', '', derived, flags=re.S)), 'padrao': v2, 'paletas': {'azul': {}, **palettes}, 'temas': themes}
 (dist / 'tokens.json').write_text(json.dumps(tok, indent=2, ensure_ascii=False) + '\n')
 pkg = json.loads((root / 'package.json').read_text()); pkg['version'] = ver
 (root / 'package.json').write_text(json.dumps(pkg, indent=2, ensure_ascii=False) + '\n')
