@@ -1,0 +1,37 @@
+# Publica a release sozinho: a cada push na main, se a versão do package.json
+# ainda não tiver tag vX.Y.Z, cria a tag e a release com o trecho do CHANGELOG
+# daquela versão e anexa os arquivos de dist/.
+name: Release automática
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Versão
+        id: v
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          if git rev-parse "v$V" >/dev/null 2>&1; then echo "exists=1" >> "$GITHUB_OUTPUT"; else echo "exists=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Notas da versão (CHANGELOG)
+        if: steps.v.outputs.exists == '0'
+        run: |
+          V="${{ steps.v.outputs.tag }}"; V="${V#v}"
+          awk -v v="$V" '$0 ~ "^## "v"$" {on=1; next} /^## / && on {exit} on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Versão $V." > notes.md
+      - name: Criar release
+        if: steps.v.outputs.exists == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" dist/* \
+            --target "$GITHUB_SHA" --title "${{ steps.v.outputs.tag }}" --notes-file notes.md --latest
