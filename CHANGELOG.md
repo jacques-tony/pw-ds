@@ -27,6 +27,15 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.137.0
+
+- Novo componente `pw-keybind`: popover contextual e compacto para definir atalho, usado em todo o DS. API: `PWKeybind.open({anchor, placement, above, heading, label, value, conflict, allowClear})` → `Promise<string|null>`.
+  - Card interno `pw-card` (tertiary) recebe a tecla em `pw-kbd`, com o atalho atual dentro dele; sem área tracejada.
+  - Aviso de conflito com ícone; botões Cancelar e Salvar dividindo toda a largura.
+  - Fecha com Esc, clique fora ou no X; teclas globais (hotkeys, equipe) ficam pausadas enquanto está aberto.
+- Usam o `pw-keybind`: hotkeys e ações da HUD, atalho dos Pokémon da equipe (pw-party), atalho do assistente de combo da barra de spells e campo de atalho do `pw-widget-combo`. Também no tema clássico (antes era modal com overlay).
+- Removidos os estilos do antigo `pw-dialog.pwhd-bind`.
+
 ## 0.136.10
 
 - Novo avatar do personagem nas duas HUDs do storybook (simulação e demonstração), nos temas padrão e clássico: recorte só do rosto e cabelo, sem moldura, título ou textos da carta (192×192, WebP).

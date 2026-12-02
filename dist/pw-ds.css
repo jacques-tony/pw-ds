@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.136.10 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.137.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -1423,25 +1423,12 @@ pw-kbd[pressed]{transform:translateY(calc(var(--kb-depth) - 1px));box-shadow:ins
 pw-kbd[data-multi]{all:unset;display:inline-flex;align-items:center;gap:var(--pw-space-0-5)}
 pw-kbd[data-multi] .plus{font-size:var(--pw-font-size-2xs)}
 pw-kbd .plus,pw-dialog .plus{color:var(--pw-text-muted);font-weight:var(--pw-font-weight-bold)}
-/* modal de definir atalho */
-pw-dialog.pwhd-bind .pwkb-lede{margin:0 0 var(--pw-space-4);color:var(--pw-text-body)}
-pw-dialog.pwhd-bind .pwkb-zone{all:unset;box-sizing:border-box;width:100%;min-height:calc(var(--pw-space-32) + var(--pw-space-2));display:grid;place-items:center;align-content:center;gap:var(--pw-space-3);cursor:pointer;
+/* modal de definir atalho → pw-keybind */
+@media (prefers-reduced-motion:reduce){pw-kbd{transition:none}}
   padding:var(--pw-space-5) var(--pw-space-4);border-radius:var(--pw-radius-md);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--pw-glow) 12%,var(--pw-surface-field)),var(--pw-surface-field));
   border:1px dashed var(--pw-border-strong);box-shadow:var(--pw-shadow-inset-field);transition:border-color var(--card-dur),box-shadow var(--card-dur)}
-pw-dialog.pwhd-bind .pwkb-zone:focus-visible,pw-dialog.pwhd-bind .pwkb-zone:focus{border-style:solid;border-color:var(--pw-filament);box-shadow:var(--pw-shadow-inset-field),0 0 0 1px var(--pw-filament),0 0 18px -4px var(--pw-glow)}
-pw-dialog.pwhd-bind .pwkb-zone:not(:focus) .pwkb-hint::after{content:" (clique aqui)"}
-pw-dialog.pwhd-bind .pwkb-keys{display:flex;align-items:center;gap:var(--pw-space-2)}
-pw-dialog.pwhd-bind .pwkb-keys .plus{font-size:var(--pw-font-size-xl)}
-pw-dialog.pwhd-bind pw-kbd.ghost{color:var(--pw-text-muted);border-style:dashed;animation:pwkb-pulse 1.4s ease-in-out infinite}
-pw-dialog.pwhd-bind pw-kbd.live{border-color:var(--pw-filament);opacity:.85}
-pw-dialog.pwhd-bind .pwkb-zone.got .pwkb-keys{animation:pwkb-pop .3s var(--card-ease)}
-pw-dialog.pwhd-bind .pwkb-hint{font-size:var(--pw-font-size-sm);color:var(--pw-text-accent-soft)}
-pw-dialog.pwhd-bind .pwkb-status{display:flex;align-items:center;justify-content:center;gap:var(--pw-space-2);margin:var(--pw-space-3) 0 0;min-height:var(--pw-space-6);font-size:var(--pw-font-size-sm);color:var(--pw-text-body)}
-pw-dialog.pwhd-bind .pwkb-status.warn{color:var(--pw-status-warning)}
-pw-dialog.pwhd-bind .pwkb-status svg{width:var(--pw-space-4);height:var(--pw-space-4);flex:none}
 @keyframes pwkb-pulse{50%{border-color:var(--pw-filament);box-shadow:0 0 12px -2px var(--pw-glow)}}
 @keyframes pwkb-pop{from{transform:scale(.9);opacity:.6}}
-@media (prefers-reduced-motion:reduce){pw-kbd{transition:none}pw-dialog.pwhd-bind pw-kbd.ghost,pw-dialog.pwhd-bind .pwkb-zone.got .pwkb-keys{animation:none}}
 /* rodapé com os dois botões de modo */
 pw-hud .pwhd-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--pw-space-3)}
 /* perfil reduzido: perfil em uma linha, cards da equipe vão para a lateral (pw-party) */
@@ -2673,22 +2660,7 @@ html:not([data-pw-theme="classico"]) pw-hud[profile="compact"] .pwhd-slot[data-s
 html:not([data-pw-theme="classico"]) pw-hud[profile="compact"] .pwhd-slot[data-slot]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):nth-child(12n+9)::after{content:"";position:absolute;left:-9px;top:6px;bottom:6px;width:1px;background:var(--pw-border-line);pointer-events:none}
 /* v2 HUD minimalista: no máximo 24 hotkeys (2 páginas); setas reservam espaço para a fileira não pular */
 /* "Definir atalho" contextual: abre sobre a HUD inferior, compacto */
-pw-dialog.pwhd-bind.ctx .pwd-backdrop{background:transparent!important;backdrop-filter:none!important}
-pw-dialog.pwhd-bind.ctx>pw-card{width:240px!important;max-width:240px!important;min-width:0!important;animation:pwkb-ctx .18s cubic-bezier(.16,1,.3,1)}
-pw-dialog.pwhd-bind.ctx>pw-card>.pwc-content{padding:12px!important;gap:8px!important}
-pw-dialog.pwhd-bind.ctx .pwd-head{margin:0!important;padding:0!important;min-height:0}
-pw-dialog.pwhd-bind.ctx .pwd-title{font-size:14px!important}
-pw-dialog.pwhd-bind.ctx .pwd-head pw-button{--bh:24px;--bic:14px}
-pw-dialog.pwhd-bind.ctx .pwkb-zone{padding:10px 8px!important;gap:4px!important;min-height:0!important}
-pw-dialog.pwhd-bind.ctx .pwkb-keys pw-kbd{transform:scale(.75);margin:-6px -4px}
-pw-dialog.pwhd-bind.ctx .pwkb-hint{font-size:11px!important}
-pw-dialog.pwhd-bind.ctx .pwkb-status{margin:0!important;font-size:12px;min-height:0!important}
-pw-dialog.pwhd-bind.ctx .pwd-foot{gap:6px!important;padding:0!important;margin:0!important}
-pw-dialog.pwhd-bind.ctx .pwd-foot pw-button{--bh:28px!important;--bfs:12px!important;--bic:14px!important}
-pw-dialog.pwhd-bind.ctx .pwd-foot pw-button>button{height:28px!important;min-height:0!important}
 @keyframes pwkb-ctx{from{opacity:0;translate:0 6px}}
-pw-dialog.pwhd-bind.ctx .pwkb-zone:not(:focus) .pwkb-hint::after{content:none!important}
-pw-dialog.pwhd-bind.ctx .pwkb-hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html:not([data-pw-theme="classico"]) pw-hud:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--hd-pad:12px!important}
 html:not([data-pw-theme="classico"]) pw-hud pw-card.pwhd-shell:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))>.pwc-content{padding:12px!important}
 /* v2 HUD completo: equipe à esquerda, avatar circular com anéis de HP/XP ao centro, hotkeys à direita; ações e alternadores em abas acima */
@@ -3251,6 +3223,34 @@ html:not([data-pw-theme="classico"]) body pw-party pw-card.pwpt .bars .bar.cd:no
 html:not([data-pw-theme="classico"]) body pw-party pw-card.pwpt .bars .bar.cd:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a)>.key2 span.pwb-label{display:block!important}
 body .pwsc{min-width:292px!important}
 .pwsc .pwsc-hint{white-space:normal}
+/* pw-keybind: popover contextual "Definir atalho" */
+pw-keybind{position:fixed;inset:0;z-index:9500;pointer-events:none}
+pw-keybind .pwkbd-zone,pw-keybind .pwkbd-panel{height:auto!important}
+pw-keybind .pwkbd-zone{width:100%!important;display:block}
+pw-keybind .pwkbd-panel{position:fixed;left:-999px;top:-999px;width:220px!important;pointer-events:auto;animation:pwkb-ctx .18s cubic-bezier(.16,1,.3,1);transition:opacity .14s}
+pw-keybind[leaving] .pwkbd-panel{opacity:0}
+pw-keybind .pwkbd-panel>.pwc-content{padding:10px!important;display:flex!important;flex-direction:column;gap:8px}
+pw-keybind .pwkbd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+pw-keybind .pwkbd-title{font:var(--pw-font-weight-bold) 13px/1.2 var(--pw-font-title);color:var(--pw-text-title)}
+pw-keybind .pwkbd-head pw-button{--bh:24px;--bic:14px;margin:-4px -4px -4px 0}
+pw-keybind .pwkbd-for{margin:-4px 0 0;font-size:12px;line-height:1.3;color:var(--pw-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+pw-keybind .pwkbd-zone{cursor:pointer;outline:none}
+pw-keybind .pwkbd-zone>.pwc-content{display:flex!important;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 8px!important}
+pw-keybind .pwkbd-keys{display:flex;align-items:center;gap:4px;min-height:28px}
+pw-keybind .pwkbd-keys .plus{color:var(--pw-text-muted);font-weight:var(--pw-font-weight-bold)}
+pw-keybind .pwkbd-zone.got .pwkbd-keys{animation:pwkb-pop .3s var(--card-ease)}
+pw-keybind pw-kbd.ghost{opacity:.55}
+pw-keybind pw-kbd.live{opacity:.85}
+pw-keybind .pwkbd-hint{font-size:11px;line-height:1.2;color:var(--pw-text-muted);text-align:center}
+pw-keybind .pwkbd-cur{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding-top:6px;border-top:1px solid var(--pw-border-default);font-size:11px;color:var(--pw-text-muted)}
+pw-keybind .pwkbd-cur b{color:var(--pw-text-body);font-weight:var(--pw-font-weight-semibold)}
+pw-keybind .pwkbd-warn{margin:0;display:flex;gap:6px;align-items:flex-start;font-size:11px;line-height:1.3;color:var(--pw-status-warning)}
+pw-keybind .pwkbd-warn svg{width:14px;height:14px;flex:none}
+pw-keybind .pwkbd-warn b{color:var(--pw-text-title)}
+pw-keybind .pwkbd-foot{display:flex;gap:6px}
+pw-keybind .pwkbd-foot pw-button{flex:1 1 0;min-width:0;display:flex}
+pw-keybind .pwkbd-foot pw-button>button{width:100%;justify-content:center}
+@media (prefers-reduced-motion:reduce){pw-keybind .pwkbd-panel,pw-keybind .pwkbd-zone.got .pwkbd-keys{animation:none}}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html:not([data-pw-theme="classico"]) :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::before{display:none!important}
 html:not([data-pw-theme="classico"]) :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}

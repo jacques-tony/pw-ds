@@ -1512,25 +1512,12 @@ pw-kbd[pressed]{transform:translateY(calc(var(--kb-depth) - 1px));box-shadow:ins
 pw-kbd[data-multi]{all:unset;display:inline-flex;align-items:center;gap:var(--pw-space-0-5)}
 pw-kbd[data-multi] .plus{font-size:var(--pw-font-size-2xs)}
 pw-kbd .plus,pw-dialog .plus{color:var(--pw-text-muted);font-weight:var(--pw-font-weight-bold)}
-/* modal de definir atalho */
-pw-dialog.pwhd-bind .pwkb-lede{margin:0 0 var(--pw-space-4);color:var(--pw-text-body)}
-pw-dialog.pwhd-bind .pwkb-zone{all:unset;box-sizing:border-box;width:100%;min-height:calc(var(--pw-space-32) + var(--pw-space-2));display:grid;place-items:center;align-content:center;gap:var(--pw-space-3);cursor:pointer;
+/* modal de definir atalho → pw-keybind */
+@media (prefers-reduced-motion:reduce){pw-kbd{transition:none}}
   padding:var(--pw-space-5) var(--pw-space-4);border-radius:var(--pw-radius-md);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--pw-glow) 12%,var(--pw-surface-field)),var(--pw-surface-field));
   border:1px dashed var(--pw-border-strong);box-shadow:var(--pw-shadow-inset-field);transition:border-color var(--card-dur),box-shadow var(--card-dur)}
-pw-dialog.pwhd-bind .pwkb-zone:focus-visible,pw-dialog.pwhd-bind .pwkb-zone:focus{border-style:solid;border-color:var(--pw-filament);box-shadow:var(--pw-shadow-inset-field),0 0 0 1px var(--pw-filament),0 0 18px -4px var(--pw-glow)}
-pw-dialog.pwhd-bind .pwkb-zone:not(:focus) .pwkb-hint::after{content:" (clique aqui)"}
-pw-dialog.pwhd-bind .pwkb-keys{display:flex;align-items:center;gap:var(--pw-space-2)}
-pw-dialog.pwhd-bind .pwkb-keys .plus{font-size:var(--pw-font-size-xl)}
-pw-dialog.pwhd-bind pw-kbd.ghost{color:var(--pw-text-muted);border-style:dashed;animation:pwkb-pulse 1.4s ease-in-out infinite}
-pw-dialog.pwhd-bind pw-kbd.live{border-color:var(--pw-filament);opacity:.85}
-pw-dialog.pwhd-bind .pwkb-zone.got .pwkb-keys{animation:pwkb-pop .3s var(--card-ease)}
-pw-dialog.pwhd-bind .pwkb-hint{font-size:var(--pw-font-size-sm);color:var(--pw-text-accent-soft)}
-pw-dialog.pwhd-bind .pwkb-status{display:flex;align-items:center;justify-content:center;gap:var(--pw-space-2);margin:var(--pw-space-3) 0 0;min-height:var(--pw-space-6);font-size:var(--pw-font-size-sm);color:var(--pw-text-body)}
-pw-dialog.pwhd-bind .pwkb-status.warn{color:var(--pw-status-warning)}
-pw-dialog.pwhd-bind .pwkb-status svg{width:var(--pw-space-4);height:var(--pw-space-4);flex:none}
 @keyframes pwkb-pulse{50%{border-color:var(--pw-filament);box-shadow:0 0 12px -2px var(--pw-glow)}}
 @keyframes pwkb-pop{from{transform:scale(.9);opacity:.6}}
-@media (prefers-reduced-motion:reduce){pw-kbd{transition:none}pw-dialog.pwhd-bind pw-kbd.ghost,pw-dialog.pwhd-bind .pwkb-zone.got .pwkb-keys{animation:none}}
 /* rodapé com os dois botões de modo */
 pw-hud .pwhd-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--pw-space-3)}
 /* perfil reduzido: perfil em uma linha, cards da equipe vão para a lateral (pw-party) */
@@ -2762,22 +2749,7 @@ html:not([data-pw-theme="classico"]) pw-hud[profile="compact"] .pwhd-slot[data-s
 html:not([data-pw-theme="classico"]) pw-hud[profile="compact"] .pwhd-slot[data-slot]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):nth-child(12n+9)::after{content:"";position:absolute;left:-9px;top:6px;bottom:6px;width:1px;background:var(--pw-border-line);pointer-events:none}
 /* v2 HUD minimalista: no máximo 24 hotkeys (2 páginas); setas reservam espaço para a fileira não pular */
 /* "Definir atalho" contextual: abre sobre a HUD inferior, compacto */
-pw-dialog.pwhd-bind.ctx .pwd-backdrop{background:transparent!important;backdrop-filter:none!important}
-pw-dialog.pwhd-bind.ctx>pw-card{width:240px!important;max-width:240px!important;min-width:0!important;animation:pwkb-ctx .18s cubic-bezier(.16,1,.3,1)}
-pw-dialog.pwhd-bind.ctx>pw-card>.pwc-content{padding:12px!important;gap:8px!important}
-pw-dialog.pwhd-bind.ctx .pwd-head{margin:0!important;padding:0!important;min-height:0}
-pw-dialog.pwhd-bind.ctx .pwd-title{font-size:14px!important}
-pw-dialog.pwhd-bind.ctx .pwd-head pw-button{--bh:24px;--bic:14px}
-pw-dialog.pwhd-bind.ctx .pwkb-zone{padding:10px 8px!important;gap:4px!important;min-height:0!important}
-pw-dialog.pwhd-bind.ctx .pwkb-keys pw-kbd{transform:scale(.75);margin:-6px -4px}
-pw-dialog.pwhd-bind.ctx .pwkb-hint{font-size:11px!important}
-pw-dialog.pwhd-bind.ctx .pwkb-status{margin:0!important;font-size:12px;min-height:0!important}
-pw-dialog.pwhd-bind.ctx .pwd-foot{gap:6px!important;padding:0!important;margin:0!important}
-pw-dialog.pwhd-bind.ctx .pwd-foot pw-button{--bh:28px!important;--bfs:12px!important;--bic:14px!important}
-pw-dialog.pwhd-bind.ctx .pwd-foot pw-button>button{height:28px!important;min-height:0!important}
 @keyframes pwkb-ctx{from{opacity:0;translate:0 6px}}
-pw-dialog.pwhd-bind.ctx .pwkb-zone:not(:focus) .pwkb-hint::after{content:none!important}
-pw-dialog.pwhd-bind.ctx .pwkb-hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html:not([data-pw-theme="classico"]) pw-hud:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--hd-pad:12px!important}
 html:not([data-pw-theme="classico"]) pw-hud pw-card.pwhd-shell:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))>.pwc-content{padding:12px!important}
 /* v2 HUD completo: equipe à esquerda, avatar circular com anéis de HP/XP ao centro, hotkeys à direita; ações e alternadores em abas acima */
@@ -3340,6 +3312,34 @@ html:not([data-pw-theme="classico"]) body pw-party pw-card.pwpt .bars .bar.cd:no
 html:not([data-pw-theme="classico"]) body pw-party pw-card.pwpt .bars .bar.cd:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a)>.key2 span.pwb-label{display:block!important}
 body .pwsc{min-width:292px!important}
 .pwsc .pwsc-hint{white-space:normal}
+/* pw-keybind: popover contextual "Definir atalho" */
+pw-keybind{position:fixed;inset:0;z-index:9500;pointer-events:none}
+pw-keybind .pwkbd-zone,pw-keybind .pwkbd-panel{height:auto!important}
+pw-keybind .pwkbd-zone{width:100%!important;display:block}
+pw-keybind .pwkbd-panel{position:fixed;left:-999px;top:-999px;width:220px!important;pointer-events:auto;animation:pwkb-ctx .18s cubic-bezier(.16,1,.3,1);transition:opacity .14s}
+pw-keybind[leaving] .pwkbd-panel{opacity:0}
+pw-keybind .pwkbd-panel>.pwc-content{padding:10px!important;display:flex!important;flex-direction:column;gap:8px}
+pw-keybind .pwkbd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+pw-keybind .pwkbd-title{font:var(--pw-font-weight-bold) 13px/1.2 var(--pw-font-title);color:var(--pw-text-title)}
+pw-keybind .pwkbd-head pw-button{--bh:24px;--bic:14px;margin:-4px -4px -4px 0}
+pw-keybind .pwkbd-for{margin:-4px 0 0;font-size:12px;line-height:1.3;color:var(--pw-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+pw-keybind .pwkbd-zone{cursor:pointer;outline:none}
+pw-keybind .pwkbd-zone>.pwc-content{display:flex!important;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 8px!important}
+pw-keybind .pwkbd-keys{display:flex;align-items:center;gap:4px;min-height:28px}
+pw-keybind .pwkbd-keys .plus{color:var(--pw-text-muted);font-weight:var(--pw-font-weight-bold)}
+pw-keybind .pwkbd-zone.got .pwkbd-keys{animation:pwkb-pop .3s var(--card-ease)}
+pw-keybind pw-kbd.ghost{opacity:.55}
+pw-keybind pw-kbd.live{opacity:.85}
+pw-keybind .pwkbd-hint{font-size:11px;line-height:1.2;color:var(--pw-text-muted);text-align:center}
+pw-keybind .pwkbd-cur{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding-top:6px;border-top:1px solid var(--pw-border-default);font-size:11px;color:var(--pw-text-muted)}
+pw-keybind .pwkbd-cur b{color:var(--pw-text-body);font-weight:var(--pw-font-weight-semibold)}
+pw-keybind .pwkbd-warn{margin:0;display:flex;gap:6px;align-items:flex-start;font-size:11px;line-height:1.3;color:var(--pw-status-warning)}
+pw-keybind .pwkbd-warn svg{width:14px;height:14px;flex:none}
+pw-keybind .pwkbd-warn b{color:var(--pw-text-title)}
+pw-keybind .pwkbd-foot{display:flex;gap:6px}
+pw-keybind .pwkbd-foot pw-button{flex:1 1 0;min-width:0;display:flex}
+pw-keybind .pwkbd-foot pw-button>button{width:100%;justify-content:center}
+@media (prefers-reduced-motion:reduce){pw-keybind .pwkbd-panel,pw-keybind .pwkbd-zone.got .pwkbd-keys{animation:none}}
 /* teste: canto recortado (brand="tl" e brand="br") — desenhado no card, preso ao arredondado */
 html:not([data-pw-theme="classico"]) :is([brand="tl"],[brand="br"],[brand="br-sm"]) .pwbg-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::before{display:none!important}
 html:not([data-pw-theme="classico"]) :is([brand="tl"],[brand="br"],[brand="br-sm"])>pw-card.pwbg-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::before{content:"";position:absolute;width:40px;height:40px;z-index:7;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpolygon points='0,0 15,0 0,15' fill='%231D7AEE'/%3E%3Cpolygon points='19,0 27,0 0,27 0,19' fill='%23FFE14D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
@@ -3743,7 +3743,7 @@ pw-widget-outfit .pwof-side>pw-button.pwof-ok{display:flex;width:100%;margin-top
 <section class="story" id="hud-comportamento" data-c="global">
   <h2>HUD inferior · Comportamento</h2>
   <div class="tbl"><table><thead><tr><th>Parte</th><th>O que faz</th></tr></thead><tbody>
-    <tr><td>Barra de atalhos</td><td><b>Clique</b> usa o item (ou a tecla definida). <b>Botão direito</b> abre as opções; no espaço vazio só aparece <b>Definir atalho</b>. Definir atalho abre um <code>pw-dialog</code>: pressione a tecla (com Ctrl/Alt/Shift se quiser), ela aparece como <code>&lt;pw-kbd&gt;</code>; se já estiver em outro atalho, avisa que será movida. Salvar dispara <code>keybind</code> (cancelável, <code>detail.slot</code>, <code>key</code>, <code>previous</code>). Também por código: <code>hud.bindKey(índice)</code>.</td></tr>
+    <tr><td>Barra de atalhos</td><td><b>Clique</b> usa o item (ou a tecla definida). <b>Botão direito</b> abre as opções; no espaço vazio só aparece <b>Definir atalho</b>. Definir atalho abre o <code>pw-keybind</code> (popover contextual ao lado do item, sem overlay): pressione a tecla (com Ctrl/Alt/Shift se quiser), ela aparece como <code>&lt;pw-kbd&gt;</code>; se já estiver em outro atalho, avisa que será movida. Salvar dispara <code>keybind</code> (cancelável, <code>detail.slot</code>, <code>key</code>, <code>previous</code>). Também por código: <code>hud.bindKey(índice)</code>.</td></tr>
     <tr><td><code>&lt;pw-kbd&gt;</code></td><td>Tecla do teclado do DS: <code>&lt;pw-kbd&gt;Q&lt;/pw-kbd&gt;</code>, <code>&lt;pw-kbd keys="Ctrl+1"&gt;</code> (várias teclas), <code>size</code> xs · sm · lg, <code>tone="accent"</code>, método <code>press()</code> para animar o toque. Exemplos: <pw-kbd size="sm">Q</pw-kbd> <pw-kbd>F1</pw-kbd> <pw-kbd keys="Ctrl+Shift+1"></pw-kbd> <pw-kbd size="lg" tone="accent">E</pw-kbd></td></tr>
     <tr><td>Foto</td><td>Sem foto, mostra a silhueta e a dica "Foto do personagem indisponível".</td></tr>
     <tr><td>Ordem da equipe</td><td>Botão direito num card (ou na pílula da lateral) → <b>Editar ordem</b>. Os cards balançam e podem ser arrastados; ao passar sobre outro, os dois trocam de lugar com animação. Os atalhos Ctrl+N acompanham a ordem. Salvar, Enter, Esc ou clicar fora saem do modo. Eventos <code>reorder</code> (cancelável, <code>detail.order</code>) e <code>orderdone</code>; por código: <code>hud.editOrder()</code> / <code>hud.doneOrder()</code>.</td></tr>
@@ -6947,10 +6947,10 @@ class PWHud extends HTMLElement{
     this._menu.addEventListener('select',e=>{e.preventDefault();var v=e.detail.value;if(this._ctx&&this._ctx.act!=null){var ai=this._ctx.act,a=(this._data.actions||[])[ai];this._closeMenu(true);if(v==='Definir atalho')this.bindKey(ai,'actions');else if(v==='Remover tecla'&&a){delete a.key;this._rerender()}return}if(this._ctx)this._doMove();else this._run(v)});
     this._doc=e=>{if(!this._menu.hidden&&!this._menu.contains(e.target)&&!e.target.closest('.pwhd-slot')&&!(e.button===2&&e.target.closest('.pwhd-card,.pwpt')))this._closeMenu()};document.addEventListener('pointerdown',this._doc);
     /* Ctrl+1..6 aciona o Pokémon da equipe */
-    this._hk=e=>{if(this._editing||document.querySelector('pw-dialog[open]')||e.repeat)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+    this._hk=e=>{if(this._editing||document.querySelector('pw-dialog[open],pw-keybind')||e.repeat)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
       var c=pwKeyCombo(pwKeyFromCode(e));if(!c)return;var i=(this._data.hotkeys||[]).findIndex(x=>x&&x.key===c&&!pwHkEmpty(x));if(i<0)return;e.preventDefault();e.stopImmediatePropagation();this._use(i)};
     document.addEventListener('keydown',this._hk,true);
-    this._key=e=>{if(this._editing||document.querySelector('pw-dialog[open]')||e.repeat)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var c=pwKeyCombo(pwKeyFromCode(e));if(!c)return;var T=this._data.team||[],n=T.findIndex((p,k)=>k<6&&p&&p.name&&(p.hotkey!=null?p.hotkey:'Ctrl+'+(k+1))===c);if(n<0)return;e.preventDefault();this._pick(n)};
+    this._key=e=>{if(this._editing||document.querySelector('pw-dialog[open],pw-keybind')||e.repeat)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var c=pwKeyCombo(pwKeyFromCode(e));if(!c)return;var T=this._data.team||[],n=T.findIndex((p,k)=>k<6&&p&&p.name&&(p.hotkey!=null?p.hotkey:'Ctrl+'+(k+1))===c);if(n<0)return;e.preventDefault();this._pick(n)};
     if(this.getAttribute('shortcuts')!=='false')document.addEventListener('keydown',this._key);
     this.render();this._emitTeam()}
   disconnectedCallback(){document.removeEventListener('keydown',this._hk,true);document.removeEventListener('pointerdown',this._doc);document.removeEventListener('keydown',this._key)}
@@ -7110,38 +7110,57 @@ PWHud.prototype.updatePokemon=function(i,patch){var t=(this._data.team||[])[i];i
     c.setAttribute('aria-label',t.name+', HP '+Math.round(v)+'%, atalho '+(t.hotkey||'Ctrl+'+(i+1)));if(c.hasAttribute('data-tip'))c.setAttribute('data-tip',(t.level?'Nv. '+t.level+' · ':'')+'HP '+Math.round(v)+'%')}
   document.querySelectorAll('pw-party[for="'+this.id+'"]').forEach(p=>{var pp=p.querySelector('.pwpt[data-team="'+i+'"] pw-progress');if(pp)pp.setAttribute('value',Math.round(v))})};
 PWHud.prototype._rerender=function(){var s=this.querySelector('.pwhd-slots'),sc=s?s.scrollLeft:0;this.render();var n=this.querySelector('.pwhd-slots');if(n)n.scrollLeft=sc};
-/* modal "Definir atalho": pw-dialog do DS com a tecla mostrada em pw-kbd */
-PWHud.prototype.bindKey=function(i,list){list=list||"hotkeys";var hud=this,HL=this._data[list]||(this._data[list]=[]),h=HL[i],cur=h&&h.key||null,pick=cur;
-  var d=document.createElement('pw-dialog');d.setAttribute('heading','Definir atalho');d.setAttribute('size','sm');d.className='pwhd-bind';
-  var th=this.closest('[data-pw-theme]');if(th)d.setAttribute('data-pw-theme',th.getAttribute('data-pw-theme'));
-  var name=list!=='hotkeys'?(h&&h.label||'ação'):pwHkEmpty(h)?'espaço vazio '+(i+1):(h.label||'atalho '+(i+1));
-  d.innerHTML='<p class="pwkb-lede">Pressione a tecla que deseja usar para <b>'+pwEsc(name)+'</b>. Pode combinar com Ctrl, Alt ou Shift.</p>'+
-    '<button type="button" class="pwkb-zone" autofocus aria-describedby="'+this._u+'-kbst"><span class="pwkb-keys"></span><span class="pwkb-hint">Aguardando tecla…</span></button>'+
-    '<p class="pwkb-status" id="'+this._u+'-kbst" aria-live="polite"></p>'+
-    '<pw-button slot="footer" variant="ghost" data-close="cancelar">Cancelar</pw-button><pw-button slot="footer" class="pwkb-save" icon="check" data-close="salvar">Salvar</pw-button>';
-  document.body.appendChild(d);
-  var zone=d.querySelector('.pwkb-zone'),keys=d.querySelector('.pwkb-keys'),hint=d.querySelector('.pwkb-hint'),st=d.querySelector('.pwkb-status'),save=d.querySelector('.pwkb-save');
-  var show=(combo,live)=>{keys.innerHTML=combo?combo.split('+').map((k,n,a)=>'<pw-kbd size="lg"'+(live?' class="live"':'')+'>'+pwEsc(k)+'</pw-kbd>'+(n<a.length-1?'<span class="plus">+</span>':'')).join(''):'<pw-kbd size="lg" class="ghost">?</pw-kbd>';
-    hint.textContent=combo?(live?'Continue segurando e pressione a tecla…':'Pressione outra tecla para trocar'):'Aguardando tecla…'};
-  var status=()=>{var dup=pick&&pick!==cur?HL.findIndex((x,k)=>k!==i&&x&&x.key===pick):-1;
-    st.className='pwkb-status'+(dup>-1?' warn':'');
-    st.innerHTML=dup>-1?pwIcon('warning')+' <span>A tecla <b>'+pwEsc(pick)+'</b> já está no atalho '+(dup+1)+(HL[dup].label?' ('+pwEsc(HL[dup].label)+')':'')+' e será movida para este.</span>':
-      '<span>Atalho atual: </span>'+(cur?'<pw-kbd size="sm">'+pwEsc(cur)+'</pw-kbd>':'<b>nenhum</b>');
-    save.toggleAttribute('disabled',!pick||pick===cur);d._dup=dup};
-  show(cur,false);status();
-  zone.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')return;e.preventDefault();e.stopPropagation();
-    var ev=pwKeyFromCode(e),c=pwKeyCombo(ev);if(!c){show((e.ctrlKey?'Ctrl+':'')+(e.altKey?'Alt+':'')+(e.shiftKey?'Shift':'').replace(/\+$/,''),true);return}
-    pick=c;show(c,false);var ks=keys.querySelectorAll('pw-kbd');ks.forEach(k=>k.press());zone.classList.remove('got');void zone.offsetWidth;zone.classList.add('got');status()});
-  zone.addEventListener('keyup',e=>{if(!pick||keys.querySelector('.live'))show(pick,false)});
-  d.addEventListener('close',e=>{if(e.detail&&e.detail.value==='salvar'&&pick&&pick!==cur){
-      var ev=new CustomEvent('keybind',{bubbles:true,cancelable:true,detail:{slot:i,key:pick,previous:cur,item:HL[i]}});hud.dispatchEvent(ev);
-      if(!ev.defaultPrevented){if(d._dup>-1){HL[d._dup].key=null}
-        if(!HL[i])HL[i]={};HL[i].key=pick;hud._rerender();
-        var k=hud.querySelector('.pwhd-slot[data-slot="'+i+'"]');if(k){k.focus();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)k.animate([{boxShadow:'0 0 0 2px var(--pw-filament),0 0 14px var(--pw-glow)'},{boxShadow:'none'}],{duration:600})}}}
-    setTimeout(()=>d.remove(),400)});
-  var v2=document.documentElement.getAttribute('data-pw-theme')!=='classico',anc=v2&&(list==='team'?document.querySelector('pw-party[for="'+hud.id+'"] .pwpt[data-team="'+i+'"]'):list==='actions'?hud.querySelector('.pwhd-actions.pwhd-actbar .pwhd-act[data-act="'+i+'"]'):hud.querySelector('.pwhd-slot[data-slot="'+i+'"]'));
-  if(anc){d.classList.add('ctx');d.removeAttribute('size');var lede=d.querySelector('.pwkb-lede');if(lede)lede.remove()}
-  requestAnimationFrame(()=>{d.show();if(!anc)return;var pos=()=>{var pn=d._panel||d.querySelector('pw-card');if(!pn)return;var a=anc.getBoundingClientRect(),H=hud.querySelector('.pwhd-shell')||hud,hr=H.getBoundingClientRect(),w=pn.offsetWidth,h=pn.offsetHeight,x=Math.max(8,Math.min(innerWidth-w-8,a.left+a.width/2-w/2)),y=Math.max(8,hr.top-h-8);pn.style.position='fixed';pn.style.margin='0';pn.style.transform='none';if(list==='team'){pn.style.left=Math.min(innerWidth-w-8,a.right+8)+'px';pn.style.bottom='auto';pn.style.top=Math.max(8,Math.min(innerHeight-h-8,a.top+a.height/2-h/2))+'px';return}pn.style.left=x+'px';pn.style.top='auto';pn.style.bottom=Math.max(8,innerHeight-hr.top+8)+'px'};pos();requestAnimationFrame(pos);setTimeout(pos,60)})};
+/* ---------- pw-keybind: popover contextual "Definir atalho" (padrão único do DS) ----------
+   PWKeybind.open({anchor, placement:'top'|'right'|'bottom'|'left', above, heading, label, value, conflict(c)→html|null, allowClear}) → Promise<string|null>
+   Resolve com a nova tecla ao salvar ('' = sem atalho, com allowClear) ou null ao cancelar. */
+class PWKeybind extends HTMLElement{
+  static open(o){document.querySelectorAll('pw-keybind').forEach(x=>x._done&&x._done(null));var el=document.createElement('pw-keybind');document.body.appendChild(el);return el.open(o)}
+  open(o){o=o||{};var E=pwEsc,cur=o.value||'',pick=cur,me=this,res;var pr=new Promise(r=>res=r);
+    var an=o.anchor,th=an&&an.closest&&an.closest('[data-pw-theme],[theme]');if(th){var tv=th.getAttribute('data-pw-theme')||th.getAttribute('theme');if(tv)this.setAttribute('theme',tv)}
+    this.innerHTML='<pw-card variant="secondary" class="pwkbd-panel"'+(this.getAttribute('theme')?' theme="'+this.getAttribute('theme')+'"':'')+' role="dialog" aria-label="'+E(o.heading||'Definir atalho')+'">'+
+      '<div class="pwkbd-head"><b class="pwkbd-title">'+E(o.heading||'Definir atalho')+'</b>'+pwCloseBtn()+'</div>'+
+      (o.label?'<p class="pwkbd-for">'+E(o.label)+'</p>':'')+
+      '<pw-card variant="tertiary" tone="neutral" interactive class="pwkbd-zone" tabindex="0" role="button" aria-label="Pressione a nova tecla"><span class="pwkbd-keys"></span><span class="pwkbd-hint"></span>'+
+      '<span class="pwkbd-cur"><span>Atual</span>'+(cur?'<pw-kbd size="sm" keys="'+E(cur)+'"></pw-kbd>':'<b>nenhum</b>')+'</span></pw-card>'+
+      '<p class="pwkbd-warn" aria-live="polite" hidden></p>'+
+      '<div class="pwkbd-foot"><pw-button variant="ghost" size="sm" fx="none" particles="0" data-k="cancel">Cancelar</pw-button><pw-button size="sm" fx="none" particles="0" icon="check" data-k="save">Salvar</pw-button></div></pw-card>';
+    var P=this.querySelector('.pwkbd-panel'),Z=this.querySelector('.pwkbd-zone'),K=this.querySelector('.pwkbd-keys'),H=this.querySelector('.pwkbd-hint'),W=this.querySelector('.pwkbd-warn'),S=this.querySelector('[data-k="save"]');
+    var show=(c,live)=>{K.innerHTML=c?c.split('+').map((k,n,a)=>'<pw-kbd size="md"'+(live?' class="live"':'')+'>'+E(k)+'</pw-kbd>'+(n<a.length-1?'<span class="plus">+</span>':'')).join(''):'<pw-kbd size="md" class="ghost">?</pw-kbd>';
+      H.textContent=live?'Continue segurando e pressione a tecla…':c?'Pressione outra tecla para trocar':pick===''&&cur?'Sem atalho':'Pressione a nova tecla'+(o.allowClear?' · Backspace remove':'')};
+    var upd=()=>{var m=pick&&pick!==cur&&o.conflict?o.conflict(pick):null;W.hidden=!m;W.innerHTML=m?pwIcon('warning')+'<span>'+m+'</span>':'';S.toggleAttribute('disabled',pick===cur||(!pick&&!o.allowClear))};
+    show(pick,false);upd();
+    Z.addEventListener('focus',()=>Z.setAttribute('selected',''));Z.addEventListener('blur',()=>Z.removeAttribute('selected'));
+    Z.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')return;e.preventDefault();e.stopPropagation();
+      if(o.allowClear&&(e.key==='Backspace'||e.key==='Delete')&&!e.ctrlKey&&!e.altKey){pick='';show('',false);upd();return}
+      if(e.key==='Enter'&&pick&&pick!==cur&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&K.querySelector('pw-kbd:not(.ghost)')&&this._lastKey){done(pick);return}
+      var c=pwKeyCombo(pwKeyFromCode(e));if(!c){show((e.ctrlKey?'Ctrl+':'')+(e.altKey?'Alt+':'')+(e.shiftKey?'Shift':'').replace(/\+$/,''),true);return}
+      pick=c;this._lastKey=1;show(c,false);K.querySelectorAll('pw-kbd').forEach(k=>k.press&&k.press());Z.classList.remove('got');void Z.offsetWidth;Z.classList.add('got');upd()});
+    Z.addEventListener('keyup',()=>{if(K.querySelector('.live'))show(pick,false)});
+    var done=v=>{if(this._closed)return;this._closed=1;document.removeEventListener('pointerdown',out,true);document.removeEventListener('keydown',esc,true);removeEventListener('resize',pos);
+      this.setAttribute('leaving','');setTimeout(()=>this.remove(),140);if(an&&an.focus&&v!==undefined)try{an.focus({preventScroll:true})}catch(e){}res(v)};this._done=done;
+    this.addEventListener('click',e=>{var b=e.target.closest('[data-k],.pwd-x');if(!b||b.hasAttribute('disabled'))return;done(b.dataset.k==='save'?pick:null)});
+    var out=e=>{if(!P.contains(e.target)&&!(an&&an.contains&&an.contains(e.target)))done(null)},esc=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(null)}};
+    setTimeout(()=>{document.addEventListener('pointerdown',out,true);document.addEventListener('keydown',esc,true)},0);
+    var pos=()=>{if(!an||!an.getBoundingClientRect)return;var a=an.getBoundingClientRect(),w=P.offsetWidth,h=P.offsetHeight,g=8,pl=o.placement||'top',x,y;
+      if(pl==='right'||pl==='left'){x=pl==='right'?a.right+g:a.left-w-g;if(x+w>innerWidth-g)x=a.left-w-g;if(x<g)x=a.right+g;y=a.top+a.height/2-h/2}
+      else{x=a.left+a.width/2-w/2;var top=(o.above&&o.above.getBoundingClientRect?o.above.getBoundingClientRect().top:a.top);y=pl==='bottom'?a.bottom+g:top-h-g;if(pl!=='bottom'&&y<g)y=a.bottom+g;if(pl==='bottom'&&y+h>innerHeight-g)y=a.top-h-g}
+      P.style.left=Math.max(g,Math.min(innerWidth-w-g,x))+'px';P.style.top=Math.max(g,Math.min(innerHeight-h-g,y))+'px'};
+    addEventListener('resize',pos);requestAnimationFrame(()=>{pos();if(Z.tabIndex<0)Z.tabIndex=0;Z.focus({preventScroll:true})});setTimeout(pos,60);
+    return pr}
+}
+customElements.define('pw-keybind',PWKeybind);window.PWKeybind=PWKeybind;
+/* HUD "Definir atalho" (hotkeys, ações e equipe): usa o pw-keybind ancorado no item */
+PWHud.prototype.bindKey=function(i,list){list=list||"hotkeys";var hud=this,HL=this._data[list]||(this._data[list]=[]),h=HL[i],cur=h&&h.key||null;
+  var name=list!=='hotkeys'?(h&&h.label||'ação'):pwHkEmpty(h)?'Espaço vazio '+(i+1):(h.label||'Atalho '+(i+1));
+  var anc=(list==='team'?document.querySelector('pw-party[for="'+hud.id+'"] .pwpt[data-team="'+i+'"]'):list==='actions'?(hud.querySelector('.pwhd-actions.pwhd-actbar .pwhd-act[data-act="'+i+'"]')||hud.querySelector('.pwhd-act[data-act="'+i+'"]')):hud.querySelector('.pwhd-slot[data-slot="'+i+'"]'))||hud;
+  var dup=c=>HL.findIndex((x,k)=>k!==i&&x&&x.key===c);
+  return PWKeybind.open({anchor:anc,placement:list==='team'?'right':'top',above:list==='team'?null:(hud.querySelector('.pwhd-shell')||null),label:name,value:cur,
+    conflict:c=>{var d=dup(c);return d>-1?'<b>'+pwEsc(c)+'</b> já está em '+pwEsc(HL[d].label||(list==='hotkeys'?'atalho '+(d+1):'outro item'))+' e será movida para cá.':null}})
+   .then(pick=>{if(pick==null||pick===cur)return null;
+     var ev=new CustomEvent('keybind',{bubbles:true,cancelable:true,detail:{slot:i,key:pick,previous:cur,item:HL[i]}});hud.dispatchEvent(ev);
+     if(!ev.defaultPrevented){var d=dup(pick);if(d>-1)HL[d].key=null;if(!HL[i])HL[i]={};HL[i].key=pick;hud._rerender();
+       var k=list==='hotkeys'&&hud.querySelector('.pwhd-slot[data-slot="'+i+'"]');if(k&&!matchMedia('(prefers-reduced-motion: reduce)').matches)k.animate([{boxShadow:'0 0 0 2px var(--pw-filament),0 0 14px var(--pw-glow)'},{boxShadow:'none'}],{duration:600})}
+     return pick})};
 customElements.define('pw-hud',PWHud);
 
 /* ---------- pw-kbd: tecla do teclado (keycap) ---------- */
@@ -7177,8 +7196,7 @@ class PWParty extends HTMLElement{
   /* Definir atalho de um Pokémon da equipe: mesmo diálogo das hotkeys da HUD */
   _bindTeam(hud,i){var T=hud._data.team||[],sync=()=>T.forEach(p=>{if(p&&'key' in p){p.hotkey=p.key||'';delete p.key;delete p.label}});
     T.forEach((p,k)=>{if(p){p.key=p.hotkey!=null?p.hotkey:'Ctrl+'+(k+1);p.label=p.name}});
-    hud.bindKey(i,'team');
-    var d=[].slice.call(document.querySelectorAll('pw-dialog.pwhd-bind')).pop();if(d)d.addEventListener('close',()=>setTimeout(()=>{sync();this._html='';this._from(hud);hud._rerender&&hud._rerender()},0))}
+    hud.bindKey(i,'team').then(()=>{sync();this._html='';this._from(hud);hud._rerender&&hud._rerender()})}
   _from(hud){var show=this.hasAttribute('always')||hud.profile==='compact',was=!this.hidden;this.hidden=!show;if(!show)return;var E=pwEsc;
     var key=(t,i)=>{var k=t&&t.hotkey!=null?t.hotkey:'Ctrl+'+(i+1);return k?'<pw-badge class="key" tone="neutral" size="xs">'+E(k)+'</pw-badge>':''};
     var old={};this.querySelectorAll('.pwpt[data-team]').forEach(x=>{old[x.dataset.team]={t:x.offsetTop,hl:x.hasAttribute('highlight')}});
@@ -8093,7 +8111,7 @@ class PWWidgetOptions extends HTMLElement{
     this.querySelector('pw-list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.cat){e.preventDefault();this.open(e.target.dataset.cat)}});
     this.querySelector('.pwop-nav').addEventListener('click',e=>{var b=e.target.closest('.pwop-sub button');if(!b)return;var t=this.querySelector('#'+b.dataset.sec);if(t){this._pin=Date.now();this.querySelectorAll('.pwop-sub button').forEach(x=>x.setAttribute('aria-current',x===b?'true':'false'));t.scrollIntoView({behavior:'smooth',block:'start'})}});
     this.addEventListener('click',e=>{var b=e.target.closest('[data-o]');if(!b)return;var o=b.dataset.o;if(o==='close')this.close();else if(o==='reset')this.reset(this._cat)});
-    this.addEventListener('keydown',e=>{if(e.key==='Escape'&&!this._rec&&!document.querySelector('pw-dialog[open],pw-control-group[open]')){e.preventDefault();this.close()}});
+    this.addEventListener('keydown',e=>{if(e.key==='Escape'&&!this._rec&&!document.querySelector('pw-dialog[open],pw-control-group[open],pw-keybind')){e.preventDefault();this.close()}});
     
     B.addEventListener('change',e=>{var c=e.target.closest('[data-k]');if(!c)return;this._set(c.dataset.k,c.tagName==='PW-SWITCH'?(c.checked?1:0):c.tagName==='PW-SLIDER'?c.value:c.getAttribute('data-v'))});
     B.addEventListener('input',e=>{var c=e.target.closest('pw-slider[data-k]');if(c)this._v[c.dataset.k]=c.value});
@@ -8204,7 +8222,7 @@ class PWWidgetCombo extends HTMLElement{
       ''+
       '<section class="pwcb-sec"><h4>Magias de '+E(p.name)+'</h4><div class="pwcb-row pwcb-src">'+(p.moves||[]).map(m=>'<pw-card variant="tertiary" tone="brand" interactive state="idle" class="pwcb-mv" data-m="'+E(m.id)+'" role="button" tabindex="0" aria-label="Adicionar '+E(m.name)+'" data-tip-title="'+E(m.name)+'" data-tip="'+E((m.type?TL(m.type)+' · ':'')+(m.cd?'Recarga '+m.cd+'s':''))+'"><img src="'+E(m.image)+'" alt="" draggable="false"></pw-card>').join('')+'</div><p class="pwcb-hint">Arraste para um espaço ou clique para adicionar.</p></section>'+
       '<section class="pwcb-sec"><h4>Combo<span class="pwcb-sum"></span></h4><pw-card variant="tertiary" tone="neutral" class="pwcb-box"><div class="pwcb-row pwcb-slots"></div><p class="pwcb-hint">Arraste para reordenar · clique numa magia do combo para remover.</p>'+
-      '<div class="pwcb-foot"><pw-input class="pwcb-key" label="Atalho" placeholder="Clique e pressione a tecla" help="Esc cancela · Backspace limpa" value="'+E(this._combo.key||'')+'"></pw-input><div class="pwcb-acts"><pw-button variant="ghost" size="sm" fx="none" particles="0" data-c="clear">Limpar</pw-button><pw-button size="sm" fx="none" particles="0" data-c="save">Salvar combo</pw-button></div></div></pw-card></section>';
+      '<div class="pwcb-foot"><pw-input class="pwcb-key" label="Atalho" placeholder="Clique para definir" help="Abre o definir atalho" value="'+E(this._combo.key||'')+'"></pw-input><div class="pwcb-acts"><pw-button variant="ghost" size="sm" fx="none" particles="0" data-c="clear">Limpar</pw-button><pw-button size="sm" fx="none" particles="0" data-c="save">Salvar combo</pw-button></div></div></pw-card></section>';
     this._wire();this._slots()}
   _slots(){var E=pwEsc,S=this.querySelector('.pwcb-slots');if(!S)return;var c=this._combo.moves=this._combo.moves.filter(Boolean).concat(Array(this._n()).fill(null)).slice(0,this._n());
     S.innerHTML=c.map((id,i)=>{var m=id&&this._mv(id);return m?'<pw-card variant="tertiary" tone="brand" interactive state="idle" class="pwcb-mv pwcb-slot" data-s="'+i+'" role="button" tabindex="0" aria-label="'+(i+1)+': '+E(m.name)+'. Clique para remover" data-tip-title="'+E(m.name)+'" data-tip="Clique para remover"><img src="'+E(m.image)+'" alt="" draggable="false"><pw-badge class="num" tone="neutral" size="xs">'+(i+1)+'</pw-badge></pw-card>':'<pw-card variant="tertiary" tone="neutral" class="pwcb-mv pwcb-slot empty" data-s="'+i+'" aria-label="Espaço '+(i+1)+' vazio"><pw-badge class="num" tone="neutral" size="xs">'+(i+1)+'</pw-badge></pw-card>'}).join('');
@@ -8227,8 +8245,8 @@ class PWWidgetCombo extends HTMLElement{
     S.addEventListener('click',e=>{var m=e.target.closest('.pwcb-slot:not(.empty)');if(m&&!this._dr){this._combo.moves.splice(+m.dataset.s,1);this._slots()}});
     [R,S].forEach(x=>x.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.pwcb-mv')){e.preventDefault();e.target.click()}}));
     /* atalho: pw-input do DS; com foco, a próxima tecla vira o atalho */
-    var K=this.querySelector('.pwcb-key');K.addEventListener('keydown',ev=>{if(ev.key==='Tab')return;ev.preventDefault();ev.stopPropagation();if(['Control','Shift','Alt','Meta'].indexOf(ev.key)>-1)return;var inp=K.querySelector('input');
-      if(ev.key==='Escape'){inp.value=this._combo.key||'';inp.blur();return}var k=ev.key==='Backspace'||ev.key==='Delete'?'':(ev.ctrlKey?'Ctrl+':'')+(ev.shiftKey?'Shift+':'')+(ev.altKey?'Alt+':'')+(ev.key.length===1?ev.key.toUpperCase():ev.key);this._combo.key=k;inp.value=k;this._slots()},true);
+    var K=this.querySelector('.pwcb-key'),kb=()=>{if(this._rec)return;this._rec=1;PWKeybind.open({anchor:K,placement:'top',heading:'Atalho do combo',value:this._combo.key||'',allowClear:true}).then(v=>{this._rec=0;if(v==null)return;this._combo.key=v;var inp=K.querySelector('input');if(inp)inp.value=v;this._slots()})};
+    K.addEventListener('click',kb);K.addEventListener('keydown',ev=>{if(ev.key==='Tab')return;ev.preventDefault();ev.stopPropagation();if(ev.key==='Enter'||ev.key===' ')kb()},true);
     K.addEventListener('beforeinput',e=>e.preventDefault(),true)}
   /* um combo por Pokémon: salvar substitui */
   save(){var mv=this._combo.moves.filter(Boolean);if(!mv.length)return;var c=JSON.parse(JSON.stringify(this._combo));
@@ -8433,7 +8451,7 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
   P.addEventListener('click',e=>{var t=e.target,st=w._scs;var p=t.closest('.pwsc-p');if(p){var k=st.seq.indexOf(p.dataset.id);if(k>-1)st.seq.splice(k,1);else if(st.seq.length<cnt(w))st.seq.push(p.dataset.id);draw(w);return}
    var q=t.closest('.pwsc-s');if(q&&st.seq[+q.dataset.q]){st.seq.splice(+q.dataset.q,1);draw(w);return}
    var b=t.closest('[data-sc]');if(b){var a=b.dataset.sc;if(a==='x'||a==='cancel')close(w);else if(a==='clear'){st.seq=[];draw(w)}else if(a==='save'){w._combo=JSON.parse(JSON.stringify(st));(w._combos=w._combos||{})[pk(w)]=w._combo;keyBadge(w);w.dispatchEvent(new CustomEvent('combosave',{bubbles:true,detail:w._combo}));if(window.pwToast)pwToast('Combo salvo',{tone:'success'});close(w)}return}
-   var kk=t.closest('.pwsc-key');if(kk){kk.removeAttribute('data-tip');document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));kk.classList.add('rec');kk.querySelector('kbd').textContent='…';var on=ev=>{if(['Shift','Control','Alt','Meta'].includes(ev.key))return;ev.preventDefault();ev.stopPropagation();document.removeEventListener('keydown',on,true);if(ev.key==='Backspace')st.key='';else if(ev.key!=='Escape')st.key=(ev.ctrlKey?'Ctrl+':'')+(ev.altKey?'Alt+':'')+(ev.shiftKey?'Shift+':'')+(ev.key.length===1?ev.key.toUpperCase():ev.key);draw(w)};document.addEventListener('keydown',on,true)}});
+   var kk=t.closest('.pwsc-key');if(kk){PWKeybind.open({anchor:kk,placement:'bottom',heading:'Atalho do combo',label:'Combo do '+(w.getAttribute('pokemon')||'Charizard'),value:st.key,allowClear:true}).then(v=>{if(v!=null&&w._sc){st.key=v;draw(w)}})}});
   P.addEventListener('dragstart',e=>{var p=e.target.closest('.pwsc-p');if(p)e.dataTransfer.setData('text/pwsc',p.dataset.id)});
   P.addEventListener('dragover',e=>{if(e.target.closest('.pwsc-s'))e.preventDefault()});
   P.addEventListener('drop',e=>{var q=e.target.closest('.pwsc-s'),id=e.dataTransfer.getData('text/pwsc');if(!q||!id)return;e.preventDefault();var st=w._scs,k=st.seq.indexOf(id);if(k>-1)st.seq.splice(k,1);st.seq.splice(Math.min(+q.dataset.q,st.seq.length),0,id);st.seq=st.seq.slice(0,cnt(w));draw(w)});
@@ -9087,7 +9105,7 @@ d.innerHTML='<div style="display:flex;align-items:flex-end;gap:8px;height:40px">
         if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
   b.addEventListener('click',()=>set(!w.classList.contains('is-full')));
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&w.classList.contains('is-full'))set(false)});
-  document.addEventListener('keydown',e=>{if(e.isTrusted&&e.key==='Escape'&&w.classList.contains('is-full')&&!document.querySelector('pw-dialog[open]')&&!document.querySelector('pw-control-group[open]'))set(false)})})();</script>
+  document.addEventListener('keydown',e=>{if(e.isTrusted&&e.key==='Escape'&&w.classList.contains('is-full')&&!document.querySelector('pw-dialog[open],pw-keybind')&&!document.querySelector('pw-control-group[open]'))set(false)})})();</script>
 
 <script>(function(){var b=document.getElementById('pokeSim'),st=document.getElementById('pokeSimSt');if(!b)return;var tm=null,ws=()=>[document.getElementById('pokeDemo'),document.getElementById('gsimPoke')].filter(Boolean);
   function tick(){ws().forEach(w=>{var p=w.pokemon,hp=p.hp,mx=p.hpMax||1,left=p.cdLeft||0,cd=p.cd||0;if(Math.random()<.7)hp=Math.max(0,hp-Math.round(mx*(.02+Math.random()*.06)));if(hp<=0)hp=mx;
