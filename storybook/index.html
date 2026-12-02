@@ -2226,10 +2226,15 @@ pw-slider[disabled]{opacity:.45}pw-slider[disabled] input{cursor:not-allowed}
 pw-widget-options{position:absolute;z-index:30;display:block;width:min(calc(var(--pw-space-32) * 6 + var(--pw-space-16)),calc(100% - var(--pw-space-8)));height:min(calc(var(--pw-space-32) * 4 + var(--pw-space-24)),calc(100% - var(--pw-space-8)));font-family:var(--pw-font-body)}
 pw-widget-options[hidden]{display:none}
 pw-widget-options .pwop-wrap{display:flex;flex-direction:column;width:100%;height:100%}
+pw-widget-brokes .pwbk-wrap{display:flex;flex-direction:column;width:100%;height:100%}
 pw-widget-options .pwop-ttl{cursor:grab;user-select:none;touch-action:none}
+pw-widget-brokes .pwbk-ttl{cursor:grab;user-select:none;touch-action:none}
 pw-widget-options pw-button.pwop-x{position:absolute;top:var(--pw-space-6);right:var(--pw-space-6);z-index:3}
+pw-widget-brokes pw-button.pwbk-x{position:absolute;top:var(--pw-space-6);right:var(--pw-space-6);z-index:3}
 pw-widget-options pw-card.pwop-card{width:100%;flex:1 1 0;min-height:0;height:auto;--lift:0px}
+pw-widget-brokes pw-card.pwbk-card{width:100%;flex:1 1 0;min-height:0;height:auto;--lift:0px}
 pw-widget-options pw-card.pwop-card>.pwc-content{height:100%;padding:var(--pw-space-6);gap:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-sizing:border-box}
+pw-widget-brokes pw-card.pwbk-card>.pwc-content{height:100%;padding:var(--pw-space-6);gap:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-sizing:border-box}
 pw-widget-options .pwop-head{display:flex;align-items:center;justify-content:flex-start;gap:var(--pw-space-3);padding:var(--pw-space-8) 0 0}
 pw-widget-options .pwop-head img{width:var(--pw-space-6);height:var(--pw-space-6)}
 pw-widget-options .pwop-head h2{margin:0;flex:1;font:var(--pw-text-title-sm-weight) var(--pw-font-size-md)/1.1 var(--pw-font-title);text-transform:uppercase;letter-spacing:.02em;color:var(--pw-text-title)}
@@ -2597,20 +2602,29 @@ html:not([data-pw-theme="classico"]) pw-widget-combo pw-card-header[variant="ban
 html:not([data-pw-theme="classico"]) pw-widget-combo pw-card-header[variant="banner"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::before{left:0!important;right:0!important;top:auto!important;bottom:-1px!important;width:auto!important;height:1px!important;border-radius:0!important;background:var(--pw-border-accent)!important}
 html:not([data-pw-theme="classico"]) pw-widget-combo .pwcb-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){top:-44px!important}
 html:not([data-pw-theme="classico"]) :is(pw-widget-combo .pwcb-x,pw-widget-outfit .pwof-x,pw-widget-exit .pwex-x,pw-widget-options .pwop-x):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){top:-30px;right:12px!important;z-index:8!important}
+html:not([data-pw-theme="classico"]) :is(pw-widget-combo .pwcb-x,pw-widget-outfit .pwof-x,pw-widget-exit .pwex-x,pw-widget-brokes .pwbk-x):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){top:-30px;right:12px!important;z-index:8!important}
 html:not([data-pw-theme="classico"]) :is(pw-widget-combo .pwcb-x,pw-widget-outfit .pwof-x,pw-widget-brokes .pwbk-x,pw-widget-options .pwop-x):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){top:-30px;right:12px!important;z-index:8!important}
 html:not([data-pw-theme="classico"]) :is(pw-widget-combo,pw-widget-outfit,pw-widget-exit,pw-widget-options) .pw-titled>pw-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])),html:not([data-pw-theme="classico"]) :is(pw-widget-combo,pw-widget-outfit,pw-widget-exit,pw-widget-options) .pw-titled>pw-card>.pwc-content:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){z-index:auto!important;isolation:auto!important;transform:none!important}
+html:not([data-pw-theme="classico"]) :is(pw-widget-combo,pw-widget-outfit,pw-widget-exit,pw-widget-brokes) .pw-titled>pw-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])),html:not([data-pw-theme="classico"]) :is(pw-widget-combo,pw-widget-outfit,pw-widget-exit,pw-widget-brokes) .pw-titled>pw-card>.pwc-content:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){z-index:auto!important;isolation:auto!important;transform:none!important}
 html:not([data-pw-theme="classico"]) :is(pw-widget-combo,pw-widget-outfit,pw-widget-brokes,pw-widget-options) .pw-titled>pw-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])),html:not([data-pw-theme="classico"]) :is(pw-widget-combo,pw-widget-outfit,pw-widget-brokes,pw-widget-options) .pw-titled>pw-card>.pwc-content:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){z-index:auto!important;isolation:auto!important;transform:none!important}
 html:not([data-pw-theme="classico"]) :is(pw-widget-combo,pw-widget-outfit,pw-widget-exit,pw-widget-options) .pw-titled>pw-card-header:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){z-index:5!important}
+html:not([data-pw-theme="classico"]) :is(pw-widget-combo,pw-widget-outfit,pw-widget-exit,pw-widget-brokes) .pw-titled>pw-card-header:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){z-index:5!important}
 html:not([data-pw-theme="classico"]) :is(pw-widget-combo,pw-widget-outfit,pw-widget-brokes,pw-widget-options) .pw-titled>pw-card-header:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){z-index:5!important}
 html:not([data-pw-theme="classico"]) pw-widget-combo .pwcb-src:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){padding:0 var(--pw-space-3)}
 /* Opções: cabeçalho no padrão dos widgets (56px, ícone, divisória da marca) e menu lateral numa seção mais escura, sem overlay */
 html:not([data-pw-theme="classico"]) pw-widget-options pw-card-header[variant="banner"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){height:44px!important;padding-left:16px!important;border-radius:10px 10px 0 0!important}
+html:not([data-pw-theme="classico"]) pw-widget-brokes pw-card-header[variant="banner"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){height:44px!important;padding-left:16px!important;border-radius:10px 10px 0 0!important}
 html:not([data-pw-theme="classico"]) pw-widget-options pw-card-header[variant="banner"] .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){font-size:15px!important}
+html:not([data-pw-theme="classico"]) pw-widget-brokes pw-card-header[variant="banner"] .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){font-size:15px!important}
 html:not([data-pw-theme="classico"]) pw-widget-options pw-card-header[variant="banner"] .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::before{content:""!important;display:inline-block!important;width:24px;height:24px;margin-right:-8px;background:var(--pwop-ic) center/contain no-repeat;flex:none}
+html:not([data-pw-theme="classico"]) pw-widget-brokes pw-card-header[variant="banner"] .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::before{content:""!important;display:inline-block!important;width:24px;height:24px;margin-right:-8px;background:var(--pwop-ic) center/contain no-repeat;flex:none}
 html:not([data-pw-theme="classico"]) pw-widget-options pw-card-header[variant="banner"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::before{left:0!important;right:0!important;top:auto!important;bottom:-1px!important;width:auto!important;height:1px!important;border-radius:0!important;background:var(--pw-border-accent)!important}
+html:not([data-pw-theme="classico"]) pw-widget-brokes pw-card-header[variant="banner"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::before{left:0!important;right:0!important;top:auto!important;bottom:-1px!important;width:auto!important;height:1px!important;border-radius:0!important;background:var(--pw-border-accent)!important}
 html:not([data-pw-theme="classico"]) pw-widget-options .pwop-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){top:-44px!important}
+html:not([data-pw-theme="classico"]) pw-widget-brokes .pwbk-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){top:-44px!important}
 html:not([data-pw-theme="classico"]) pw-widget-options .pwop-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){display:none}
 html:not([data-pw-theme="classico"]) pw-widget-options pw-card.pwop-card>.pwc-content:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){grid-template-rows:minmax(0,1fr) auto!important}
+html:not([data-pw-theme="classico"]) pw-widget-brokes pw-card.pwbk-card>.pwc-content:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){grid-template-rows:minmax(0,1fr) auto!important}
 /* coluna do menu inteira mais escura, colada nas bordas do card (até a divisória do cabeçalho e o fundo), separada do conteúdo por uma linha */
 html:not([data-pw-theme="classico"]) pw-widget-options .pwop-nav:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){background:var(--pw-surface-input);border-right:1px solid var(--pw-border-line);border-radius:0 0 0 11px;padding:var(--pw-space-4) var(--pw-space-3);margin:calc(var(--pw-space-6) * -1) 0 calc((var(--pw-space-6) * 2 + 36px) * -1 + 5px) calc(var(--pw-space-6) * -1 + 1px);position:relative;z-index:1}
 html:not([data-pw-theme="classico"]) pw-widget-options .pwop-foot:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){margin-left:calc(var(--pw-space-32) + var(--pw-space-24))}
@@ -3211,10 +3225,14 @@ html:not([data-pw-theme="classico"]) body .gsim pw-widget-chat[static] .pwct-log
 html:not([data-pw-theme="classico"]) body .gsim.classic pw-hud[docked][profile="compact"] pw-card.pwhd-shell:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a)>.pwc-content{padding:4px 12px!important}
 html:not([data-pw-theme="classico"]) body .gsim pw-widget-chat[static] .pwbg-head>.pwbg-acts:not(:has(pw-button:not([hidden]):not([data-a="collapse"]):not([data-a="lock"]))):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a){display:none!important}
 html:not([data-pw-theme="classico"]) body pw-widget-options pw-card.pwop-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a){margin-top:-2px!important}
+html:not([data-pw-theme="classico"]) body pw-widget-brokes pw-card.pwbk-card:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a){margin-top:-2px!important}
 html:not([data-pw-theme="classico"]) body pw-widget-options .pwop-nav:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a){margin-top:calc(var(--pw-space-6) * -1 + 2px)!important}
 html:not([data-pw-theme="classico"]) body pw-widget-options pw-button.pwop-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a){top:-37px!important;right:16px!important}
+html:not([data-pw-theme="classico"]) body pw-widget-brokes pw-button.pwbk-x:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a){top:-37px!important;right:16px!important}
 html:not([data-pw-theme="classico"]) body pw-widget-options .pwop-ttl .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a){margin-left:-2px!important;position:relative;top:-1px}
+html:not([data-pw-theme="classico"]) body pw-widget-brokes .pwbk-ttl .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a){margin-left:-2px!important;position:relative;top:-1px}
 html:not([data-pw-theme="classico"]) body pw-widget-options .pwop-ttl .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a):not(#b){gap:12px!important}
+html:not([data-pw-theme="classico"]) body pw-widget-brokes .pwbk-ttl .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a):not(#b){gap:12px!important}
 html:not([data-pw-theme="classico"]) body pw-widget-pokemon .pwpk-balls:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a),html:not([data-pw-theme="classico"]) body pw-widget-pokemon .pwpk-cd:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a),html:not([data-pw-theme="classico"]) body pw-widget-pokemon .pwpk-hp .pwp-head:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a){display:none!important}
 html:not([data-pw-theme="classico"]) body pw-widget-pokemon .pwpk-top:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a){display:flex!important;align-items:center!important;gap:12px!important;padding:0!important;margin:0!important}
 html:not([data-pw-theme="classico"]) body pw-widget-pokemon pw-card.pwpk-pic:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a){width:44px!important;height:44px!important;min-width:44px;flex:none!important;margin:0!important}
@@ -3513,6 +3531,10 @@ pw-keybind .pwkbd-foot{display:flex;gap:6px}
 pw-keybind .pwkbd-foot pw-button{flex:1 1 0;min-width:0;display:flex}
 pw-keybind .pwkbd-foot pw-button>button{width:100%;justify-content:center}
 @media (prefers-reduced-motion:reduce){pw-keybind .pwkbd-panel,pw-keybind .pwkbd-zone.got .pwkbd-keys{animation:none}}
+/* pw-tabs no tema padrão: a pílula selecionada troca de lugar com transição de cor (sem o "fantasma" do clássico, que tinha outro formato) */
+html:not([data-pw-theme="classico"]) pw-tabs .pwt-ghost{display:none!important}
+html:not([data-pw-theme="classico"]) pw-tab{transition:background-color .18s ease,color .18s ease}
+html:not([data-pw-theme="classico"]) pw-tab[data-arriving]{--fill-op:1!important;--stroke-op:1!important;--drop-op:1!important}
 /* ===================== pw-widget-brokes (Pokéball Brokes) ===================== */
 pw-widget-brokes{position:absolute;z-index:120;display:block;width:820px;max-width:calc(100% - 16px);--bk-col:minmax(0,1fr)}
 pw-widget-brokes[hidden]{display:none}
@@ -3541,14 +3563,13 @@ pw-widget-brokes .pwbk-th.pwbk-dist,pw-widget-brokes .pwbk-th.pwbk-ah{cursor:def
 pw-widget-brokes .pwbk-ball{display:inline-flex;width:18px;height:18px;flex:none}
 pw-widget-brokes .pwbk-ball :is(svg,img){width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 pw-widget-brokes .pwbk-th .pwbk-ball{width:20px;height:20px}
-pw-widget-brokes .pwbk-rows{display:flex;flex-direction:column;min-height:calc(var(--bk-per,6) * 52px)}
-pw-widget-brokes .pwbk-row{min-height:52px;border-bottom:1px solid var(--pw-border-subtle);transition:background-color .15s}
-pw-widget-brokes .pwbk-row:last-child{border-bottom:0}
+pw-widget-brokes .pwbk-rows{display:flex;flex-direction:column;height:calc(var(--bk-per,6) * 52px);overflow:hidden}
+pw-widget-brokes .pwbk-row{box-sizing:border-box;height:52px;flex:none;border-bottom:1px solid var(--pw-border-subtle);transition:background-color .15s}
 pw-widget-brokes .pwbk-row:hover{background:var(--pw-tint-row,rgba(242,240,234,.05))}
 pw-widget-brokes .pwbk-row.trk{box-shadow:inset 3px 0 0 var(--pw-text-accent)}
 pw-widget-brokes .pwbk-mon{display:flex;align-items:center;gap:var(--pw-space-3);min-width:0}
-pw-widget-brokes .pwbk-pic{position:relative;width:40px;height:40px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--pw-surface-raised-top,var(--pw-surface-tab)),var(--pw-surface-field,var(--pw-surface-base)));box-shadow:inset 0 0 0 1px var(--pw-border-default);color:var(--pw-text-muted)}
-pw-widget-brokes .pwbk-pic img{width:150%;height:150%;object-fit:contain;object-position:50% 30%;image-rendering:pixelated;margin-top:12%}
+pw-widget-brokes .pwbk-pic{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--pw-text-muted)}
+pw-widget-brokes .pwbk-pic img{width:112%;height:112%;max-width:none;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 pw-widget-brokes .pwbk-pic>svg,pw-widget-brokes .pwbk-pic>.pwi-dual{width:20px;height:20px}
 pw-widget-brokes .pwbk-nm{display:flex;flex-direction:column;gap:2px;min-width:0}
 pw-widget-brokes .pwbk-nm b{font:var(--pw-font-weight-semibold) var(--pw-font-size-sm)/1.2 var(--pw-font-body);color:var(--pw-text-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3563,34 +3584,37 @@ pw-widget-brokes .pwbk-act pw-button[aria-pressed="true"]>button{color:var(--pw-
 pw-widget-brokes .pwbk-dist{display:flex;align-items:center;gap:var(--pw-space-3);min-width:0}
 pw-widget-brokes .pwbk-stack{display:flex;flex:1 1 auto;min-width:60px;max-width:140px;height:6px;border-radius:999px;overflow:hidden;gap:1px;background:var(--pw-surface-track,var(--pw-surface-base))}
 pw-widget-brokes .pwbk-stack i{display:block;min-width:3px}
-:is(pw-widget-brokes,pw-widget-tracker) .pwbk-chips,pw-widget-tracker .pwtk-balls{display:flex;gap:var(--pw-space-1);flex-wrap:wrap}
+:is(pw-widget-brokes,pw-widget-tracker) .pwbk-chips,pw-widget-tracker .pwtk-balls{display:flex;gap:var(--pw-space-1);flex-wrap:nowrap}
 :is(pw-widget-brokes,pw-widget-tracker) .pwbk-chip{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px 0 3px;border-radius:999px;background:var(--pw-surface-raised-top,var(--pw-surface-tab));font:var(--pw-font-weight-semibold) var(--pw-font-size-2xs,11px)/1 var(--pw-font-body);font-variant-numeric:tabular-nums;color:var(--pw-text-body)}
 :is(pw-widget-brokes,pw-widget-tracker) .pwbk-chip .pwbk-ball{width:14px;height:14px}
 :is(pw-widget-brokes,pw-widget-tracker) .pwbk-chip.more{padding:0 6px;color:var(--pw-text-muted)}
 :is(pw-widget-brokes,pw-widget-tracker) .pwbk-ball{display:inline-flex}
 :is(pw-widget-brokes,pw-widget-tracker) .pwbk-ball :is(svg,img){width:100%;height:100%}
 pw-widget-brokes .pwbk-rows>pw-empty{margin:auto;padding:var(--pw-space-6) var(--pw-space-4)}
-pw-widget-brokes .pwbk-foot{display:flex;align-items:center;gap:var(--pw-space-3);min-height:36px}
-pw-widget-brokes .pwbk-sum{flex:1 1 0;font-size:var(--pw-font-size-sm);color:var(--pw-text-muted)}
+pw-widget-brokes .pwbk-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--pw-space-3);min-height:36px}
+pw-widget-brokes .pwbk-sum{justify-self:start;font-size:var(--pw-font-size-sm);color:var(--pw-text-muted)}
 pw-widget-brokes .pwbk-sum b{color:var(--pw-text-title);font-variant-numeric:tabular-nums}
-pw-widget-brokes .pwbk-pg[hidden]{display:block!important;visibility:hidden}
-pw-widget-brokes .pwbk-open{flex:none;margin-left:auto}
+pw-widget-brokes .pwbk-open{justify-self:end}
 pw-widget-brokes .pwbk-tn{font-variant-numeric:tabular-nums;opacity:.7;margin-left:2px}
-pw-widget-brokes .pwbk-foot>pw-button{order:3}
-pw-widget-brokes .pwbk-foot>.pwbk-pg{order:2}
 pw-widget-brokes .sr,pw-widget-brokes .pwbk-ah .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:not([data-pw-theme="classico"]) body pw-widget-brokes .pwbk-ttl .pwh-label:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(#a):not(#b)::before{background:var(--pwop-ic) center/contain no-repeat!important}
+body pw-widget-brokes .pwbk-wrap{height:auto!important}
+body pw-widget-brokes pw-card.pwbk-card{flex:none!important;height:auto!important}
+body pw-widget-brokes pw-card.pwbk-card>.pwc-content{display:block!important;padding:0!important;height:auto!important}
 /* ===================== pw-widget-tracker (rastreador do Brokes) ===================== */
-pw-widget-tracker{width:260px}
+pw-widget-tracker{width:280px}
 pw-widget-tracker .pwtk-sub{display:flex;align-items:center;justify-content:space-between;gap:var(--pw-space-2);font-size:var(--pw-font-size-xs);color:var(--pw-text-muted);margin-bottom:var(--pw-space-2)}
 pw-widget-tracker .pwtk-sub b{color:var(--pw-text-title);font-variant-numeric:tabular-nums}
 pw-widget-tracker .pwtk-row>.pwc-content{flex-direction:row!important;align-items:center;gap:var(--pw-space-2)!important}
 pw-widget-tracker .pwtk-row .pwbw-pic{width:36px;height:36px}
-pw-widget-tracker .pwtk-row .pwbw-pic img{width:150%;height:150%;object-fit:contain;object-position:50% 30%;image-rendering:pixelated;margin-top:12%}
+pw-widget-tracker .pwtk-row .pwbw-pic{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important}
+pw-widget-tracker .pwtk-row .pwbw-pic img{width:115%;height:115%;max-width:none;object-fit:contain;image-rendering:pixelated}
 pw-widget-tracker .pwtk-info{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-width:0}
-pw-widget-tracker .pwtk-nm{display:flex;align-items:baseline;justify-content:space-between;gap:var(--pw-space-2);min-width:0}
+pw-widget-tracker .pwtk-nm{display:flex;min-width:0}
 pw-widget-tracker .pwtk-nm b{font:var(--pw-font-weight-semibold) var(--pw-font-size-sm)/1.2 var(--pw-font-body);color:var(--pw-text-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-pw-widget-tracker .pwtk-tot{font:var(--pw-font-weight-bold) var(--pw-font-size-sm)/1 var(--pw-font-body);color:var(--pw-text-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
-pw-widget-tracker .pwtk-tot small{font-weight:400;color:var(--pw-text-muted);font-size:var(--pw-font-size-2xs,11px)}
+pw-widget-tracker .pwtk-tot{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:32px;text-align:right}
+pw-widget-tracker .pwtk-tot b{font:var(--pw-font-weight-bold) var(--pw-font-size-md,15px)/1 var(--pw-font-body);color:var(--pw-text-accent);font-variant-numeric:tabular-nums}
+pw-widget-tracker .pwtk-tot small{font-weight:400;color:var(--pw-text-muted);font-size:var(--pw-font-size-2xs,11px);line-height:1}
 pw-widget-tracker .pwtk-row pw-button[data-un]{flex:none;opacity:.55;transition:opacity .15s}
 pw-widget-tracker .pwtk-row:is(:hover,:focus-within) pw-button[data-un]{opacity:1}
 pw-widget-tracker .pwtk-list>pw-empty{padding:var(--pw-space-3) var(--pw-space-2)}
@@ -8061,9 +8085,9 @@ class PWWidgetBrokes extends HTMLElement{
   get maxTracked(){return +(this.getAttribute('max-tracked')||10)}
   connectedCallback(){if(this._init)return;this._init=true;var u=this._u='pwbk'+(++uidN),j=this.querySelector('script[type="application/json"]'),d={};if(j){try{d=JSON.parse(j.textContent)}catch(e){}}
     if(!this._balls)this._balls=d.balls||PW_BALLS;if(!this._p)this._p=(d.pokemon||[]).map(x=>Object.assign({balls:{}},x));
-    this._st={q:'',f:'all',sort:'total',dir:-1,page:1,det:this.getAttribute('detail')!=='false'};
+    this._st={q:'',f:'all',sort:'total',dir:-1,page:1,det:this.getAttribute('detail')!=='false'};this.style.setProperty('--pwop-ic','url("'+pwBallUri(PW_BALLS[0])+'")');
     this.setAttribute('role','dialog');this.setAttribute('aria-labelledby',u+'t');
-    this.innerHTML='<div class="pw-titled pwbk-wrap"><pw-card-header variant="banner" animate no-lines no-icons class="pwbk-head" id="'+u+'t">'+pwEsc(this.getAttribute('heading')||'Pokéball Brokes')+'</pw-card-header><pw-card variant="tech" fill="solid" class="pwbk-card"><pw-button variant="ghost" size="sm" fx="none" particles="0" icon="close" aria-label="Fechar" data-tip="Fechar (Esc)" data-b="close" class="pwbk-x"></pw-button><div class="pwbk-body">'+
+    this.innerHTML='<div class="pw-titled pwbk-wrap"><pw-card-header variant="banner" animate no-lines no-icons class="pwbk-head pwbk-ttl" id="'+u+'t">'+pwEsc(this.getAttribute('heading')||'Pokéball Brokes')+'</pw-card-header><pw-card variant="tech" fill="solid" class="pwbk-card"><pw-button variant="ghost" size="sm" fx="none" particles="0" icon="close" aria-label="Fechar" data-tip="Fechar (Esc)" data-b="close" class="pwbk-x"></pw-button><div class="pwbk-body">'+
       '<div class="pwbk-bar"><pw-search class="pwbk-q" placeholder="Buscar por nome ou nº" label="Buscar Pokémon" debounce="120"></pw-search>'+
       '<pw-tabs class="pwbk-tabs" aria-label="Mostrar"><pw-tab data-f="all" selected>Todos <span class="pwbk-c" data-c="all"></span></pw-tab><pw-tab data-f="fav" icon="star">Favoritos <span class="pwbk-c" data-c="fav"></span></pw-tab><pw-tab data-f="track" icon="eye">Rastreados <span class="pwbk-c" data-c="track"></span></pw-tab></pw-tabs>'+
       '<span class="pwbk-detl"><pw-switch class="pwbk-det" label="Ver por pokébola"'+(this._st.det?' checked':'')+'></pw-switch><span class="pwbk-detx" aria-hidden="true">Por pokébola</span></span></div>'+
@@ -8093,7 +8117,7 @@ class PWWidgetBrokes extends HTMLElement{
     return L.slice().sort((a,b)=>{var x=val(a),y=val(b),r=typeof x==='string'?x.localeCompare(y,'pt-BR'):x-y;return (r||String(a.name).localeCompare(b.name,'pt-BR'))*st.dir})}
   _render(keepFocus){if(!this._init)return;var E=pwEsc,st=this._st,B=this._balls,det=st.det,per=+(this.getAttribute('per-page')||6),L=this._view(),pages=Math.max(1,Math.ceil(L.length/per));if(st.page>pages)st.page=pages;
     var rows=L.slice((st.page-1)*per,st.page*per),q=st.q.trim(),mk=t=>{t=E(t);if(!q||/^#?\d+$/.test(q))return t;var i=t.toLowerCase().indexOf(E(q).toLowerCase());return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+q.length)+'</mark>'+t.slice(i+q.length)};
-    this.toggleAttribute('detail',det);this.style.setProperty('--bk-n',B.length);
+    this.toggleAttribute('detail',det);this.style.setProperty('--bk-n',B.length);this.style.setProperty('--bk-per',per);
     var sb=(k,lab,inner,tip)=>'<button type="button" class="pwbk-th'+(st.sort===k?' on':'')+'" data-s="'+k+'" role="columnheader" aria-sort="'+(st.sort===k?(st.dir>0?'ascending':'descending'):'none')+'" aria-label="'+E(lab)+(st.sort===k?(st.dir>0?', crescente':', decrescente'):'')+'. Ordenar" data-tip="'+E(tip||('Ordenar por '+lab))+'">'+inner+'<span class="pwbk-ar" aria-hidden="true">'+pwIcon(st.sort===k&&st.dir>0?'arrow-up':'arrow-down')+'</span></button>';
     this.querySelector('.pwbk-hrow').innerHTML=sb('name','Pokémon','<span>Pokémon</span>')+(det?B.map(b=>sb(b.id,b.name,'<span class="pwbk-ball">'+pwBallSvg(b)+'</span>',b.name+' · ordenar')).join(''):'<span class="pwbk-th pwbk-dist" role="columnheader">Pokébolas usadas</span>')+sb('total','Total','<span>Total</span>')+'<span class="pwbk-th pwbk-ah" role="columnheader"><span class="sr">Ações</span></span>';
     var full=this.tracked.length>=this.maxTracked;
@@ -8101,13 +8125,13 @@ class PWWidgetBrokes extends HTMLElement{
       var cells=det?B.map(b=>{var n=+(p.balls||{})[b.id]||0;return '<span class="pwbk-n'+(n?'':' z')+(n&&n===mx&&t>1?' top':'')+'" role="cell" aria-label="'+E(b.name)+': '+n+'">'+(n?pwBkNum(n):'–')+'</span>'}).join(''):
         '<span class="pwbk-dist" role="cell"><span class="pwbk-stack" aria-hidden="true">'+B.map(b=>{var n=+(p.balls||{})[b.id]||0;return n?'<i style="flex:'+n+';background:'+(b.bar||b.top)+'"></i>':''}).join('')+'</span><span class="pwbk-chips">'+B.filter(b=>(p.balls||{})[b.id]).sort((a,b2)=>(p.balls[b2.id]||0)-(p.balls[a.id]||0)).slice(0,3).map(b=>'<span class="pwbk-chip" data-tip="'+E(b.name)+'"><span class="pwbk-ball">'+pwBallSvg(b)+'</span>'+pwBkNum(p.balls[b.id])+'</span>').join('')+'</span></span>';
       var dis=!p.tracked&&full;
-      return '<div class="pwbk-row'+(p.tracked?' trk':'')+'" role="row" data-id="'+E(p.id)+'"><span class="pwbk-mon" role="cell"><span class="pwbk-pic">'+(p.sprite?'<img src="'+E(p.sprite)+'" alt="" draggable="false" loading="lazy">':pwIcon('ball'))+'</span><span class="pwbk-nm"><b>'+mk(p.name)+'</b><small>#'+E(String(p.num||'').padStart(3,'0'))+(p.shiny?' <pw-badge size="xs" tone="brand">Shiny</pw-badge>':'')+'</small></span></span>'+cells+
+      return '<div class="pwbk-row'+(p.tracked?' trk':'')+'" role="row" data-id="'+E(p.id)+'"><span class="pwbk-mon" role="cell"><span class="pwbk-pic">'+(p.sprite?'<img src="'+E(p.sprite)+'" alt="" draggable="false">':pwIcon('ball'))+'</span><span class="pwbk-nm"><b>'+mk(p.name)+'</b><small>#'+E(String(p.num||'').padStart(3,'0'))+(p.shiny?' <pw-badge size="xs" tone="brand">Shiny</pw-badge>':'')+'</small></span></span>'+cells+
         '<span class="pwbk-tot" role="cell">'+pwBkNum(t)+'</span><span class="pwbk-act" role="cell"><pw-button variant="ghost" size="xs" fx="none" particles="0" icon="star" data-r="fav" aria-pressed="'+!!p.fav+'" aria-label="'+(p.fav?'Remover '+E(p.name)+' dos favoritos':'Favoritar '+E(p.name))+'" data-tip="'+(p.fav?'Remover dos favoritos':'Favoritar')+'"></pw-button>'+
         '<pw-button variant="ghost" size="xs" fx="none" particles="0" icon="eye" data-r="track" aria-pressed="'+!!p.tracked+'"'+(dis?' disabled':'')+' aria-label="'+(p.tracked?'Parar de rastrear '+E(p.name):'Rastrear '+E(p.name))+'" data-tip="'+(p.tracked?'Parar de rastrear':dis?'Limite de '+this.maxTracked+' rastreados':'Rastrear')+'"></pw-button></span></div>'}).join(''):
       this._empty();
     var c=k=>k==='all'?this._p.length:k==='fav'?this._p.filter(x=>x.fav).length:this.tracked.length+'/'+this.maxTracked;this.querySelectorAll('.pwbk-c').forEach(x=>x.textContent=c(x.dataset.c));
     var tot=L.reduce((a,p)=>a+pwBkTotal(p),0);this.querySelector('.pwbk-sum').innerHTML=L.length?'<b>'+L.length+'</b> Pokémon · <b>'+pwBkNum(tot)+'</b> pokébola'+(tot===1?'':'s'):'';
-    var pg=this.querySelector('.pwbk-pg');pg.setAttribute('total',pages);pg.setAttribute('page',st.page);pg.hidden=pages<2;
+    var pg=this.querySelector('.pwbk-pg');if(pg.getAttribute('total')!=String(pages))pg.setAttribute('total',pages);if(pg.getAttribute('page')!=String(st.page))pg.setAttribute('page',st.page);
     this.querySelector('.pwbk-tn').textContent=this.tracked.length+'/'+this.maxTracked;this._selTab()}
   _empty(){var st=this._st,E=pwEsc;
     if(st.q.trim())return '<pw-empty size="sm" icon="search" heading="Nenhum Pokémon encontrado">Nada com “'+E(st.q.trim())+'”'+(st.f!=='all'?' nesta aba':'')+'.<pw-button variant="secondary" size="sm" fx="none" particles="0" data-clear>Limpar busca</pw-button></pw-empty>';
@@ -8134,8 +8158,8 @@ class PWWidgetTracker extends PWWidgetBattle{
   get source(){return document.getElementById(this.getAttribute('for'))||document.querySelector('pw-widget-brokes')}
   connectedCallback(){if(this._init)return;this._init=true;var u=this._u='pwtk'+(++uidN);this.setAttribute('role','region');this._b={targets:[]};
     this.innerHTML='<pw-card variant="primary" fill="solid" glow="false" class="pwbg-card"><div class="pwbg-head"><img class="pwbg-ic" alt="" draggable="false" src="'+pwBallUri(PW_BALLS[0])+'"><span class="pwbg-ic2" hidden><img alt=""></span><div class="pwbg-tt"><h2 class="pwbg-title" id="'+u+'t"></h2><button type="button" class="pwbg-back" hidden>Voltar</button></div><div class="pwbg-acts">'+
-      '<pw-button variant="ghost" size="sm" fx="none" particles="0" data-a="collapse"></pw-button><pw-button variant="ghost" size="sm" fx="none" particles="0" data-a="lock"></pw-button><pw-button variant="ghost" size="sm" fx="none" particles="0" icon="close" data-a="close"></pw-button></div></div>'+
-      '<div class="pwbg-body pwbw-body pwtk-body" id="'+u+'b"><div class="pwtk-sub"><span class="pwtk-cnt" aria-live="polite"></span><pw-button variant="ghost" size="xs" fx="none" particles="0" icon="list" class="pwtk-open" aria-label="Abrir Pokéball Brokes" data-tip="Abrir Pokéball Brokes"></pw-button></div>'+
+      '<pw-button variant="ghost" size="sm" fx="none" particles="0" icon="list" class="pwtk-open" aria-label="Abrir Pokéball Brokes" data-tip="Abrir Pokéball Brokes"></pw-button><pw-button variant="ghost" size="sm" fx="none" particles="0" data-a="collapse"></pw-button><pw-button variant="ghost" size="sm" fx="none" particles="0" data-a="lock"></pw-button><pw-button variant="ghost" size="sm" fx="none" particles="0" icon="close" data-a="close"></pw-button></div></div>'+
+      '<div class="pwbg-body pwbw-body pwtk-body" id="'+u+'b">'+
       '<pw-scroll class="pwbw-scroll"><div class="pwbw-list pwtk-list" role="list" aria-label="Pokémon rastreados"></div></pw-scroll></div></pw-card>'+
       '<div class="pwbg-resize" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Redimensionar rastreador (setas ↑ ↓)" data-tip="Arraste para redimensionar" data-tip-pos="bottom"></div>';
     this.setAttribute('aria-labelledby',u+'t');if(!this.getAttribute('heading'))this.setAttribute('heading','Brokes');
@@ -8148,10 +8172,10 @@ class PWWidgetTracker extends PWWidgetBattle{
     var hook=()=>{var s=this.source;if(!s||s._tkHook===this)return;s._tkHook=this;s.addEventListener('trackchange',()=>this._list())};hook();setTimeout(()=>{hook();this._list()},0);
     this._list();requestAnimationFrame(()=>{this.fitAll();this._mark()})}
   _render(){var s=this.source,E=pwEsc,L=s&&s._p?s.tracked:[],B=s?s.balls:PW_BALLS,max=s?s.maxTracked:10;
-    this.querySelector('.pwtk-cnt').innerHTML='<b>'+L.length+'</b>/'+max+' rastreados';
+    this.setAttribute('aria-description',L.length+' de '+max+' rastreados');
     this.querySelector('.pwtk-list').innerHTML=L.length?L.map(p=>{var t=pwBkTotal(p),bs=B.filter(b=>(p.balls||{})[b.id]).sort((a,b2)=>(p.balls[b2.id]||0)-(p.balls[a.id]||0));
-      return '<pw-card variant="tertiary" tone="neutral" class="pwbw-row pwtk-row" data-id="'+E(p.id)+'" role="listitem"><span class="pwbw-pic">'+(p.sprite?'<img src="'+E(p.sprite)+'" alt="">':pwIcon('ball'))+'</span><span class="pwtk-info"><span class="pwtk-nm"><b>'+E(p.name)+'</b><span class="pwtk-tot"><small>Total</small> '+pwBkNum(t)+'</span></span>'+
-        '<span class="pwtk-balls">'+bs.slice(0,4).map(b=>'<span class="pwbk-chip" data-tip="'+E(b.name)+'"><span class="pwbk-ball">'+pwBallSvg(b)+'</span>'+pwBkNum(p.balls[b.id])+'</span>').join('')+(bs.length>4?'<span class="pwbk-chip more">+'+(bs.length-4)+'</span>':'')+'</span></span>'+
+      return '<pw-card variant="tertiary" tone="neutral" class="pwbw-row pwtk-row" data-id="'+E(p.id)+'" role="listitem"><span class="pwbw-pic">'+(p.sprite?'<img src="'+E(p.sprite)+'" alt="">':pwIcon('ball'))+'</span><span class="pwtk-info"><span class="pwtk-nm"><b>'+E(p.name)+'</b></span>'+
+        '<span class="pwtk-balls">'+bs.slice(0,bs.length>3?2:3).map(b=>'<span class="pwbk-chip" aria-label="'+E(b.name)+': '+p.balls[b.id]+'"><span class="pwbk-ball">'+pwBallSvg(b)+'</span>'+pwBkNum(p.balls[b.id])+'</span>').join('')+(bs.length>3?'<span class="pwbk-chip more">+'+(bs.length-2)+'</span>':'')+'</span></span><span class="pwtk-tot" aria-label="Total '+t+'"><b>'+pwBkNum(t)+'</b><small>total</small></span>'+
         '<pw-button variant="ghost" size="xs" fx="none" particles="0" icon="close" data-un="'+E(p.id)+'" aria-label="Parar de rastrear '+E(p.name)+'" data-tip="Parar de rastrear"></pw-button></pw-card>'}).join(''):
       '<pw-empty size="sm" icon="eye" heading="Nada rastreado">Escolha até '+max+' Pokémon no Pokéball Brokes.<pw-button variant="secondary" size="sm" fx="none" particles="0" data-open>Abrir Pokéball Brokes</pw-button></pw-empty>'}
   _limits(){var r=super._limits();if(!this.querySelector('.pwtk-row'))r.min=r.max;return r}
@@ -8175,7 +8199,7 @@ class PWNavMenu extends HTMLElement{
     requestAnimationFrame(()=>{var f=this.querySelector('pw-nav-item:not([disabled])');if(f)f.focus({preventScroll:true})});this.dispatchEvent(new CustomEvent('open',{bubbles:true}))}
   close(back){if(this.hidden)return;this.hidden=true;var a=this.anchor;document.removeEventListener('pointerdown',this._out,true);if(a){a.setAttribute('aria-expanded','false');a.removeAttribute('active');if(back)a.focus({preventScroll:true})}this.dispatchEvent(new CustomEvent('close',{bubbles:true}))}
   _pos(){var a=this.anchor,p=this.offsetParent||document.body,pr=p.getBoundingClientRect(),ar=a.getBoundingClientRect(),k=(pr.width/p.offsetWidth)||1;
-    this.style.left=Math.max(4,(ar.left-pr.left)/k-12)+'px';this.style.top=((ar.bottom-pr.top)/k+6)+'px'}
+    var bar=a.closest('pw-navbar')||a,br=bar.getBoundingClientRect();this.style.left=Math.max(4,(ar.left-pr.left)/k-12)+'px';this.style.top=((br.bottom-pr.top)/k+2)+'px'}
 }
 customElements.define('pw-nav-menu',PWNavMenu);
 
@@ -9671,8 +9695,8 @@ window.addEventListener('load',()=>setTimeout(()=>{var h=document.getElementById
 window.addEventListener('load',()=>setTimeout(()=>{var hud=document.getElementById('gsimHud'),bt=document.getElementById('gsimBattle'),T=(hud&&hud.data&&hud.data.team)||[],tg=(bt&&bt.battle&&bt.battle.targets)||[];
   var spr=n=>{var t=T.find(x=>x&&x.name===n);if(t&&t.sprite)return t.sprite;var g=tg.find(x=>x&&x.name===n);return g&&g.image||''};
   var B=a=>({poke:a[0],great:a[1],super:a[2],ultra:a[3],elemental:a[4],premier:a[5],pwu:a[6]});
-  var mk=()=>[{id:'diglett',name:'Diglett',num:50,balls:B([1,0,0,0,0,0,0]),tracked:true},{id:'abra',name:'Abra',num:63,balls:B([1,0,0,0,0,0,0])},{id:'haunter',name:'Haunter',num:93,balls:B([6,0,0,0,0,0,0])},
-    {id:'gengar',name:'Gengar',num:94,sprite:spr('Gengar'),balls:B([16,4,0,9,0,0,2]),fav:true,tracked:true},{id:'gengar-s',name:'Gengar',num:94,shiny:true,sprite:spr('Gengar'),balls:B([1,0,0,3,0,0,0])},
+  var mk=()=>[
+    {id:'gengar',name:'Gengar',num:94,sprite:spr('Gengar'),balls:B([16,4,0,9,0,0,2]),fav:true,tracked:true},{id:'gengar-s',name:'Gengar',num:94,shiny:true,sprite:spr('Gengar'),balls:B([1,0,0,3,0,0,0]),tracked:true},
     {id:'rapidash',name:'Rapidash',num:78,sprite:spr('Rapidash'),balls:B([8,6,0,0,3,0,0])},{id:'snorlax',name:'Snorlax',num:143,sprite:spr('Snorlax'),balls:B([22,10,5,14,0,1,0]),fav:true},
     {id:'venomoth',name:'Venomoth',num:49,sprite:spr('Venomoth'),balls:B([3,2,0,0,0,0,0])},{id:'dragonite',name:'Dragonite',num:149,sprite:spr('Dragonite'),balls:B([0,12,8,31,0,0,6]),fav:true,tracked:true},
     {id:'blastoise',name:'Blastoise',num:9,sprite:spr('Blastoise'),balls:B([5,4,2,0,7,0,0])},{id:'charizard',name:'Charizard',num:6,sprite:spr('Charizard'),balls:B([12,9,3,6,2,0,1])},

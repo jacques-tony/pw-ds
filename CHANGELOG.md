@@ -27,6 +27,14 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.139.1
+
+- pw-nav-menu: abre a 2px da barra superior.
+- pw-widget-brokes: cabeçalho igual ao das Opções, com o ícone da Poké Ball; Pokémon sem círculo (só a sprite); altura fixa da lista pela quantidade por página (sem “pulo” ao trocar de página); paginação centralizada e sempre visível; imagens sem carregamento preguiçoso.
+- pw-tabs (tema padrão): troca de aba sem o “fantasma” do clássico — a pílula selecionada muda com transição de cor, sem trocar de formato no meio.
+- pw-widget-tracker: sem o texto “x/10 rastreados”; botão de abrir o Brokes no cabeçalho; total em coluna própria à direita; até 3 pokébolas por linha (+n); sem tooltip nas pokébolas (cobria o card no hover); sprite sem moldura.
+- Exemplo: só Pokémon com sprite.
+
 ## 0.139.0
 
 - Novo `pw-widget-brokes` (Pokéball Brokes): pokébolas lançadas por Pokémon.
