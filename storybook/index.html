@@ -3540,6 +3540,9 @@ html:not([data-pw-theme="classico"]) pw-pagination button:not(:is([data-pw-theme
 html:not([data-pw-theme="classico"]) pw-pagination button:hover:not(:disabled):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){background:var(--pw-btn-secondary-hover)!important}
 html:not([data-pw-theme="classico"]) pw-pagination button[aria-current="page"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){background:var(--pw-selected-bg)!important;color:var(--pw-selected-text)!important;font-weight:var(--pw-font-weight-bold)}
 html:not([data-pw-theme="classico"]) pw-pagination button:disabled:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){opacity:var(--pw-btn-disabled-opacity,.45)!important;background:var(--pw-btn-secondary-disabled)!important}
+/* pw-tabs variant="folder" no tema padrão: sem a linha de base (as abas já são pílulas) */
+html:not([data-pw-theme="classico"]) pw-tabs[variant="folder"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::after{content:none!important;display:none!important}
+html:not([data-pw-theme="classico"]) pw-tabs[variant="folder"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){padding-bottom:0!important}
 /* ===================== pw-widget-brokes (Pokéball Brokes) ===================== */
 pw-widget-brokes{position:absolute;z-index:120;display:block;width:820px;max-width:calc(100% - 16px);--bk-col:minmax(0,1fr)}
 pw-widget-brokes[hidden]{display:none}

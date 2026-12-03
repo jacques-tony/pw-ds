@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.139.4
+
+- pw-tabs `variant="folder"` (tema padrão): sem a linha divisória de base — as abas já são pílulas. O tema clássico mantém a linha.
+
 ## 0.139.3
 
 - Ícones definitivos de Perfil, Pokéball Brokes (pilha de pokébolas) e Pokelog no menu do perfil (`PW_MENU_ICONS`); o Brokes e o rastreador usam o ícone das pokébolas no cabeçalho (atributo `icon` para trocar).

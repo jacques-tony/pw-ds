@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.139.3 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.139.4 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -3270,6 +3270,9 @@ html:not([data-pw-theme="classico"]) pw-pagination button:not(:is([data-pw-theme
 html:not([data-pw-theme="classico"]) pw-pagination button:hover:not(:disabled):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){background:var(--pw-btn-secondary-hover)!important}
 html:not([data-pw-theme="classico"]) pw-pagination button[aria-current="page"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){background:var(--pw-selected-bg)!important;color:var(--pw-selected-text)!important;font-weight:var(--pw-font-weight-bold)}
 html:not([data-pw-theme="classico"]) pw-pagination button:disabled:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){opacity:var(--pw-btn-disabled-opacity,.45)!important;background:var(--pw-btn-secondary-disabled)!important}
+/* pw-tabs variant="folder" no tema padrão: sem a linha de base (as abas já são pílulas) */
+html:not([data-pw-theme="classico"]) pw-tabs[variant="folder"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::after{content:none!important;display:none!important}
+html:not([data-pw-theme="classico"]) pw-tabs[variant="folder"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){padding-bottom:0!important}
 /* ===================== pw-widget-brokes (Pokéball Brokes) ===================== */
 pw-widget-brokes{position:absolute;z-index:120;display:block;width:820px;max-width:calc(100% - 16px);--bk-col:minmax(0,1fr)}
 pw-widget-brokes[hidden]{display:none}
