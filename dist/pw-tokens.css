@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.140.1 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.140.2 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -89,8 +89,8 @@
   --pw-on-metal:var(--pw-text-inverse);    /* o tema Mewtwo troca para branco */
   /* medalhas do ranking */
   --pw-medal-gold:var(--pw-gold-300); --pw-medal-gold-light:var(--pw-gold-50);
-  --pw-medal-silver:#9EADC2; --pw-medal-silver-light:#E6ECF4;
-  --pw-medal-bronze:#B8703F; --pw-medal-bronze-light:#F0C29E;
+  --pw-medal-silver:var(--pw-neutral-400); --pw-medal-silver-light:var(--pw-neutral-300);
+  --pw-medal-bronze:var(--pw-orange-600); --pw-medal-bronze-light:var(--pw-orange-200);
   /* sombras e sobreposição */
   --pw-shadow-text:0 1px 1px var(--pw-black-a35);
   --pw-shadow-text-strong:0 1px 2px var(--pw-black-a55);

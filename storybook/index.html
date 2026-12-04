@@ -103,8 +103,8 @@
   --pw-on-metal:var(--pw-text-inverse);    /* o tema Mewtwo troca para branco */
   /* medalhas do ranking */
   --pw-medal-gold:var(--pw-gold-300); --pw-medal-gold-light:var(--pw-gold-50);
-  --pw-medal-silver:#9EADC2; --pw-medal-silver-light:#E6ECF4;
-  --pw-medal-bronze:#B8703F; --pw-medal-bronze-light:#F0C29E;
+  --pw-medal-silver:var(--pw-neutral-400); --pw-medal-silver-light:var(--pw-neutral-300);
+  --pw-medal-bronze:var(--pw-orange-600); --pw-medal-bronze-light:var(--pw-orange-200);
   /* sombras e sobreposição */
   --pw-shadow-text:0 1px 1px var(--pw-black-a35);
   --pw-shadow-text-strong:0 1px 2px var(--pw-black-a55);
@@ -1031,14 +1031,14 @@ pw-toast[leaving]{animation:pwts-out .22s ease both}
 
 /* ===================== COMPONENT: dados e listas ===================== */
 /* tabela: <table class="pw-table"> · variações .ranking e .members · envolva em .pw-table-wrap para rolar */
-.pw-table-wrap{overflow:auto;border:1px solid var(--pw-border-default);border-radius:var(--pw-radius-sm);background:color-mix(in srgb,var(--pw-ter-bg-edge) 70%,transparent)}
+.pw-table-wrap{overflow:auto;border:1px solid var(--pw-border-default);border-radius:var(--pw-radius-sm);background:var(--pw-surface-base)}
 .pw-table{width:100%;border-collapse:collapse;font-family:var(--pw-font-body);font-size:var(--pw-font-size-md);color:var(--pw-text-body);font-variant-numeric:tabular-nums}
 .pw-table th{position:sticky;top:0;z-index:1;text-align:left;padding:var(--pw-space-2) var(--pw-space-3);font-size:var(--pw-font-size-xs);font-weight:var(--pw-font-weight-semibold);
   letter-spacing:.08em;text-transform:uppercase;color:var(--pw-text-accent-soft);background:var(--pw-surface-field);border-bottom:1px solid var(--pw-border-strong);white-space:nowrap}
 .pw-table td{padding:var(--pw-space-2) var(--pw-space-3);border-bottom:1px solid var(--pw-border-subtle);vertical-align:middle}
 .pw-table tbody tr:last-child td{border-bottom:0}
 .pw-table tbody tr{transition:background var(--card-dur)}
-.pw-table tbody tr:hover{background:color-mix(in srgb,var(--pw-filament) 6%,transparent)}
+.pw-table tbody tr:hover{background:color-mix(in srgb,var(--pw-text-primary) 7%,var(--pw-surface-base))}
 .pw-table tbody tr[aria-selected="true"],.pw-table tbody tr.is-me{background:color-mix(in srgb,var(--pw-filament) 12%,transparent);box-shadow:inset 3px 0 0 var(--pw-filament)}
 .pw-table .num{text-align:right;white-space:nowrap}
 .pw-table .strong{color:var(--pw-text-primary);font-weight:var(--pw-font-weight-semibold)}
