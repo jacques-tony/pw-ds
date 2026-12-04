@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.140.1
+
+- Menu: seção Jogo (simulação e widgets) de volta ao topo.
+- pw-card `tone` no tema padrão: a borda assume a cor com função do tom — info `--pw-status-xp`, success `--pw-status-hp`, warning `--pw-status-attention`, error `--pw-status-danger`, new `--pw-status-new` (novo, #B37CFF), brand `--pw-accent-active`.
+- pw-progress `shape="ring"`: quadrado e sem largura mínima de barra (antes ficava oval ou invisível); no playground ganha 96px e o controle `thickness`.
+
 ## 0.140.0
 
 Revisão geral do storybook.

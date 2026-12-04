@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.140.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.140.1 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -2274,7 +2274,7 @@ html:not([data-pw-theme="classico"]){
   --pw-surface-app:var(--pw-surface-track);--pw-surface-tab-hover:#183A7E;--pw-text-support:#8A97B8;--pw-on-status:var(--pw-on-accent-active);
   --pw-focus-ring:var(--pw-accent-active);--pw-selected-bg:var(--pw-accent-active);--pw-selected-text:var(--pw-on-accent-active);
   --pw-tint-hover:rgba(44,90,176,.25);--pw-tint-row:rgba(242,240,234,.06);--pw-tint-select:rgba(61,114,207,.32);--pw-tint-select-soft:rgba(61,114,207,.18);--pw-border-select:#6C98E4;--pw-shade:#04122E;
-  --pw-control-on:var(--pw-border-accent);--pw-control-on-fg:var(--pw-text-strong);--pw-sprite-glow:var(--pw-accent-blue);--pw-sprite-glow-mid:var(--pw-blue-400);--pw-tone-mix-base:var(--pw-blue-950);
+  --pw-status-new:#B37CFF;--pw-control-on:var(--pw-border-accent);--pw-control-on-fg:var(--pw-text-strong);--pw-sprite-glow:var(--pw-accent-blue);--pw-sprite-glow-mid:var(--pw-blue-400);--pw-tone-mix-base:var(--pw-blue-950);
   --pw-btn-primary-bg:var(--pw-accent-active);--pw-btn-primary-hover:#FFEA80;--pw-btn-primary-disabled:var(--pw-btn-primary-bg);--pw-btn-primary-text:var(--pw-on-accent-active);
   --pw-btn-secondary-bg:var(--pw-surface-tab);--pw-btn-secondary-hover:var(--pw-surface-tab-hover);--pw-btn-secondary-disabled:var(--pw-btn-secondary-bg);--pw-btn-secondary-text:var(--pw-text-strong);--pw-btn-secondary-border:var(--pw-border-accent);
   --pw-btn-ghost-text:var(--pw-text-soft);--pw-btn-ghost-hover:rgba(242,240,234,.07);--pw-btn-ghost-hover-text:var(--pw-text-strong);--pw-btn-ghost-disabled:var(--pw-btn-ghost-text);
@@ -3490,6 +3490,16 @@ html:not([data-pw-theme="classico"]) pw-ring .pwr-track:not(:is([data-pw-theme="
 html:not([data-pw-theme="classico"]) pw-ring .pwr-bar:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(body [data-pw-theme] *){stroke:var(--pw-ring-color,var(--pw-status-xp));filter:none}
 html:not([data-pw-theme="classico"]) pw-ring .pwr-num:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(body [data-pw-theme] *){color:var(--pw-text-strong)}
 html:not([data-pw-theme="classico"]) pw-ring .pwr-sub:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(body [data-pw-theme] *){color:var(--pw-text-soft)}
+/* pw-card tone no tema padrão: a borda assume a cor com função do tom */
+html:not([data-pw-theme="classico"]) pw-card[tone="info"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-status-xp)}
+html:not([data-pw-theme="classico"]) pw-card[tone="success"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-status-hp)}
+html:not([data-pw-theme="classico"]) pw-card[tone="warning"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-status-attention)}
+html:not([data-pw-theme="classico"]) pw-card[tone="error"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-status-danger)}
+html:not([data-pw-theme="classico"]) pw-card[tone="new"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-status-new)}
+html:not([data-pw-theme="classico"]) pw-card[tone="brand"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-accent-active)}
+html:not([data-pw-theme="classico"]) pw-card[tone]:not([tone="neutral"]):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))>svg.pwc-frame>g>path:not(.l-bg){stroke:var(--pw-card-tone,var(--pw-border-accent))!important}
+html:not([data-pw-theme="classico"]) pw-card[tone]:not([tone="neutral"])[appearance="outline"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))>svg.pwc-frame>g>path:not(.l-bg){stroke-dasharray:none}
+pw-progress[shape="ring"]{position:relative;min-width:0!important;aspect-ratio:1}
 /* ===================== pw-widget-brokes (Pokéball Brokes) ===================== */
 pw-widget-brokes{position:absolute;z-index:120;display:block;width:820px;max-width:calc(100% - 16px);--bk-col:minmax(0,1fr)}
 pw-widget-brokes[hidden]{display:none}

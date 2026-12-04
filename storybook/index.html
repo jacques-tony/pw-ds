@@ -2363,7 +2363,7 @@ html:not([data-pw-theme="classico"]){
   --pw-surface-app:var(--pw-surface-track);--pw-surface-tab-hover:#183A7E;--pw-text-support:#8A97B8;--pw-on-status:var(--pw-on-accent-active);
   --pw-focus-ring:var(--pw-accent-active);--pw-selected-bg:var(--pw-accent-active);--pw-selected-text:var(--pw-on-accent-active);
   --pw-tint-hover:rgba(44,90,176,.25);--pw-tint-row:rgba(242,240,234,.06);--pw-tint-select:rgba(61,114,207,.32);--pw-tint-select-soft:rgba(61,114,207,.18);--pw-border-select:#6C98E4;--pw-shade:#04122E;
-  --pw-control-on:var(--pw-border-accent);--pw-control-on-fg:var(--pw-text-strong);--pw-sprite-glow:var(--pw-accent-blue);--pw-sprite-glow-mid:var(--pw-blue-400);--pw-tone-mix-base:var(--pw-blue-950);
+  --pw-status-new:#B37CFF;--pw-control-on:var(--pw-border-accent);--pw-control-on-fg:var(--pw-text-strong);--pw-sprite-glow:var(--pw-accent-blue);--pw-sprite-glow-mid:var(--pw-blue-400);--pw-tone-mix-base:var(--pw-blue-950);
   --pw-btn-primary-bg:var(--pw-accent-active);--pw-btn-primary-hover:#FFEA80;--pw-btn-primary-disabled:var(--pw-btn-primary-bg);--pw-btn-primary-text:var(--pw-on-accent-active);
   --pw-btn-secondary-bg:var(--pw-surface-tab);--pw-btn-secondary-hover:var(--pw-surface-tab-hover);--pw-btn-secondary-disabled:var(--pw-btn-secondary-bg);--pw-btn-secondary-text:var(--pw-text-strong);--pw-btn-secondary-border:var(--pw-border-accent);
   --pw-btn-ghost-text:var(--pw-text-soft);--pw-btn-ghost-hover:rgba(242,240,234,.07);--pw-btn-ghost-hover-text:var(--pw-text-strong);--pw-btn-ghost-disabled:var(--pw-btn-ghost-text);
@@ -3579,6 +3579,16 @@ html:not([data-pw-theme="classico"]) pw-ring .pwr-track:not(:is([data-pw-theme="
 html:not([data-pw-theme="classico"]) pw-ring .pwr-bar:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(body [data-pw-theme] *){stroke:var(--pw-ring-color,var(--pw-status-xp));filter:none}
 html:not([data-pw-theme="classico"]) pw-ring .pwr-num:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(body [data-pw-theme] *){color:var(--pw-text-strong)}
 html:not([data-pw-theme="classico"]) pw-ring .pwr-sub:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(body [data-pw-theme] *){color:var(--pw-text-soft)}
+/* pw-card tone no tema padrão: a borda assume a cor com função do tom */
+html:not([data-pw-theme="classico"]) pw-card[tone="info"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-status-xp)}
+html:not([data-pw-theme="classico"]) pw-card[tone="success"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-status-hp)}
+html:not([data-pw-theme="classico"]) pw-card[tone="warning"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-status-attention)}
+html:not([data-pw-theme="classico"]) pw-card[tone="error"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-status-danger)}
+html:not([data-pw-theme="classico"]) pw-card[tone="new"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-status-new)}
+html:not([data-pw-theme="classico"]) pw-card[tone="brand"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--pw-card-tone:var(--pw-accent-active)}
+html:not([data-pw-theme="classico"]) pw-card[tone]:not([tone="neutral"]):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))>svg.pwc-frame>g>path:not(.l-bg){stroke:var(--pw-card-tone,var(--pw-border-accent))!important}
+html:not([data-pw-theme="classico"]) pw-card[tone]:not([tone="neutral"])[appearance="outline"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))>svg.pwc-frame>g>path:not(.l-bg){stroke-dasharray:none}
+pw-progress[shape="ring"]{position:relative;min-width:0!important;aspect-ratio:1}
 /* ===================== pw-widget-brokes (Pokéball Brokes) ===================== */
 pw-widget-brokes{position:absolute;z-index:120;display:block;width:820px;max-width:calc(100% - 16px);--bk-col:minmax(0,1fr)}
 pw-widget-brokes[hidden]{display:none}
@@ -3929,7 +3939,10 @@ main#main{width:100%;box-sizing:border-box}
 <div class="layout">
 <aside class="side" aria-label="Componentes">
   <div class="brand"><span class="eyebrow">Poke World Universe</span><b>Design System</b><small class="lip-credit" style="display:block;font-size:11px;opacity:.7;margin-top:4px">Ícones de ação do tema padrão: <a href="https://lineiconpack.com" style="color:inherit">Line Icon Pack</a></small><label class="ver dsver"><span class="sr">Tema do design system</span><select id="dsVer" aria-label="Tema do design system"><option value="padrao">Padrão · azul</option><option value="preto">Padrão · preto</option><option value="classico">Clássico</option></select></label></div>
-  <div class="grp">Fundamentos</div>
+  <div class="grp">Jogo</div>
+  <button type="button" class="comp-btn" data-comp="global" aria-controls="main">Global Navigation</button>
+  <nav class="sub" data-for="global"><a href="#global">Simulação do jogo</a><a href="#gn-navbar">Barra superior</a><a href="#navbar-pg">Barra superior · Playground</a><a href="#gn-hud">HUD inferior</a><a href="#gn-bag">Widget Mochila</a><a href="#gn-poke">Widget Pokémon</a><a href="#gn-map">Widget Minimap</a><a href="#gn-battle">Widget Batalha</a><a href="#gn-stats">Widget Estatísticas</a><a href="#gn-chat">Widget Bate-papo</a><a href="#gn-loot">Widget Loot Stash</a><a href="#gn-notify">Widget Notificação</a><a href="#gn-spells">Widget Barra de spells</a><a href="#gn-combo">Widget Assistente de combo</a><a href="#gn-exit">Widget Sair do jogo</a><a href="#gn-outfit">Widget Personalizar treinador</a><a href="#gn-options">Widget Opções</a></nav>
+  <div class="grp" style="margin-top:10px">Fundamentos</div>
   <button type="button" class="comp-btn" data-comp="colors" aria-controls="main">Cores</button>
   <nav class="sub" data-for="colors"><a href="#colors-camadas">Camadas</a><a href="#colors">Cores fixas</a><a href="#colors-status">Status</a><a href="#colors-primitivas">Primitivas</a><a href="#colors-semanticas">Texto e sombras</a><a href="#colors-tema">Tema</a><a href="#colors-tons">Tons</a></nav>
   <button type="button" class="comp-btn" data-comp="space" aria-controls="main">Espaçamento</button>
@@ -3991,9 +4004,6 @@ main#main{width:100%;box-sizing:border-box}
   <nav class="sub" data-for="scroll">
     <a href="#scroll">Visão geral</a><a href="#scroll-temas">Todos os temas</a><a href="#scroll-pg">Playground</a>
   </nav>
-  <div class="grp" style="margin-top:10px">Jogo</div>
-  <button type="button" class="comp-btn" data-comp="global" aria-controls="main">Global Navigation</button>
-  <nav class="sub" data-for="global"><a href="#global">Simulação do jogo</a><a href="#gn-navbar">Barra superior</a><a href="#navbar-pg">Barra superior · Playground</a><a href="#gn-hud">HUD inferior</a><a href="#gn-bag">Widget Mochila</a><a href="#gn-poke">Widget Pokémon</a><a href="#gn-map">Widget Minimap</a><a href="#gn-battle">Widget Batalha</a><a href="#gn-stats">Widget Estatísticas</a><a href="#gn-chat">Widget Bate-papo</a><a href="#gn-loot">Widget Loot Stash</a><a href="#gn-notify">Widget Notificação</a><a href="#gn-spells">Widget Barra de spells</a><a href="#gn-combo">Widget Assistente de combo</a><a href="#gn-exit">Widget Sair do jogo</a><a href="#gn-outfit">Widget Personalizar treinador</a><a href="#gn-options">Widget Opções</a></nav>
   </aside>
 <main class="wrap" id="main">
 <header class="top">
@@ -4346,7 +4356,7 @@ main#main{width:100%;box-sizing:border-box}
 </section>
 <section class="story" id="tons">
   <h2>Tons semânticos</h2>
-  <p class="lede">O tom muda o metal da moldura (4 interrupções do degradê), o traçado central e a cor do brilho. Fundo, geometria, espessuras e efeitos são idênticos em todos.</p>
+  <p class="lede">O tom muda a cor da borda: no tema padrão, ela assume a cor com função (azul do XP, verde, âmbar, vermelho, roxo e amarelo); no clássico, o metal da moldura e o brilho. Fundo e geometria são iguais em todos.</p>
   <div class="canvas"><div class="grid" id="toneGrid"></div></div>
 </section>
 
@@ -9313,7 +9323,7 @@ window.addEventListener('load',function(){setTimeout(function(){
 
   /* Barras e progresso: novas possibilidades */
   var rp=function(id){var h=document.getElementById(id);if(h)h.innerHTML='';return h};
-  if(rp('pgProgress'))PG('pgProgress','pw-progress',[['label','text','Experiência'],['value','number',64],['max','number',100],['variant','select',['bar','hp']],['tone','select',['','info','success','warning','error','next','aura']],['size','select',['sm','md','lg'],'md'],['shape','select',['','ring']],['layout','select',['','inline']],['format','select',['','percent','value']],['icon','select',[''].concat(IC)],['show-value','check',true],['value-inside','check',false],['animated','check',false]],null,{style:'width:360px'});
+  if(rp('pgProgress'))PG('pgProgress','pw-progress',[['label','text','Experiência'],['value','number',64],['max','number',100],['variant','select',['bar','hp']],['tone','select',['','info','success','warning','error','next','aura']],['size','select',['sm','md','lg'],'md'],['shape','select',['','ring']],['layout','select',['','inline']],['format','select',['','percent','value']],['icon','select',[''].concat(IC)],['show-value','check',true],['value-inside','check',false],['animated','check',false],['thickness','number',8]],null,{after:function(el){if(el.getAttribute('shape')==='ring'){el.style.width='96px';el.style.height='96px'}else{el.removeAttribute('thickness');el.style.width='360px'}}});
   if(rp('pgPips'))PG('pgPips','pw-pips',[['label','text','Tentativas de captura'],['value','number',2],['max','number',3],['tone','select',['','next','aura','success','error','theme']],['size','select',['sm','md','lg'],'md'],['lost','check',false]]);
   if(rp('pgRing'))PG('pgRing','pw-ring',[['value','number',64],['max','number',100],['label','text','42'],['sub','text','Nível'],['size','select',['sm','md','lg','xl'],'lg'],['stroke','number',6]]);
 
