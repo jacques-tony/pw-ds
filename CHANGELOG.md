@@ -27,6 +27,19 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.140.0
+
+Revisão geral do storybook.
+- Menu reorganizado: Fundamentos (Cores, Espaçamento, Tipografia, Ícones) → Componentes → Feedback e dados → Jogo.
+- Removidas as seções técnicas “Uso” (código, propriedades e eventos), os blocos de código, as Pendências e o teste de sinal de marca do bate-papo.
+- Playgrounds:
+  - Todos ganham o tema clássico na lista de temas (e os 18 tipos) e o seletor de paleta azul/preta.
+  - Saída de código removida dos playgrounds.
+  - Novos: Textarea, Switch, Slider, Lista, Paginação, Tecla (`pw-kbd`), Control Group, Diálogo, Drawer, Tooltip, Toast, Definir atalho (`pw-keybind`), Ícone, Barra superior e Scroll.
+  - Atualizados com as possibilidades novas: Progresso (`shape`, `layout`, `icon`, `value-inside`), Tentativas (`label`), Anel (`stroke`).
+- Nova seção Formulários › Switch e slider.
+- Tema padrão: tokens derivados (bordas, campos, textos de destaque, foco) passam a vir dos tokens semânticos em todos os componentes — campos e destaques não herdam mais o dourado do clássico.
+
 ## 0.139.5
 
 - Tema padrão (azul e preto): `pw-pips`, `pw-segments`, `pw-steps` e `pw-ring` passam a usar os tokens semânticos — cor sólida sem metal nem brilho.

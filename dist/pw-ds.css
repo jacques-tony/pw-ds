@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.139.5 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.140.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -180,6 +180,12 @@
   --pw-focus-halo:color-mix(in srgb,var(--pw-filament) 35%,transparent);
   --pw-glow-soft:color-mix(in srgb,var(--pw-glow) 70%,transparent);
 }
+/* derivadas no tema padrão: os componentes recalculam bordas, campos e textos de destaque a partir dos tokens semânticos (antes vinham do metal dourado) */
+html:not([data-pw-theme="classico"]) :is(pw-card,pw-card-header,pw-tabs,pw-tab,pw-icon,pw-element-item,pw-badge,pw-button,pw-number,pw-scroll,.pw-scroll,pw-progress,pw-pips,pw-segments,pw-steps,pw-ring,pw-dialog,pw-drawer,pw-toast,pw-pagination,pw-empty,pw-list,pw-list-item,pw-avatar,pw-input,pw-textarea,pw-checkbox,pw-radio,pw-choice-group,pw-search,pw-navbar,pw-hud,pw-party,pw-slider,pw-switch,pw-kbd,pw-control-group,pw-control-group-item):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])):not(body [data-pw-theme] *):not([theme]):not([theme] *){
+  --pw-accent:var(--pw-accent-active);--pw-text-accent:var(--pw-accent-active);--pw-text-accent-strong:var(--pw-text-strong);--pw-text-accent-soft:var(--pw-text-soft);--pw-text-accent-subtle:var(--pw-text-soft);--pw-text-help:var(--pw-text-soft);
+  --pw-border-subtle:var(--pw-border-line);--pw-border-default:var(--pw-border-line);--pw-border-strong:var(--pw-border-accent);--pw-border-emphasis:var(--pw-border-accent);
+  --pw-surface-field:var(--pw-surface-input);--pw-surface-raised-top:var(--pw-surface-tab);--pw-surface-raised-bottom:var(--pw-surface-panel-bottom);
+  --pw-highlight-inset:transparent;--pw-focus-ring:var(--pw-focus-ring-color,var(--pw-accent-active));--pw-focus-halo:color-mix(in srgb,var(--pw-accent-active) 30%,transparent);--pw-glow-soft:transparent}
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
