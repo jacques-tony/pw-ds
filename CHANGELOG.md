@@ -27,6 +27,14 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.139.5
+
+- Tema padrão (azul e preto): `pw-pips`, `pw-segments`, `pw-steps` e `pw-ring` passam a usar os tokens semânticos — cor sólida sem metal nem brilho.
+  - Ligado/concluído em `--pw-accent-active`; trilho e vazios em `--pw-surface-track` com borda `--pw-border-line`; textos em `--pw-text-strong`/`--pw-text-soft`.
+  - Tons: `success` → `--pw-status-hp`, `error` → `--pw-status-danger`, `info`/`next` → `--pw-status-xp`, `aura` → `--pw-status-attention`.
+  - `pw-ring` em `--pw-status-xp` (troque com `--pw-ring-color`).
+  - Dentro de um tema de tipo ou Mewtwo (`data-pw-theme`), e no tema clássico, continuam como antes.
+
 ## 0.139.4
 
 - pw-tabs `variant="folder"` (tema padrão): sem a linha divisória de base — as abas já são pílulas. O tema clássico mantém a linha.
