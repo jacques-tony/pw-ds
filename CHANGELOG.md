@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.140.3
+- `pw-list-item[selected]` (tema padrão): sem o filete de 3px e a borda azul à esquerda; o item selecionado fica só com o fundo de seleção.
+
 ## 0.140.2
 - `pw-table`: fundo sólido na tabela (`.pw-table-wrap` com `--pw-surface-base`), para o fundo do card/imagem não aparecer por trás; hover da linha um pouco mais claro (`--pw-text-primary` 7% sobre o fundo).
 - Troféus do ranking (`.pw-table.trophies`) e medalhas: prata e bronze agora usam a paleta do DS (`--pw-neutral-300/400`, `--pw-orange-200/600`) no lugar de cores soltas.

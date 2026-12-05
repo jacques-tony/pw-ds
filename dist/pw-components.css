@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.140.2 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.140.3 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -2215,7 +2215,7 @@ html:not([data-pw-theme="classico"]) pw-switch[checked]>button:not(:is([data-pw-
 html:not([data-pw-theme="classico"]) pw-switch[checked]>button:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"]))::after{background:var(--pw-on-accent-active)!important}
 html:not([data-pw-theme="classico"]) :is(pw-input,pw-search,pw-textarea,pw-number) :is(input,textarea):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){font-family:"Archivo",system-ui,sans-serif}
 html:not([data-pw-theme="classico"]) .pwp-track:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){background:var(--pw-surface-track)!important}
-html:not([data-pw-theme="classico"]) pw-list-item[selected]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){background:var(--pw-selected-bg)!important;color:var(--pw-selected-text)!important;border-radius:8px}
+html:not([data-pw-theme="classico"]) pw-list-item[selected]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){background:var(--pw-selected-bg)!important;color:var(--pw-selected-text)!important;border-radius:8px;border-color:transparent!important;box-shadow:none!important}
 html:not([data-pw-theme="classico"]) pw-list-item[selected] *:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){color:var(--pw-selected-text)!important}
 html:not([data-pw-theme="classico"]) :is(.pwbg-flash,.pwdk-flash,.pwbt-parts,.pwbt-sweep,.pwbt-ring):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){display:none!important}
 
