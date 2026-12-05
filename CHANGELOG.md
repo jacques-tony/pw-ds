@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.140.4
+- `pw-element-item` / `pw-card[element]`: o fundo do tipo (`.pwe-bg`) fica por dentro da borda do card (`inset:2px`, raio 8px) e não cobre mais a borda quando selecionado.
+
 ## 0.140.3
 - `pw-list-item[selected]` (tema padrão): sem o filete de 3px e a borda azul à esquerda; o item selecionado fica só com o fundo de seleção.
 
