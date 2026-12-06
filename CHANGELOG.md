@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.142.0
+- `pw-widget-notifications`: cada notificação agora é um `pw-toast` do DS (mesmo visual do toast: filete na cor do tom, ícone do tom, título e mensagem), no lugar do `pw-card` primary. Continua com imagem/ícone à esquerda, botão de ação ("Ver" por padrão, `label` personalizável, `action:false` tira), fechar, pausa ao passar o mouse, pilha até `max` e eventos `show`/`action`/`close`. Sem a barra de tempo.
+
 ## 0.141.0
 - Novo token `--pw-surface-raised`: fundo dos bloquinhos sobre o painel (chips, linhas de lista). Azul `--pw-blue-700` (#0E3370), preta #26262B. Antes esses blocos usavam o primitivo `--pw-blue-700` e não trocavam de cor na paleta preta.
 
