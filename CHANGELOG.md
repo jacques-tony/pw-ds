@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.141.0
+- Novo token `--pw-surface-raised`: fundo dos bloquinhos sobre o painel (chips, linhas de lista). Azul `--pw-blue-700` (#0E3370), preta #26262B. Antes esses blocos usavam o primitivo `--pw-blue-700` e não trocavam de cor na paleta preta.
+
 ## 0.140.4
 - `pw-element-item` / `pw-card[element]`: o fundo do tipo (`.pwe-bg`) fica por dentro da borda do card (`inset:2px`, raio 8px) e não cobre mais a borda quando selecionado.
 

@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.140.4 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.141.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -2060,7 +2060,7 @@ pw-widget-brokes .pwbk-acts pw-button{width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html:not([data-pw-theme="classico"]){
   --pw-surface-panel:#09204A;--pw-surface-panel-top:#0A2352;--pw-surface-panel-bottom:#071C41;--pw-surface-header:#173C7C;--pw-border-accent:#3D72CF;--pw-border-line:rgba(157,240,255,.16);
-  --pw-surface-card:rgba(4,18,46,.55);--pw-surface-slot:#0A2452;--pw-surface-input:#091F4A;--pw-surface-track:#061838;--pw-surface-tab:#1A4185;
+  --pw-surface-card:rgba(4,18,46,.55);--pw-surface-slot:#0A2452;--pw-surface-raised:var(--pw-blue-700);--pw-surface-input:#091F4A;--pw-surface-track:#061838;--pw-surface-tab:#1A4185;
   --pw-text-strong:#F2F0EA;--pw-text-soft:#A6B1CE;--pw-accent-active:#FFE14D;--pw-on-accent-active:#041330;--pw-accent-blue:#1D7AEE;--pw-status-hp:#3DDC84;--pw-status-xp:#4BA3FF;--pw-status-danger:#FF5A5A;--pw-status-attention:#F0A35A;
   --pw-font-title:"Archivo",system-ui,sans-serif;--pw-font-body:"Archivo",system-ui,sans-serif;--f-tab:"Archivo",system-ui,sans-serif;
   --pw-metal-0:var(--pw-accent-active);--pw-metal-1:var(--pw-accent-active);--pw-metal-2:var(--pw-accent-active);--pw-metal-3:var(--pw-accent-active);
@@ -2097,7 +2097,7 @@ html:not([data-pw-theme="classico"]){
 /* ===== paleta PRETA do tema padrão: html[data-pw-palette="preto"] (ou data-pw-palette="preto" em qualquer elemento) ===== */
 html:not([data-pw-theme="classico"])[data-pw-palette="preto"],html:not([data-pw-theme="classico"]) [data-pw-palette="preto"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){
   --pw-surface-panel:#19191C;--pw-surface-panel-top:#1F1F23;--pw-surface-panel-bottom:#151517;--pw-surface-header:#26262B;--pw-border-accent:#5C5C66;--pw-border-line:#373739;
-  --pw-surface-card:#111113;--pw-surface-slot:#1F1F23;--pw-surface-input:#0F0F11;--pw-surface-track:#0B0B0C;--pw-surface-tab:#2E2E34;
+  --pw-surface-card:#111113;--pw-surface-slot:#1F1F23;--pw-surface-raised:#26262B;--pw-surface-input:#0F0F11;--pw-surface-track:#0B0B0C;--pw-surface-tab:#2E2E34;
   --pw-text-strong:#F2F0EA;--pw-text-soft:#A9A9B0;--pw-accent-active:#FFE14D;--pw-on-accent-active:#0B0B0C;--pw-accent-blue:#5C5C66;--pw-status-hp:#3DDC84;--pw-status-xp:#4BA3FF;--pw-status-danger:#FF3B3B;--pw-status-attention:#F0A35A;
   --pw-font-title:"Archivo",system-ui,sans-serif;--pw-font-body:"Archivo",system-ui,sans-serif;--f-tab:"Archivo",system-ui,sans-serif;
   --pw-metal-0:var(--pw-accent-active);--pw-metal-1:var(--pw-accent-active);--pw-metal-2:var(--pw-accent-active);--pw-metal-3:var(--pw-accent-active);
