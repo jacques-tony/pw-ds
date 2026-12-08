@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.143.0
+- Novo `PWDS.items`: registro das sprites de itens do jogo (`{ id: { name, src } }`) para recompensas, lojas e listas. Traz as poções de `assets/items` embutidas (`supreme-hyper`, `strong-mana`, `bullseye`) e as pokébolas da `pw-widget-brokes` (`poke-ball`, `great-ball`, `super-ball`, `ultra-ball`, `elemental-ball`, `premier-ball`, `pwu-ball`). Nova seção "Sprites de itens" em Ícones.
+
 ## 0.142.0
 - `pw-widget-notifications`: cada notificação agora é um `pw-toast` do DS (mesmo visual do toast: filete na cor do tom, ícone do tom, título e mensagem), no lugar do `pw-card` primary. Continua com imagem/ícone à esquerda, botão de ação ("Ver" por padrão, `label` personalizável, `action:false` tira), fechar, pausa ao passar o mouse, pilha até `max` e eventos `show`/`action`/`close`. Sem a barra de tempo.
 
