@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.146.0
+- `pw-widget-profile`: nova aba Perfil. Card do personagem maior à esquerda; nome, rank, guilda e status online; progresso total da coleção; ações sociais no perfil de outro jogador (Adicionar amigo, Sussurrar, Propor troca, Desafiar, Convidar para a guilda, mais) com o evento `action`; banner; Números em destaque; 3 destaques com o nome real do título; Próximas metas (`player.goals`); e o progresso de cada coleção em anel (posse/total, `categories[].total` opcional). Botões Perfil e Vitrine à esquerda do topo.
+
 ## 0.145.0
 - `pw-widget-profile`: Perfil e Vitrine viram botões (o selecionado em primary, o outro em outline) e o divisor abaixo do topo saiu.
 
