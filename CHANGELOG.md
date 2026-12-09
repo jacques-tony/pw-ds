@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.145.0
+- `pw-widget-profile`: Perfil e Vitrine viram botões (o selecionado em primary, o outro em outline) e o divisor abaixo do topo saiu.
+
 ## 0.144.0
 - Novo `pw-widget-profile`: perfil do jogador em tela cheia, por cima do jogo com o fundo escurecido e desfocado. Abas Perfil (card do personagem com moldura, fundo, nome e título; banner com aro, pokébola e nível; estatísticas, VIP e Guilda; contagem da coleção; 3 destaques; vitrine rápida com descrição) e Vitrine (coleções, grade ou estante e detalhe com "Destacar no perfil"). Personalizar no mesmo espaço: personagem, background, moldura, banner, aro, pokébola, título, conjuntos e tema do perfil, com prévia grande, setas e Aplicar/Cancelar. `readonly` para o perfil de outro jogador. Eventos `open`, `close`, `change`, `highlight` e `notify`.
 - Simulador: Perfil → Perfil abre o novo perfil.

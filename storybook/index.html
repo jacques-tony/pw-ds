@@ -3857,12 +3857,12 @@ pw-widget-profile .pwpf-shell{position:absolute;inset:0;display:grid;grid-templa
 pw-widget-profile[open] .pwpf-shell{animation:pwpf-in .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pwpf-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* topo: quem é, abas no centro, ações à direita */
-pw-widget-profile .pwpf-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--pw-space-6);min-height:56px;padding-bottom:var(--pw-space-4);border-bottom:1px solid var(--pw-border-subtle)}
+pw-widget-profile .pwpf-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--pw-space-6);min-height:56px}
 pw-widget-profile .pwpf-who{display:flex;flex-direction:column;gap:var(--pw-space-0-5);min-width:0}
 pw-widget-profile .pwpf-name{font:var(--pw-text-title-lg);color:var(--pw-text-primary)}
 pw-widget-profile .pwpf-sub{font:var(--pw-text-label-md);color:var(--pw-text-muted)}
 pw-widget-profile .pwpf-tabs{display:flex;justify-content:center}
-pw-widget-profile .pwpf-tabs pw-tabs{--tab-fs:var(--pw-font-size-lg)}
+pw-widget-profile .pwpf-tabbar{display:flex;gap:var(--pw-space-2)}
 pw-widget-profile .pwpf-mode{display:flex;align-items:center;gap:var(--pw-space-2);margin:0;font:var(--pw-text-title-md);color:var(--pw-text-primary)}
 pw-widget-profile .pwpf-mode pw-icon{width:20px;height:20px;color:var(--pw-text-accent)}
 pw-widget-profile .pwpf-act{display:flex;justify-content:flex-end;gap:var(--pw-space-3)}
@@ -8731,7 +8731,8 @@ class PWWidgetProfile extends HTMLElement{
     if(this._mode){tabs.innerHTML='<h2 class="pwpf-mode">'+PWPF_IC('pencil')+'Personalizar perfil</h2>';
       act.innerHTML='<pw-button variant="secondary" appearance="outline" size="md" fx="none" particles="0" data-o="cancel">Cancelar</pw-button><pw-button variant="primary" size="md" fx="none" particles="0" icon="check" data-o="apply">Aplicar</pw-button>';
       foot.innerHTML='<span><pw-kbd>Esc</pw-kbd>Cancelar</span><span><pw-kbd>←</pw-kbd><pw-kbd>→</pw-kbd>Trocar</span>'}
-    else{tabs.innerHTML='<pw-tabs aria-label="Perfil"><pw-tab data-t="perfil" icon="user"'+(this._tab==='perfil'?' selected':'')+'>Perfil</pw-tab><pw-tab data-t="vitrine" icon="star"'+(this._tab==='vitrine'?' selected':'')+'>Vitrine</pw-tab></pw-tabs>';
+    else{var tb=(k,n,ic)=>'<pw-button size="md" fx="none" particles="0" icon="'+ic+'" data-t="'+k+'" aria-pressed="'+(this._tab===k)+'" '+(this._tab===k?'variant="primary"':'variant="secondary" appearance="outline"')+'>'+n+'</pw-button>';
+      tabs.innerHTML='<div class="pwpf-tabbar" role="group" aria-label="Perfil">'+tb('perfil','Perfil','user')+tb('vitrine','Vitrine','star')+'</div>';
       act.innerHTML=(ro?'':'<pw-button variant="primary" size="md" fx="none" particles="0" icon="pencil" data-o="edit">Personalizar</pw-button>')+'<pw-button variant="secondary" size="md" fx="none" particles="0" icon="close" aria-label="Fechar" data-tip="Fechar (Esc)" data-o="close"></pw-button>';
       foot.innerHTML='<span><pw-kbd>Esc</pw-kbd>Voltar</span>'+(ro?'':'<span>'+PWPF_IC('star')+'Até 3 destaques no perfil</span>')}
     this._body()}
@@ -8803,6 +8804,7 @@ class PWWidgetProfile extends HTMLElement{
     requestAnimationFrame(()=>{var m=grid.querySelector('[selected]');if(m&&(m.offsetTop<grid.scrollTop||m.offsetTop+m.offsetHeight>grid.scrollTop+grid.clientHeight))grid.scrollTo({top:m.offsetTop-(grid.clientHeight-m.offsetHeight)/2,behavior:'smooth'})})}
   _step(n){var ops=this._ops();if(!ops.length)return;var i=ops.findIndex(o=>o.id===this._cur());this._pick(ops[(i+n+ops.length)%ops.length].id)}
   _click(e){var t=e.target;if(t.closest('pw-dialog'))return;
+    var tt=t.closest('.pwpf-tabbar [data-t]');if(tt){if(tt.dataset.t!==this._tab){this._tab=tt.dataset.t;this._render()}return}
     var o=t.closest('[data-o]');if(o){var a=o.dataset.o;if(a==='close')this.close();else if(a==='edit')this._edit();else if(a==='cancel')this._cancel();else if(a==='apply')this._apply();return}
     var go=t.closest('[data-go]');if(go){this._cat=go.dataset.go;this._tab='vitrine';this._sel='';this._render();return}
     var c=t.closest('[data-cat]');if(c){this._cat=c.dataset.cat;this._body();return}

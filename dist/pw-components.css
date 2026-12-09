@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.144.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.145.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -3581,12 +3581,12 @@ pw-widget-profile .pwpf-shell{position:absolute;inset:0;display:grid;grid-templa
 pw-widget-profile[open] .pwpf-shell{animation:pwpf-in .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pwpf-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* topo: quem é, abas no centro, ações à direita */
-pw-widget-profile .pwpf-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--pw-space-6);min-height:56px;padding-bottom:var(--pw-space-4);border-bottom:1px solid var(--pw-border-subtle)}
+pw-widget-profile .pwpf-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--pw-space-6);min-height:56px}
 pw-widget-profile .pwpf-who{display:flex;flex-direction:column;gap:var(--pw-space-0-5);min-width:0}
 pw-widget-profile .pwpf-name{font:var(--pw-text-title-lg);color:var(--pw-text-primary)}
 pw-widget-profile .pwpf-sub{font:var(--pw-text-label-md);color:var(--pw-text-muted)}
 pw-widget-profile .pwpf-tabs{display:flex;justify-content:center}
-pw-widget-profile .pwpf-tabs pw-tabs{--tab-fs:var(--pw-font-size-lg)}
+pw-widget-profile .pwpf-tabbar{display:flex;gap:var(--pw-space-2)}
 pw-widget-profile .pwpf-mode{display:flex;align-items:center;gap:var(--pw-space-2);margin:0;font:var(--pw-text-title-md);color:var(--pw-text-primary)}
 pw-widget-profile .pwpf-mode pw-icon{width:20px;height:20px;color:var(--pw-text-accent)}
 pw-widget-profile .pwpf-act{display:flex;justify-content:flex-end;gap:var(--pw-space-3)}
