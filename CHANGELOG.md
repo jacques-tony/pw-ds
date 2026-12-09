@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.144.0
+- Novo `pw-widget-profile`: perfil do jogador em tela cheia, por cima do jogo com o fundo escurecido e desfocado. Abas Perfil (card do personagem com moldura, fundo, nome e título; banner com aro, pokébola e nível; estatísticas, VIP e Guilda; contagem da coleção; 3 destaques; vitrine rápida com descrição) e Vitrine (coleções, grade ou estante e detalhe com "Destacar no perfil"). Personalizar no mesmo espaço: personagem, background, moldura, banner, aro, pokébola, título, conjuntos e tema do perfil, com prévia grande, setas e Aplicar/Cancelar. `readonly` para o perfil de outro jogador. Eventos `open`, `close`, `change`, `highlight` e `notify`.
+- Simulador: Perfil → Perfil abre o novo perfil.
+
 ## 0.143.0
 - Novo `PWDS.items`: registro das sprites de itens do jogo (`{ id: { name, src } }`) para recompensas, lojas e listas. Traz as poções de `assets/items` embutidas (`supreme-hyper`, `strong-mana`, `bullseye`) e as pokébolas da `pw-widget-brokes` (`poke-ball`, `great-ball`, `super-ball`, `ultra-ball`, `elemental-ball`, `premier-ball`, `pwu-ball`). Nova seção "Sprites de itens" em Ícones.
 

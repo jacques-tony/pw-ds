@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.143.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.144.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -106,6 +106,8 @@ pw-card-header .pwh-label::before,pw-card-header .pwh-label::after{content:var(-
 pw-card-header[decor="none"] .pwh-label::before,pw-card-header[decor="none"] .pwh-label::after,
 pw-card-header[show-icon="false"] .pwh-label::before,pw-card-header[show-icon="false"] .pwh-label::after{content:none}
 pw-card-header .pwh-label:empty{display:none}
+.pfd-ctl{display:flex;align-items:center;gap:10px;margin:0 0 12px}.pfd-ctl span{font-size:13px;color:var(--sb-muted)}
+.pfd-canvas{position:relative;padding:0!important;overflow:hidden;background:#000;aspect-ratio:16/9}.pfd-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:url(profile/img/cenario.webp) center/cover}
 pw-icon{display:inline-flex;width:1em;height:1em;flex:none;color:inherit}pw-icon svg,pw-icon img{width:100%;height:100%;display:block}
 pw-icon img{object-fit:contain}
 
@@ -3570,6 +3572,223 @@ pw-dialog.pwmm-mk .pwmk-pos{display:flex;align-items:center;gap:var(--pw-space-2
 .pwmm-mk pw-card.pwmk-i[selected] .pwc-content svg{color:var(--pw-text-accent)}
 pw-dialog.pwmm-mk .pwd-foot pw-button{flex:1}pw-dialog.pwmm-mk .pwd-foot pw-button>button{width:100%}
 /* ===================== COMPONENT: pw-widget-outfit (Personalizar treinador) ===================== */
+/* ===================== COMPONENT: pw-widget-profile ===================== */
+/* perfil em tela cheia: cobre o jogo com o fundo escurecido e desfocado, deixando ver um pouco dele */
+pw-widget-profile{position:absolute;inset:0;z-index:600;display:block;font-family:var(--pw-font-body);color:var(--pw-text-body)}
+pw-widget-profile[hidden]{display:none}
+pw-widget-profile .pwpf-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--pw-surface-base) 72%,transparent);backdrop-filter:blur(6px) saturate(.9);-webkit-backdrop-filter:blur(6px) saturate(.9)}
+pw-widget-profile .pwpf-shell{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:var(--pw-space-6) var(--pw-space-16) var(--pw-space-5);gap:var(--pw-space-6);box-sizing:border-box}
+pw-widget-profile[open] .pwpf-shell{animation:pwpf-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pwpf-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* topo: quem é, abas no centro, ações à direita */
+pw-widget-profile .pwpf-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--pw-space-6);min-height:56px;padding-bottom:var(--pw-space-4);border-bottom:1px solid var(--pw-border-subtle)}
+pw-widget-profile .pwpf-who{display:flex;flex-direction:column;gap:var(--pw-space-0-5);min-width:0}
+pw-widget-profile .pwpf-name{font:var(--pw-text-title-lg);color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-sub{font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-tabs{display:flex;justify-content:center}
+pw-widget-profile .pwpf-tabs pw-tabs{--tab-fs:var(--pw-font-size-lg)}
+pw-widget-profile .pwpf-mode{display:flex;align-items:center;gap:var(--pw-space-2);margin:0;font:var(--pw-text-title-md);color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-mode pw-icon{width:20px;height:20px;color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-act{display:flex;justify-content:flex-end;gap:var(--pw-space-3)}
+pw-widget-profile .pwpf-foot{display:flex;justify-content:flex-end;gap:var(--pw-space-6);font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-foot span{display:inline-flex;align-items:center;gap:var(--pw-space-2)}
+pw-widget-profile .pwpf-foot pw-icon{width:14px;height:14px;color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-body{min-height:0;display:grid;gap:var(--pw-space-10)}
+/* títulos de seção: texto e uma linha até a borda */
+pw-widget-profile .pwpf-sec{display:flex;align-items:center;gap:var(--pw-space-3);margin:0;font:var(--pw-text-overline);letter-spacing:var(--pw-text-overline-tracking);text-transform:uppercase;color:var(--pw-text-accent-soft)}
+pw-widget-profile .pwpf-sec::after{content:"";flex:1;height:1px;background:var(--pw-border-subtle);order:1}
+pw-widget-profile .pwpf-sec>small,pw-widget-profile .pwpf-sec>.pwpf-chips{order:2;font:var(--pw-text-label-md);letter-spacing:0;text-transform:none;color:var(--pw-text-muted)}
+/* ---------- aba Perfil: card | banner, estatísticas e coleção | destaques e vitrine ---------- */
+pw-widget-profile .pwpf-perfil{grid-template-columns:auto minmax(0,620px) minmax(0,1fr);align-items:center;justify-content:center}
+pw-widget-profile .pwpf-c1,pw-widget-profile .pwpf-c2,pw-widget-profile .pwpf-c3{display:flex;flex-direction:column;gap:var(--pw-space-4);min-width:0;min-height:0}
+pw-widget-profile .pwpf-c3{max-height:100%}
+pw-widget-profile .pwpf-guild{display:flex;align-items:center;gap:var(--pw-space-2);font:var(--pw-text-label-lg);color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-guild pw-icon{width:18px;height:18px;color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-guild span{color:var(--pw-text-muted);font-weight:var(--pw-font-weight-regular)}
+pw-widget-profile .pwpf-cardwrap{padding:var(--pw-space-6) var(--pw-space-5)}
+pw-widget-profile .pwpf-rows{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--pw-space-8)}
+pw-widget-profile .pwpf-row{display:flex;align-items:center;justify-content:space-between;gap:var(--pw-space-3);padding:var(--pw-space-2-5,10px) 0;border-bottom:1px solid var(--pw-border-subtle);font:var(--pw-text-body-md)}
+pw-widget-profile .pwpf-row-l{display:inline-flex;align-items:center;gap:var(--pw-space-2);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-row-l pw-icon{width:16px;height:16px;color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-row b{display:inline-flex;align-items:center;gap:var(--pw-space-2);font-size:var(--pw-font-size-lg);font-weight:var(--pw-font-weight-semibold);color:var(--pw-text-primary);font-variant-numeric:tabular-nums;text-align:right}
+pw-widget-profile .pwpf-colls{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--pw-space-2)}
+pw-widget-profile .pwpf-coll{all:unset;box-sizing:border-box;display:grid;justify-items:center;gap:var(--pw-space-1);padding:var(--pw-space-3) var(--pw-space-2);border-radius:var(--pw-radius-md);background:var(--pw-surface-raised);cursor:pointer;text-align:center;transition:background .16s}
+pw-widget-profile .pwpf-coll:hover{background:color-mix(in srgb,var(--pw-text-accent) 12%,var(--pw-surface-raised))}
+pw-widget-profile .pwpf-coll:focus-visible{outline:2px solid var(--pw-focus-ring);outline-offset:2px}
+pw-widget-profile .pwpf-coll pw-icon{width:26px;height:26px;color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-coll span{font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-coll b{font-size:var(--pw-font-size-lg);color:var(--pw-text-primary);font-variant-numeric:tabular-nums}
+pw-widget-profile .pwpf-dests{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pw-space-3)}
+pw-widget-profile pw-card.pwpf-dest{width:auto;height:156px}
+pw-widget-profile pw-card.pwpf-dest>.pwc-content{padding:var(--pw-space-3);gap:var(--pw-space-1-5,6px);align-items:center;justify-content:flex-end;text-align:center}
+pw-widget-profile .pwpf-dest-vis{flex:1;min-height:0;display:grid;place-items:center;width:100%}
+pw-widget-profile .pwpf-dest-vis .pwpf-v-img{max-height:72px}
+pw-widget-profile .pwpf-dest-name{font:var(--pw-text-label-lg);color:var(--pw-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+pw-widget-profile .pwpf-dest-empty{height:156px;box-sizing:border-box;display:grid;place-content:center;justify-items:center;gap:var(--pw-space-2);border-radius:var(--pw-radius-md);background:var(--pw-surface-raised);font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-dest-empty pw-icon{width:22px;height:22px;opacity:.5}
+pw-widget-profile .pwpf-chips{display:inline-flex;gap:var(--pw-space-1)}
+pw-widget-profile .pwpf-shelf{flex:0 1 auto;min-height:120px;max-height:400px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));grid-auto-rows:88px;gap:var(--pw-space-2);align-content:start;padding:2px}
+pw-widget-profile pw-card.pwpf-tile{width:auto;height:auto}
+pw-widget-profile pw-card.pwpf-tile>.pwc-content{padding:var(--pw-space-2);display:grid;place-items:center}
+pw-widget-profile .pwpf-tile-vis{display:grid;place-items:center;width:100%;height:100%;overflow:hidden}
+pw-widget-profile .pwpf-tile-vis .pwpf-v-img{max-height:64px}
+/* selecionado: azul forte, como nos grupos de escolha do DS; nos destaques, só a estrela */
+pw-widget-profile pw-card:is(.pwpf-piece,.pwpf-opt,.pwpf-tile)[selected]{box-shadow:inset 0 0 0 2px var(--pw-accent-blue),0 0 0 1px var(--pw-accent-blue);border-radius:var(--pw-radius-md)}
+pw-widget-profile .pwpf-hint{min-height:72px;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:var(--pw-space-2);row-gap:var(--pw-space-1);padding:var(--pw-space-3) var(--pw-space-4);border-radius:var(--pw-radius-md);background:var(--pw-surface-raised);font:var(--pw-text-body-sm);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-hint:empty::before{content:"Passe o mouse num item para ver a descrição";grid-column:1/-1;text-align:center}
+pw-widget-profile .pwpf-hint b{font:var(--pw-text-label-lg);color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-hint>pw-badge{justify-self:start}
+pw-widget-profile .pwpf-hint>span{grid-column:1/-1}
+/* ---------- Vitrine: coleções | grade | descrição ---------- */
+pw-widget-profile .pwpf-vitrine,pw-widget-profile .pwpf-pz{grid-template-columns:260px minmax(0,1fr) 360px;gap:var(--pw-space-6)}
+pw-widget-profile pw-card.pwpf-side{width:auto;height:100%}
+pw-widget-profile pw-card.pwpf-side>.pwc-content{padding:var(--pw-space-2)}
+pw-widget-profile .pwpf-side .pwli-check{display:none}
+pw-widget-profile .pwpf-mid,pw-widget-profile .pwpf-opts{display:flex;flex-direction:column;gap:var(--pw-space-4);min-height:0}
+pw-widget-profile .pwpf-vhead{display:flex;align-items:baseline;gap:var(--pw-space-3)}
+pw-widget-profile .pwpf-vhead h3{margin:0;font:var(--pw-text-title-md);color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-vhead>span{font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-vnote{margin-left:auto}
+pw-widget-profile .pwpf-views{display:inline-flex;gap:var(--pw-space-1);align-self:center}
+pw-widget-profile .pwpf-grid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));grid-auto-rows:156px;gap:var(--pw-space-3);align-content:start;padding:2px}
+pw-widget-profile .pwpf-grid-shelf{grid-template-columns:repeat(auto-fill,minmax(184px,1fr));grid-auto-rows:212px}
+pw-widget-profile pw-card.pwpf-piece{width:auto;height:auto}
+pw-widget-profile pw-card.pwpf-piece>.pwc-content{padding:var(--pw-space-3);gap:var(--pw-space-1-5,6px);align-items:center;text-align:center}
+pw-widget-profile .pwpf-piece-vis{flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}
+pw-widget-profile .pwpf-piece-vis .pwpf-v-img{max-height:76px}
+pw-widget-profile .pwpf-grid-shelf .pwpf-piece-vis .pwpf-v-img{max-height:104px}
+pw-widget-profile .pwpf-piece-name{font:var(--pw-text-label-lg);color:var(--pw-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+pw-widget-profile .pwpf-piece-orig{font:var(--pw-text-caption);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-piece-tags,pw-widget-profile .pwpf-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--pw-space-1)}
+pw-widget-profile .pwpf-star{position:absolute;top:var(--pw-space-2);right:var(--pw-space-2);z-index:2;display:grid;color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-star pw-icon{width:16px;height:16px}
+pw-widget-profile pw-card.pwpf-det{width:auto;height:100%}
+pw-widget-profile pw-card.pwpf-det>.pwc-content,pw-widget-profile .pwpf-dlg-in{padding:var(--pw-space-6);gap:var(--pw-space-3);align-items:center;text-align:center;display:flex;flex-direction:column}
+pw-widget-profile .pwpf-det-vis{min-height:200px;width:100%;display:grid;place-items:center;border-radius:var(--pw-radius-md);background:var(--pw-surface-raised);padding:var(--pw-space-4);box-sizing:border-box}
+pw-widget-profile .pwpf-det-vis .pwpf-v-img{max-height:150px;max-width:100%}
+pw-widget-profile .pwpf-det-vis .pwpf-v-bg{width:110px;height:154px}
+pw-widget-profile .pwpf-det h3{margin:0;font:var(--pw-text-title-md);color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-det p,pw-widget-profile .pwpf-dlg-in p{margin:0;font:var(--pw-text-body-md);color:var(--pw-text-body)}
+pw-widget-profile p.pwpf-orig{display:flex;align-items:center;justify-content:center;gap:var(--pw-space-1-5,6px);font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-orig pw-icon{width:14px;height:14px;flex:none}
+pw-widget-profile .pwpf-det-act{margin-top:auto;width:100%}
+pw-widget-profile .pwpf-note{font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-dlg-in{padding:0}
+/* ---------- Personalizar: partes | prévia grande | opções ---------- */
+pw-widget-profile .pwpf-pz{grid-template-columns:260px minmax(0,1fr) 440px}
+pw-widget-profile .pwpf-stage{position:relative;display:grid;place-items:center;min-height:0;border-radius:var(--pw-radius-lg);background:radial-gradient(60% 60% at 50% 45%,color-mix(in srgb,var(--pw-text-accent) 10%,transparent),transparent 70%)}
+pw-widget-profile .pwpf-prev{display:grid;place-items:center;padding:var(--pw-space-10) var(--pw-space-16) var(--pw-space-16)}
+pw-widget-profile .pwpf-arrow{position:absolute;top:50%;transform:translateY(-50%)}
+pw-widget-profile .pwpf-arrow-l{left:var(--pw-space-2)}
+pw-widget-profile .pwpf-arrow-r{right:var(--pw-space-2)}
+pw-widget-profile .pwpf-legend{position:absolute;left:0;right:0;bottom:var(--pw-space-2);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--pw-space-2);font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-legend strong{font:var(--pw-text-title-sm);color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-legend span{flex-basis:100%;text-align:center}
+pw-widget-profile .pwpf-optgrid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));grid-auto-rows:auto;--pwpf-oh:120px;gap:var(--pw-space-2);align-content:start;padding:2px}
+pw-widget-profile .pwpf-opt-banner,pw-widget-profile .pwpf-opt-title{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));--pwpf-oh:96px}
+pw-widget-profile .pwpf-optsep{grid-column:1/-1;margin-top:var(--pw-space-2);font:var(--pw-text-overline);letter-spacing:var(--pw-text-overline-tracking);text-transform:uppercase;color:var(--pw-text-accent-soft)}
+pw-widget-profile .pwpf-optsep:first-child{margin-top:0}
+pw-widget-profile pw-card.pwpf-opt{width:auto;height:var(--pwpf-oh)}
+pw-widget-profile pw-card.pwpf-opt>.pwc-content{padding:var(--pw-space-2);gap:var(--pw-space-1);align-items:center}
+pw-widget-profile .pwpf-opt-vis{flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}
+pw-widget-profile .pwpf-opt-vis .pwpf-v-img{max-height:64px}
+pw-widget-profile .pwpf-opt-name{font:var(--pw-text-label-md);color:var(--pw-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+pw-widget-profile .pwpf-opt-new{position:absolute;top:var(--pw-space-1);right:var(--pw-space-1);z-index:2;padding:0 var(--pw-space-1);border-radius:var(--pw-radius-xs);background:var(--pw-tone-success-tint);font:var(--pw-text-label-sm);color:var(--pw-tone-success-text)}
+pw-widget-profile .pwpf-swatch{display:block;width:64px;height:52px}
+/* amostra do tema: as cores do próprio tema (metal e fundo), lidas dos tokens */
+pw-widget-profile .pwpf-swatch i{display:block;width:100%;height:100%;border-radius:var(--pw-radius-md);border:1px solid var(--pw-metal-0);background:linear-gradient(135deg,var(--pw-metal-0),var(--pw-metal-1) 45%,var(--pw-bg-center) 46%,var(--pw-bg-edge));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pw-black) 30%,transparent)}
+pw-widget-profile .pwpf-themeprev{display:grid;gap:var(--pw-space-5);justify-items:center;padding:var(--pw-space-6);border-radius:var(--pw-radius-lg);background:var(--pw-surface-base)}
+pw-widget-profile .pwpf-themeprev-row{display:flex;align-items:center;gap:var(--pw-space-4)}
+/* ---------- card do personagem (moldura, fundo, nome e título) ---------- */
+pw-widget-profile .pwpf-cardbox{position:relative;flex:0 0 auto}
+pw-widget-profile .pwpf-cardbox>pw-card{position:relative;z-index:1}
+pw-widget-profile pw-card.pwpf-card>.pwc-content,pw-widget-profile pw-card.pwpf-banner>.pwc-content{padding:0;gap:0}
+pw-widget-profile pw-card.pwpf-card-art>.pwc-frame{display:none}
+pw-widget-profile .pwpf-card-in{position:absolute;inset:3px;overflow:hidden;--c:21px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+pw-widget-profile .pwpf-card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+pw-widget-profile .pwpf-card-in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--pw-black) 60%,transparent),transparent 26%,transparent 66%,color-mix(in srgb,var(--pw-black) 55%,transparent))}
+pw-widget-profile .pwpf-fig{position:absolute;left:1px;bottom:0;width:278px;height:350px;transform:scale(var(--k,1));transform-origin:0 100%;z-index:1}
+pw-widget-profile .pwpf-fig img{position:absolute;max-width:none;filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--pw-black) 55%,transparent))}
+pw-widget-profile .pwpf-card-name{position:absolute;left:20px;top:16px;z-index:2;display:flex;flex-direction:column;gap:2px}
+pw-widget-profile .pwpf-card-name strong{font:700 30px/1.05 var(--pw-font-title);color:var(--pw-text-primary);text-shadow:var(--pw-shadow-text-strong)}
+pw-widget-profile .pwpf-card-name span{font:var(--pw-text-label-md);color:var(--pw-text-accent-soft);text-shadow:var(--pw-shadow-text-strong)}
+pw-widget-profile .pwpf-card-plate,pw-widget-profile .pwpf-card-title{position:absolute;left:50%;bottom:6px;z-index:2;transform:translateX(-50%);white-space:nowrap}
+pw-widget-profile .pwpf-frame-art{position:absolute;z-index:3;pointer-events:none;max-width:none;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--pw-black) 45%,transparent))}
+pw-widget-profile .pwpf-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+pw-widget-profile .pwpf-frame-fx{inset:auto;z-index:4;max-width:none}
+pw-widget-profile .pwpf-v-frame{position:relative}
+pw-widget-profile .pwpf-v-frame .pwpf-frame-art{filter:none}
+pw-widget-profile .pwpf-v-frame .pwpf-card-in{--c:4px!important}
+/* moldura animada de exemplo (Coroa Solar): brilho que gira e passa da borda, coroa e gemas */
+@property --pwpf-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+pw-widget-profile .pwpf-solar{position:absolute;inset:-13px;z-index:0;pointer-events:none;border-radius:26px;filter:blur(7px);opacity:.85;background:conic-gradient(from var(--pwpf-ang),transparent 0 8%,color-mix(in srgb,var(--pw-tone-brand-glow) 90%,transparent) 16%,transparent 26% 50%,color-mix(in srgb,var(--pw-tone-brand-light) 80%,transparent) 66%,transparent 76% 100%);animation:pwpf-spin 5s linear infinite}
+pw-widget-profile .pwpf-solar-crown{position:absolute;left:50%;top:-19px;transform:translateX(-50%);z-index:4;width:30px;height:30px;color:var(--pw-tone-brand-light);filter:drop-shadow(0 0 6px var(--pw-tone-brand-glow))}
+pw-widget-profile .pwpf-solar-crown pw-icon{width:100%;height:100%}
+pw-widget-profile .pwpf-gem{position:absolute;z-index:4;width:12px;height:12px;transform:rotate(45deg);border:1px solid var(--pw-tone-brand-light);background:linear-gradient(135deg,var(--pw-white),var(--pw-tone-brand-metal-1));box-shadow:0 0 8px var(--pw-tone-brand-glow);animation:pwpf-pulse 2.4s ease-in-out infinite}
+pw-widget-profile .pwpf-gem.g1{left:-7px;top:18%}pw-widget-profile .pwpf-gem.g2{right:-7px;top:18%}pw-widget-profile .pwpf-gem.g3{left:-7px;bottom:18%}pw-widget-profile .pwpf-gem.g4{right:-7px;bottom:18%}
+@keyframes pwpf-spin{to{--pwpf-ang:360deg}}
+@keyframes pwpf-pulse{50%{opacity:.55;transform:rotate(45deg) scale(.85)}}
+/* ---------- banner: aro com a pokébola, nível e (no Personalizar) nome e título ---------- */
+pw-widget-profile pw-card.pwpf-banner{flex:0 0 auto;max-width:100%}
+pw-widget-profile .pwpf-banner-bg{position:absolute;inset:3px;overflow:hidden;--c:8px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));
+  background:radial-gradient(120% 160% at 18% 50%,var(--pw-bg-center),var(--pw-bg-edge)) center/cover no-repeat;background-size:cover}
+pw-widget-profile .pwpf-pat-img .pwpf-banner-bg{background-color:var(--pw-bg-edge);background-position:center;background-size:cover}
+pw-widget-profile .pwpf-banner-bg::before,pw-widget-profile .pwpf-banner-bg::after{content:"";position:absolute;inset:0;pointer-events:none}
+pw-widget-profile .pwpf-banner-bg>.pwpf-fx{object-fit:cover}
+pw-widget-profile .pwpf-banner-in{position:relative;z-index:2;height:100%;display:flex;align-items:center;gap:var(--pw-space-5);padding:0 var(--pw-space-6);box-sizing:border-box}
+pw-widget-profile .pwpf-sp{flex:1}
+pw-widget-profile .pwpf-lvl{display:flex;flex-direction:column;align-items:flex-end;gap:2px;position:relative;isolation:isolate}
+pw-widget-profile .pwpf-lvl::before{content:"";position:absolute;inset:-14px -22px;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--pw-black) 70%,transparent),transparent)}
+pw-widget-profile .pwpf-lvl small{font:var(--pw-text-overline);letter-spacing:var(--pw-text-overline-tracking);text-transform:uppercase;color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-lvl b{font:700 48px/1 var(--pw-font-title);color:var(--pw-text-primary);text-shadow:var(--pw-shadow-text-strong);font-variant-numeric:tabular-nums}
+pw-widget-profile .pwpf-banner-who{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+pw-widget-profile .pwpf-banner-who strong{font:700 30px/1.05 var(--pw-font-title);color:var(--pw-text-primary);text-shadow:var(--pw-shadow-text-strong)}
+pw-widget-profile .pwpf-banner-who span{font:var(--pw-text-label-md);color:var(--pw-text-accent-soft)}
+/* padrões dos banners sem arte (desenho por cima do fundo do tema) */
+pw-widget-profile .pwpf-pat-classic .pwpf-banner-bg::before{background:repeating-linear-gradient(115deg,transparent 0 22px,color-mix(in srgb,var(--pw-tone-brand-light) 6%,transparent) 22px 23px)}
+pw-widget-profile .pwpf-pat-classic .pwpf-banner-bg::after{background:radial-gradient(60% 120% at 85% 50%,color-mix(in srgb,var(--pw-tone-brand-light) 16%,transparent),transparent 70%)}
+pw-widget-profile .pwpf-pat-lightning .pwpf-banner-bg::before{background:linear-gradient(118deg,transparent 52%,color-mix(in srgb,var(--pw-tone-brand-glow) 50%,transparent) 52.4%,transparent 53.2%),linear-gradient(104deg,transparent 63%,color-mix(in srgb,var(--pw-tone-brand-glow) 35%,transparent) 63.3%,transparent 64%),linear-gradient(126deg,transparent 74%,color-mix(in srgb,var(--pw-tone-brand-glow) 30%,transparent) 74.3%,transparent 75%)}
+pw-widget-profile .pwpf-pat-lightning .pwpf-banner-bg::after{background:radial-gradient(45% 110% at 82% 40%,color-mix(in srgb,var(--pw-tone-brand-glow) 28%,transparent),transparent 70%)}
+pw-widget-profile .pwpf-pat-magma .pwpf-banner-bg::before{background:radial-gradient(30% 60% at 78% 70%,color-mix(in srgb,var(--pw-tone-warning-glow) 45%,transparent),transparent 70%),radial-gradient(25% 50% at 92% 25%,color-mix(in srgb,var(--pw-tone-warning-light) 35%,transparent),transparent 70%)}
+pw-widget-profile .pwpf-pat-magma .pwpf-banner-bg::after{background:repeating-linear-gradient(160deg,transparent 0 16px,color-mix(in srgb,var(--pw-tone-warning-glow) 7%,transparent) 16px 18px)}
+pw-widget-profile .pwpf-pat-aurora .pwpf-banner-bg::before{background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--pw-tone-success-glow) 22%,transparent) 48%,color-mix(in srgb,var(--pw-tone-info-glow) 18%,transparent) 62%,transparent 80%)}
+pw-widget-profile .pwpf-pat-aurora .pwpf-banner-bg::after{background:radial-gradient(1.5px 1.5px at 70% 30%,var(--pw-white),transparent),radial-gradient(1px 1px at 82% 60%,var(--pw-white),transparent),radial-gradient(1.5px 1.5px at 90% 22%,var(--pw-white),transparent),radial-gradient(1px 1px at 62% 72%,var(--pw-white),transparent)}
+pw-widget-profile .pwpf-pat-abyss .pwpf-banner-bg::before{background:radial-gradient(70% 140% at 88% 50%,color-mix(in srgb,var(--pw-black) 55%,transparent),transparent 70%),repeating-radial-gradient(circle at 88% 50%,transparent 0 14px,color-mix(in srgb,var(--pw-tone-new-glow) 8%,transparent) 14px 15px)}
+pw-widget-profile .pwpf-pat-psychic .pwpf-banner-bg::before{background:repeating-conic-gradient(from 0deg at 86% 50%,color-mix(in srgb,var(--pw-tone-new-glow) 10%,transparent) 0 6deg,transparent 6deg 18deg)}
+pw-widget-profile .pwpf-pat-psychic .pwpf-banner-bg::after{background:radial-gradient(35% 90% at 86% 50%,color-mix(in srgb,var(--pw-tone-new-glow) 30%,transparent),transparent 70%)}
+/* aro: imagem com a pokébola no furo, ou avatar do DS com enfeite */
+pw-widget-profile .pwpf-ring{position:relative;display:inline-grid;place-items:center;flex:0 0 auto}
+pw-widget-profile .pwpf-ring pw-avatar{--av-s:var(--pwpf-ring,80px);width:var(--pwpf-ring,80px);height:var(--pwpf-ring,80px)}
+pw-widget-profile .pwpf-ring pw-avatar .pwa-in img{padding:9%;box-sizing:border-box;object-fit:contain}
+pw-widget-profile .pwpf-ring-img{display:inline-block}
+pw-widget-profile .pwpf-ring-ball{position:absolute;object-fit:contain;border-radius:50%;padding:9%;box-sizing:border-box;background:radial-gradient(circle at 50% 40%,var(--pw-bg-center),var(--pw-bg-edge))}
+pw-widget-profile .pwpf-ring-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+pw-widget-profile .pwpf-orn-crown::before{content:"";position:absolute;inset:-6px;border-radius:50%;z-index:-1;background:conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--pw-tone-brand-light) 55%,transparent),transparent 30% 50%,color-mix(in srgb,var(--pw-tone-brand-light) 55%,transparent),transparent 80%);animation:pwpf-turn 6s linear infinite}
+pw-widget-profile .pwpf-orn-gems::before,pw-widget-profile .pwpf-orn-gems::after,pw-widget-profile .pwpf-orn-crown::after{content:"";position:absolute;left:50%;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);z-index:2;background:linear-gradient(135deg,var(--pw-white),var(--pw-tone-new-metal-1));border:1px solid var(--pw-tone-new-light)}
+pw-widget-profile .pwpf-orn-gems::before{top:-5px}
+pw-widget-profile .pwpf-orn-gems::after,pw-widget-profile .pwpf-orn-crown::after{bottom:-5px}
+pw-widget-profile .pwpf-orn-crown::after{background:linear-gradient(135deg,var(--pw-tone-brand-light),var(--pw-tone-brand-metal-1));border-color:var(--pw-tone-brand-light)}
+pw-widget-profile .pwpf-crown{position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:22px;height:22px;z-index:3;color:var(--pw-tone-brand-light);filter:drop-shadow(0 0 4px var(--pw-tone-brand-glow))}
+pw-widget-profile .pwpf-crown pw-icon{width:100%;height:100%}
+@keyframes pwpf-turn{to{transform:rotate(360deg)}}
+/* títulos: placa com arte (texto na faixa do meio) ou texto com brilho */
+pw-widget-profile .pwpf-plate{position:relative;display:inline-block;flex:0 0 auto;background:center/100% 100% no-repeat}
+pw-widget-profile .pwpf-plate-txt{position:absolute;left:50%;z-index:2;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--pw-font-title);font-weight:700;letter-spacing:.02em;line-height:1}
+pw-widget-profile .pwpf-ttxt{font:700 15px/1.15 var(--pw-font-title);letter-spacing:.02em;text-align:center}
+pw-widget-profile .pwpf-ttxt-lg{font-size:20px;text-shadow:none}
+pw-widget-profile :is(.pwpf-t-gold,.pwpf-t-aurora,.pwpf-t-fire,.pwpf-t-ice,.pwpf-t-psychic){-webkit-background-clip:text;background-clip:text;color:transparent}
+pw-widget-profile .pwpf-t-gold{background-image:linear-gradient(180deg,var(--pw-white),var(--pw-tone-brand-glow) 55%,var(--pw-tone-brand-metal-2));filter:drop-shadow(0 0 6px color-mix(in srgb,var(--pw-tone-brand-glow) 55%,transparent))}
+pw-widget-profile .pwpf-t-aurora{background-image:linear-gradient(90deg,var(--pw-tone-success-glow),var(--pw-tone-info-glow) 50%,var(--pw-tone-new-glow));filter:drop-shadow(0 0 6px color-mix(in srgb,var(--pw-tone-info-glow) 50%,transparent))}
+pw-widget-profile .pwpf-t-fire{background-image:linear-gradient(180deg,var(--pw-tone-warning-light),var(--pw-tone-warning-glow) 60%,var(--pw-tone-error-metal-1));filter:drop-shadow(0 0 6px color-mix(in srgb,var(--pw-tone-warning-glow) 50%,transparent))}
+pw-widget-profile .pwpf-t-ice{background-image:linear-gradient(180deg,var(--pw-white),var(--pw-tone-info-glow) 55%,var(--pw-tone-info-metal-1));filter:drop-shadow(0 0 6px color-mix(in srgb,var(--pw-tone-info-glow) 50%,transparent))}
+pw-widget-profile .pwpf-t-psychic{background-image:linear-gradient(90deg,var(--pw-tone-new-glow),var(--pw-tone-new-metal-3) 50%,var(--pw-tone-info-glow));filter:drop-shadow(0 0 7px color-mix(in srgb,var(--pw-tone-new-glow) 55%,transparent))}
+/* miniaturas */
+pw-widget-profile .pwpf-v-img{max-width:100%;object-fit:contain}
+pw-widget-profile .pwpf-v-bg{width:48px;height:66px;object-fit:cover;border-radius:var(--pw-radius-xs);border:1px solid var(--pw-border-default)}
+pw-widget-profile .pwpf-v-banner{display:grid;place-items:center}
+pw-widget-profile .pwpf-v-banner .pwpf-banner-in{padding:0 6px;gap:6px}
+pw-widget-profile .pwpf-v-banner .pwpf-lvl,pw-widget-profile .pwpf-v-banner .pwpf-ring{display:none}
+@media (prefers-reduced-motion:reduce){pw-widget-profile .pwpf-shell,pw-widget-profile .pwpf-solar,pw-widget-profile .pwpf-gem,pw-widget-profile .pwpf-orn-crown::before{animation:none!important}pw-widget-profile .pwpf-fx{display:none}}
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
 pw-widget-outfit[hidden]{display:none}
 pw-widget-outfit .pwof-wrap{display:block;width:100%}
