@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.157.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.158.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4021,6 +4021,10 @@ pw-widget-profile .pwpf-perfil .pwpf-main{justify-content:space-between;gap:var(
 pw-widget-profile .pwpf-pgrp{display:flex;flex-direction:column;gap:var(--pw-space-4);flex:none}
 pw-widget-profile .pwpf-perfil .pwpf-dests{flex:none;height:var(--pwpf-dh,260px);min-height:0}
 pw-widget-profile .pwpf-perfil pw-card.pwpf-dest,pw-widget-profile .pwpf-perfil .pwpf-dest-empty{min-height:0}
+/* v8: botões do topo alinhados à borda direita do conteúdo */
+pw-widget-profile .pwpf-top{grid-template-columns:auto minmax(0,1fr)}
+pw-widget-profile .pwpf-top>.pwpf-who{display:none}
+pw-widget-profile .pwpf-top>.pwpf-act{justify-self:end}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

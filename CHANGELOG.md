@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.158.0
+- `pw-widget-profile`: botões do topo alinhados à borda direita do conteúdo (a coluna vazia do cabeçalho deixava 24px sobrando).
+
 ## 0.157.0
 - `pw-widget-profile` (perfil de outro jogador): ações sociais vão para o topo, no lugar do Personalizar, e ficam só Adicionar amigo, Sussurrar e Convidar p/ guilda (saem Propor troca, Desafiar e "…"). O corpo do perfil fica idêntico ao do próprio jogador, sem rolagem.
 
