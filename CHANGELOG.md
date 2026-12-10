@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.157.0
+- `pw-widget-profile` (perfil de outro jogador): ações sociais vão para o topo, no lugar do Personalizar, e ficam só Adicionar amigo, Sussurrar e Convidar p/ guilda (saem Propor troca, Desafiar e "…"). O corpo do perfil fica idêntico ao do próprio jogador, sem rolagem.
+
 ## 0.156.0
 - `pw-widget-profile`: fundo do perfil (véu sobre o jogo) 10% mais escuro.
 

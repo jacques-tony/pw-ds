@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.156.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.157.0 — https://github.com/jacques-tony/pw-ds */
 (function(){
 if(window.PWDS&&window.PWDS.version)return;
 /* estilos embutidos: basta este <script> (funciona também em páginas que não podem carregar CSS externo) */
@@ -2781,7 +2781,7 @@ customElements.define('pw-widget-outfit',PWWidgetOutfit);
    Abre por cima do jogo, com o fundo escurecido e desfocado. Dados por .data (ou <script type="application/json">):
    { player:{name,rank,level,vip,guild:{name,role},stats:[{icon,label,value}],equip:{character,background,frame,banner,ring,ball,title},theme,owned:{cat:[ids]},highlights:[ids]},
      categories:[{id,name,short,icon,type}], items:[{id,type,name,short,rarity,origin,desc,src,new,...}], themes:[[id,nome]] }
-   Atributo readonly: perfil de outro jogador (só para ver). Eventos: open, close, change {equip,theme}, highlight {highlights}, action {action,player} (ações sociais no perfil de outro jogador). Opcionais: player.status, player.house, player.since, player.medals [{icon,name,got}], stats[].go (abre a coleção na Vitrine), categories[].total, data.actions [[id,rótulo,ícone]], items[].px [largura,altura] (sprite em pixel art, ampliado sem borrar). */
+   Atributo readonly: perfil de outro jogador (só para ver). Eventos: open, close, change {equip,theme}, highlight {highlights}, action {action,player} (ações sociais no topo do perfil de outro jogador; padrão: amigo, sussurrar, convidar p/ guilda). Opcionais: player.status, player.house, player.since, player.medals [{icon,name,got}], stats[].go (abre a coleção na Vitrine), categories[].total, data.actions [[id,rótulo,ícone]], items[].px [largura,altura] (sprite em pixel art, ampliado sem borrar). */
 var PWPF_IC=n=>'<pw-icon name="'+n+'"></pw-icon>';
 var PWPF_RAR={common:['Comum','neutral'],rare:['Raro','info'],epic:['Épico','new'],legendary:['Lendário','brand']},PWPF_RORD={legendary:0,epic:1,rare:2,common:3};
 var PWPF_PARTS=[['character','Personagem','user','characters'],['background','Background','map','backgrounds'],['frame','Moldura do card','card','frames'],['banner','Banner','shield','banners'],['ring','Aro','target','rings'],['ball','Pokébola','ball','balls'],['title','Título','scroll','titles'],['set','Conjuntos','gem','sets'],['theme','Tema do perfil','sliders']];
@@ -2864,7 +2864,7 @@ class PWWidgetProfile extends HTMLElement{
       foot.innerHTML='<span><pw-kbd>Esc</pw-kbd>Cancelar</span><span><pw-kbd>←</pw-kbd><pw-kbd>→</pw-kbd>Trocar</span>'}
     else{var tb=(k,n,ic)=>'<pw-button size="md" fx="none" particles="0" icon="'+ic+'" data-t="'+k+'" aria-pressed="'+(this._tab===k)+'" '+(this._tab===k?'variant="primary"':'variant="secondary" appearance="outline"')+'>'+n+'</pw-button>';
       tabs.innerHTML='<div class="pwpf-tabbar" role="group" aria-label="Perfil">'+tb('perfil','Perfil','user')+tb('vitrine','Vitrine','star')+'</div>';
-      act.innerHTML=(ro?'':'<pw-button variant="primary" size="md" fx="none" particles="0" icon="pencil" data-o="edit">Personalizar</pw-button>')+'<pw-button variant="secondary" size="md" fx="none" particles="0" icon="close" aria-label="Fechar" data-tip="Fechar (Esc)" data-o="close"></pw-button>';
+      act.innerHTML=(ro?(d.actions||[['friend','Adicionar amigo','user-plus'],['whisper','Sussurrar','chat'],['guild','Convidar p/ guilda','people']]).map((a,i)=>'<pw-button size="md" fx="none" particles="0" icon="'+a[2]+'" data-act="'+a[0]+'" '+(i?'variant="secondary" appearance="outline"':'variant="primary"')+'>'+pwEsc(a[1])+'</pw-button>').join(''):'<pw-button variant="primary" size="md" fx="none" particles="0" icon="pencil" data-o="edit">Personalizar</pw-button>')+'<pw-button variant="secondary" size="md" fx="none" particles="0" icon="close" aria-label="Fechar" data-tip="Fechar (Esc)" data-o="close"></pw-button>';
       foot.innerHTML='<span><pw-kbd>Esc</pw-kbd>Voltar</span>'+(ro?'':'<span>'+PWPF_IC('star')+'Até 3 destaques no perfil</span>')}
     this._body()}
   _theme(t){var r=this.querySelector('.pwpf-shell');if(!r)return;r.removeAttribute('data-pw-theme');r.removeAttribute('data-pw-palette');if(t==='preto')r.setAttribute('data-pw-palette','preto');else if(t)r.setAttribute('data-pw-theme',t)}
@@ -2877,7 +2877,6 @@ class PWWidgetProfile extends HTMLElement{
   _catId(type){var c=this._d.categories.find(c=>c.type===type);return c?c.id:''}
   /* aba Perfil: card do personagem | nível, dados, coleção e destaques | títulos e medalhas */
   _perfil(){var d=this._d,p=d.player,E=pwEsc,eq=p.equip,ro=this._ro();
-    var acts=ro?(d.actions||[['friend','Adicionar amigo','user-plus'],['whisper','Sussurrar','chat'],['trade','Propor troca','swap'],['duel','Desafiar','sword'],['guild','Convidar p/ guilda','people']]):[];
     var rows=[['crown','VIP',p.vip],['home','Casa',p.house],['clock','Treinador desde',p.since]].filter(r=>r[2]!=null&&r[2]!=='');
     var col=(p.stats||[]).map(s=>'<div class="pwpf-colst"'+(s.go?' data-go="'+E(s.go)+'" role="button" tabindex="0" data-tip="Ver na Vitrine"':'')+'>'+PWPF_IC(s.icon||'star')+'<span><b>'+E(s.value)+'</b><small>'+E(s.label)+'</small></span></div>').join('');
     var tc=this._catId('title')||'titles',ts=(p.owned[tc]||[]).map(id=>this._it(id)).filter(Boolean).sort((a,b)=>(b.id===eq.title)-(a.id===eq.title)||PWPF_RORD[this._rk(a)]-PWPF_RORD[this._rk(b)]);
@@ -2885,7 +2884,6 @@ class PWWidgetProfile extends HTMLElement{
     var md=(p.medals||[]).map(m=>'<span class="pwpf-medal'+(m.got?' is-got':'')+'" role="img" aria-label="'+E(m.name)+(m.got?'':' (bloqueada)')+'" data-tip="'+E(m.name)+'">'+PWPF_IC(m.icon||'star')+'</span>').join('');
     return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,...this._csz())+'</div></section>'+
       '<section class="pwpf-main pw-scroll"><div class="pwpf-pgrp"><div class="pwpf-lv"><b class="pwpf-lv-n">'+E(p.level)+'</b><div class="pwpf-lv-t"><small>Nível do treinador</small><span>Rank '+E(p.rank)+'º entre os treinadores</span>'+(p.status||ro?'<span class="pwpf-lv-st">'+(p.status?'<span class="pwpf-online">'+E(p.status)+'</span>':'')+(ro?'<pw-badge size="sm" appearance="outline">Só para ver</pw-badge>':'')+'</span>':'')+'</div></div>'+
-      (acts.length?'<div class="pwpf-acts">'+acts.map((a,i)=>'<pw-button size="md" fx="none" particles="0" icon="'+a[2]+'" data-act="'+a[0]+'" '+(i?'variant="secondary" appearance="outline"':'variant="primary"')+'>'+E(a[1])+'</pw-button>').join('')+'<pw-button size="md" fx="none" particles="0" icon="more" variant="secondary" aria-label="Mais ações" data-act="more"></pw-button></div>':'')+
       '<div class="pwpf-rows">'+rows.map(r=>'<div class="pwpf-row"><span class="pwpf-row-l">'+PWPF_IC(r[0])+E(r[1])+'</span><b>'+E(r[2])+'</b></div>').join('')+'</div></div>'+
       (col?'<div class="pwpf-pgrp">'+this._sec('Coleção')+'<div class="pwpf-cols">'+col+'</div></div>':'')+
       '<div class="pwpf-pgrp" style="--pwpf-dh:'+Math.round(this._csz()[1]*.48)+'px">'+this._sec('Destaques','<small>'+(ro?'escolhidos pelo jogador':p.highlights.length+' de 3 · escolhidos na Vitrine')+'</small>')+this._dest()+'</div></section>'+
@@ -3293,5 +3291,5 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
  var oConf=P.confirm;P.confirm=function(){this._ok=1;var r=oConf.apply(this,arguments);if(!this.hidden)this._ok=0;return r};
  P.close=function(){clearInterval(this._wt2);if(this.hasAttribute('full')&&!this._ok&&this._init0)this._applyS(this._init0);this._ok=0;var r=oClose.apply(this,arguments);this.removeAttribute('full');return r};
 })();
-window.PWDS=Object.assign(window.PWDS||{},{version:"0.156.0"});
+window.PWDS=Object.assign(window.PWDS||{},{version:"0.157.0"});
 })();
