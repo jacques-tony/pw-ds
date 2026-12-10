@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.177.0
+- `pw-widget-profile` (Perfil): nuvens com 50% de opacidade e menos densas (3 nuvens, mais ralas).
+
 ## 0.176.0
 - `pw-widget-profile` (Perfil): nuvens já começam sobre a cena (passando por cima do treinador e dos Pokémon) e com opacidade maior (26%).
 
