@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.182.0
+- `pw-widget-profile` (Perfil): Coleção sai da coluna do meio e vai para cima da cena; a cena ficou menor (86%) e sem distorção (a proporção da imagem é mantida). Ordem: card | Treinador e Informações | Coleção com a cena embaixo.
+
 ## 0.181.0
 - `pw-widget-profile` (Perfil): disposição como a referência. Card do personagem menor à esquerda; ao lado dele uma coluna com Treinador (nível, rank, online), Informações (VIP, Casa, Treinador desde) e Coleção (4 itens em linha, ícone em cima); a cena fica à direita, maior, ocupando a altura toda. Tudo menor.
 
