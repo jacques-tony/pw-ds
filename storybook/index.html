@@ -4195,6 +4195,84 @@ pw-widget-profile .pwpf-det-h h3{margin:0;font:var(--pw-text-title-md);color:var
 pw-widget-profile .pwpf-det .pwpf-rows{display:flex;flex-direction:column}
 pw-widget-profile .pwpf-det .pwpf-row-l{font:var(--pw-text-body-md)}
 @media (max-width:1500px){pw-widget-profile .pwpf-lv-n{font-size:84px}pw-widget-profile .pwpf-perfil{gap:var(--pw-space-8)}pw-widget-profile .pwpf-vitrine .pwpf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* pw-widget-profile v4: moldura em código, etiqueta de título em 3 tamanhos, fundos em degradê, vitrine por tipo de peça */
+pw-widget-profile .pwpf-cardbox{position:relative}
+pw-widget-profile .pwpf-cardbox>.pwpf-card-in{inset:0;clip-path:none;border-radius:var(--pw-radius-sm);background:var(--pw-surface-raised)}
+pw-widget-profile .pwpf-fr{position:absolute;inset:0;z-index:4;pointer-events:none;color:var(--pwpf-r);--k:20px;--t:3px}
+pw-widget-profile .pwpf-fr::before{content:"";position:absolute;inset:0;border:1.5px solid currentColor;border-radius:var(--pw-radius-sm)}
+pw-widget-profile .pwpf-fr-epic::after,pw-widget-profile .pwpf-fr-legendary::after{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,currentColor 55%,transparent);border-radius:2px}
+pw-widget-profile .pwpf-fr i{position:absolute;width:var(--k);height:var(--k);box-sizing:border-box;border:0 solid currentColor}
+pw-widget-profile .pwpf-fr .tl{left:-2px;top:-2px;border-left-width:var(--t);border-top-width:var(--t);border-top-left-radius:4px}
+pw-widget-profile .pwpf-fr .tr{right:-2px;top:-2px;border-right-width:var(--t);border-top-width:var(--t);border-top-right-radius:4px}
+pw-widget-profile .pwpf-fr .bl{left:-2px;bottom:-2px;border-left-width:var(--t);border-bottom-width:var(--t);border-bottom-left-radius:4px}
+pw-widget-profile .pwpf-fr .br{right:-2px;bottom:-2px;border-right-width:var(--t);border-bottom-width:var(--t);border-bottom-right-radius:4px}
+pw-widget-profile .pwpf-fr-common i{display:none}
+pw-widget-profile .pwpf-fr-common::before{border-radius:var(--pw-radius-md)}
+pw-widget-profile .pwpf-fr.is-sm{--k:8px;--t:2px}
+pw-widget-profile .pwpf-fr.is-sm i{display:block}
+pw-widget-profile .pwpf-fr.is-sm::after{display:none}
+pw-widget-profile .pwpf-fr.is-sm::before{border-width:1.5px;border-radius:3px}
+pw-widget-profile .pwpf-fr b{position:absolute;left:50%;width:12px;height:12px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 2px var(--pw-surface-base)}
+pw-widget-profile .pwpf-fr b.t{top:0}
+pw-widget-profile .pwpf-fr b.b{top:100%}
+pw-widget-profile .pwpf-fr.has-art i{border:0;--k:var(--pwpf-ka,44px);background:center/contain no-repeat}
+pw-widget-profile .pwpf-fr.has-art .tr{transform:scaleX(-1)}
+pw-widget-profile .pwpf-fr.has-art .bl{transform:scaleY(-1)}
+pw-widget-profile .pwpf-fr.has-art .br{transform:scale(-1)}
+pw-widget-profile .pwpf-fr b.art{width:44px;height:26px;border-radius:0;box-shadow:none;background:center/contain no-repeat;transform:translate(-50%,-50%)}
+pw-widget-profile .pwpf-fth{position:relative;display:inline-block;flex:none;border-radius:var(--pw-radius-sm);background:var(--pw-surface-base)}
+pw-widget-profile .pwpf-fth>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:var(--pw-radius-sm)}
+pw-widget-profile .pwpf-card-top .pwpf-prevtag{margin-left:auto;text-transform:uppercase;letter-spacing:.12em}
+pw-widget-profile .pwpf-card-foot{bottom:var(--pw-space-6)}
+/* etiqueta de título: altura fixa, largura do nome, cor da raridade */
+pw-widget-profile .pwpf-pill{display:inline-block;height:30px;line-height:27px;padding:0 var(--pw-space-5);font-size:13px;letter-spacing:.16em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+pw-widget-profile .pwpf-pill-sm{height:20px;line-height:17px;padding:0 var(--pw-space-2-5,10px);font-size:10px;letter-spacing:.12em;border-width:1px}
+pw-widget-profile .pwpf-pill-2l{height:auto;line-height:1.4;white-space:normal;max-width:180px;padding:var(--pw-space-2) var(--pw-space-4);border-radius:var(--pw-radius-md)}
+/* vitrine */
+pw-widget-profile .pwpf-vlist{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--pw-space-5);padding:2px}
+pw-widget-profile .pwpf-vitrine .pwpf-vlist .pwpf-grid{flex:none;overflow:visible;grid-auto-rows:auto;padding:0}
+pw-widget-profile .pwpf-vitrine pw-card.pwpf-piece{min-height:200px}
+pw-widget-profile .pwpf-vitrine pw-card.pwpf-piece-frame,pw-widget-profile .pwpf-vitrine pw-card.pwpf-piece-background{min-height:0}
+pw-widget-profile .pwpf-vitrine .pwpf-piece-frame .pwpf-piece-vis,pw-widget-profile .pwpf-vitrine .pwpf-piece-background .pwpf-piece-vis{padding:var(--pw-space-4) 0 var(--pw-space-2)}
+pw-widget-profile .pwpf-emuso{position:absolute;top:var(--pw-space-2);left:var(--pw-space-2);z-index:5;text-transform:uppercase;letter-spacing:.12em}
+pw-widget-profile .pwpf-v-grad{display:block;border-radius:var(--pw-radius-sm);border:1px solid var(--pw-border-subtle)}
+pw-widget-profile .pwpf-grid-port{grid-template-columns:repeat(4,minmax(0,1fr))}
+pw-widget-profile pw-card.pwpf-port{aspect-ratio:.68;min-height:0;overflow:hidden}
+pw-widget-profile pw-card.pwpf-port>.pwc-content{position:relative;padding:0;height:100%}
+pw-widget-profile .pwpf-port-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+pw-widget-profile .pwpf-port-name{position:absolute;left:0;right:0;bottom:0;padding:var(--pw-space-8) var(--pw-space-2) var(--pw-space-3);text-align:center;font:var(--pw-text-label-lg);color:var(--pw-text-primary);background:linear-gradient(transparent,color-mix(in srgb,var(--pw-black) 80%,transparent));text-shadow:var(--pw-shadow-text-strong)}
+pw-widget-profile pw-card:is(.pwpf-port,.pwpf-trow2)[selected]{box-shadow:inset 0 0 0 2px var(--pw-accent-blue),0 0 0 1px var(--pw-accent-blue);border-radius:var(--pw-radius-md)}
+pw-widget-profile .pwpf-tl2{display:flex;flex-direction:column;gap:var(--pw-space-2-5,10px)}
+pw-widget-profile pw-card.pwpf-trow2{width:auto;height:auto}
+pw-widget-profile pw-card.pwpf-trow2>.pwc-content{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--pw-space-4);padding:var(--pw-space-4) var(--pw-space-6)}
+pw-widget-profile .pwpf-trow2-r{display:flex;align-items:center;gap:var(--pw-space-6)}
+pw-widget-profile .pwpf-trow2-r .pwpf-star{position:static}
+pw-widget-profile .pwpf-on{display:flex;align-items:center;gap:var(--pw-space-1-5,6px);font:var(--pw-text-label-lg);color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-on pw-icon{width:16px;height:16px}
+pw-widget-profile .pwpf-sizes{display:grid;grid-template-columns:1.2fr .9fr 1.3fr;gap:var(--pw-space-4)}
+pw-widget-profile pw-card.pwpf-size{width:auto;height:auto}
+pw-widget-profile pw-card.pwpf-size>.pwc-content{align-items:center;justify-content:space-between;gap:var(--pw-space-4);padding:var(--pw-space-6) var(--pw-space-4) var(--pw-space-4);min-height:230px}
+pw-widget-profile .pwpf-size-v{flex:1;display:flex;align-items:center;justify-content:center;gap:var(--pw-space-4)}
+pw-widget-profile .pwpf-size-n{font:var(--pw-text-label-lg);color:var(--pw-text-body)}
+pw-widget-profile .pwpf-who2{display:flex;flex-direction:column;gap:2px;text-align:left}
+pw-widget-profile .pwpf-who2 b{font:var(--pw-text-label-lg);color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-who2 small{font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-tsizes{display:flex;flex-direction:column}
+pw-widget-profile .pwpf-tsz{display:flex;align-items:center;justify-content:space-between;gap:var(--pw-space-4);padding:var(--pw-space-4) 0;border-bottom:1px solid var(--pw-border-subtle)}
+pw-widget-profile .pwpf-tsz:last-child{border-bottom:0}
+pw-widget-profile .pwpf-tsz>span:first-child{display:flex;flex-direction:column;gap:2px}
+pw-widget-profile .pwpf-tsz>span:first-child b{font:var(--pw-text-label-lg);color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-tsz>span:first-child small{font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-tsz-v{display:flex;align-items:center;gap:var(--pw-space-3)}
+pw-widget-profile .pwpf-tsz-v .pwpf-who2{flex-direction:row}
+pw-widget-profile .pwpf-det-character{padding:0!important;overflow:hidden;height:380px;min-height:0!important}
+pw-widget-profile .pwpf-v-port{width:100%;height:100%;object-fit:cover;object-position:top}
+pw-widget-profile .pwpf-orig2{display:flex;flex-direction:column;gap:var(--pw-space-1);padding-top:var(--pw-space-4);border-top:1px solid var(--pw-border-subtle)}
+pw-widget-profile .pwpf-orig2 small{font:var(--pw-text-overline);letter-spacing:.16em;text-transform:uppercase;color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-orig2 b{font:var(--pw-text-label-lg);color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-det-act{display:flex;flex-direction:column;gap:var(--pw-space-3)}
+pw-widget-profile pw-card.pwpf-port{width:auto;height:auto}
+pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
 pw-widget-outfit[hidden]{display:none}
@@ -8821,40 +8899,43 @@ class PWWidgetProfile extends HTMLElement{
   _rar(it){var r=PWPF_RAR[it&&it.rarity]||PWPF_RAR.common;return '<pw-badge size="sm" tone="'+r[1]+'">'+r[0]+'</pw-badge>'}
   _novo(it){return it&&it.new?'<pw-badge size="sm" tone="success">Novo</pw-badge>':''}
   _rk(it){return it&&PWPF_RAR[it.rarity]?it.rarity:'common'}
-  _rtxt(it){return '<span class="pwpf-rtxt pwpf-r-'+this._rk(it)+'">'+PWPF_RAR[this._rk(it)][0]+'</span>'}
+  _rtxt(it){if(!it||!it.rarity)return '';return '<span class="pwpf-rtxt pwpf-r-'+this._rk(it)+'">'+PWPF_RAR[this._rk(it)][0]+'</span>'}
   _catOf(it){var c=this._d.categories.find(c=>c.type===it.type);return c?c.name:''}
   _ring(a,ball,S){ball=ball||{};var E=pwEsc;S=S||96;
     if(a&&a.img){var r=a.ratio||1,H=S/r,d=2*(a.radius||.2)*S*1.04,c=a.center||[.5,.5];
       return '<span class="pwpf-ring pwpf-ring-img" style="width:'+S+'px;height:'+H.toFixed(1)+'px"><img class="pwpf-ring-ball" src="'+E(ball.src||'')+'" alt="'+E(ball.name||'')+'" style="width:'+d.toFixed(1)+'px;height:'+d.toFixed(1)+'px;left:'+(c[0]*S-d/2).toFixed(1)+'px;top:'+(c[1]*H-d/2).toFixed(1)+'px"><img class="pwpf-ring-art" src="'+E(a.img)+'" alt="">'+(a.fx?'<img class="pwpf-fx" src="'+E(a.fx)+'" alt="">':'')+'</span>'}
     a=a||{};return '<span class="pwpf-ring pwpf-orn-'+(a.ornament||'none')+'" style="--pwpf-ring:'+S+'px">'+(a.ornament==='crown'?'<span class="pwpf-crown">'+PWPF_IC('crown')+'</span>':'')+'<pw-avatar'+(a.tone?' tone="'+a.tone+'"':'')+(a.glow?' glow':'')+' src="'+E(ball.src||'')+'" alt="'+E(ball.name||'')+'"></pw-avatar></span>'}
   _px(it,box,cap){var w=it.px[0],h=it.px[1],k=Math.min(cap||2,box/Math.max(w,h));return '<img class="pwpf-v-px" src="'+pwEsc(it.src)+'" alt="" style="width:'+(w*k).toFixed(0)+'px;height:'+(h*k).toFixed(0)+'px">'}
-  _titleTxt(t,big){if(!t)return '';return '<span class="pwpf-pill pwpf-r-'+this._rk(t)+(big?' pwpf-pill-lg':'')+'">'+pwEsc(t.name)+'</span>'}
-  _card(eq,w,h,o){o=o||{};var E=pwEsc,p=this._d.player,ch=this._it(eq.character)||{},bg=this._it(eq.background)||{},fr=this._it(eq.frame)||{},t=this._it(eq.title),fit=ch.fit||{width:270,height:366,left:0,top:0},k=(w-6)/278;
-    var png='';
-    if(fr.img){var bx=fr.box||[.07,.06,.93,.94],ov=4,aw=w-6+2*ov,ah=h-6+2*ov,Wd=aw/(bx[2]-bx[0]),Hd=ah/(bx[3]-bx[1]);
-      if(fr.ratio&&Math.abs((Wd/Hd)/fr.ratio-1)>.06){var s=Math.min(Wd,Hd*fr.ratio);Wd=s;Hd=s/fr.ratio}
-      var left=3-ov-bx[0]*Wd+(aw-(bx[2]-bx[0])*Wd)/2,top=3-ov-bx[1]*Hd+(ah-(bx[3]-bx[1])*Hd)/2,st='left:'+left.toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+Wd.toFixed(1)+'px;height:'+Hd.toFixed(1)+'px';
-      png='<img class="pwpf-frame-art" src="'+E(fr.img)+'" alt="" style="'+st+'">'+(fr.fx?'<img class="pwpf-fx pwpf-frame-fx" src="'+E(fr.fx)+'" alt="" style="'+st+';-webkit-mask:url(\''+E(fr.img)+'\') center/100% 100% no-repeat;mask:url(\''+E(fr.img)+'\') center/100% 100% no-repeat">':'');
-      }
-    var fx=fr.effect==='solar'?'<span class="pwpf-solar" aria-hidden="true"></span><span class="pwpf-solar-crown" aria-hidden="true">'+PWPF_IC('crown')+'</span><span class="pwpf-gem g1"></span><span class="pwpf-gem g2"></span><span class="pwpf-gem g3"></span><span class="pwpf-gem g4"></span>':'';
-    return '<div class="pwpf-cardbox" style="width:'+w+'px;height:'+h+'px">'+fx+png+'<pw-card class="pwpf-card'+(fr.img?' pwpf-card-art':'')+'" variant="tech" glow="false"'+(fr.theme?' theme="'+E(fr.theme)+'"':'')+(fr.tone?' tone="'+E(fr.tone)+'"':'')+' style="width:'+w+'px;height:'+h+'px">'+
-      '<div class="pwpf-card-in" style="--c:'+Math.round(w*(fr.img?.045:.07))+'px"><img class="pwpf-card-bg" src="'+E(bg.src||'')+'" alt=""><div class="pwpf-fig" style="--k:'+k.toFixed(4)+'"><img src="'+E(ch.portrait||ch.src||'')+'" alt="'+E(ch.name||'')+'" style="width:'+fit.width+'px;height:'+fit.height+'px;left:'+fit.left+'px;top:'+fit.top+'px"></div>'+
-      (o.name===false||!p.guild?'':'<div class="pwpf-card-top">'+(p.guild.emblem?'<img src="'+E(p.guild.emblem)+'" alt="">':PWPF_IC('ball'))+'<b>'+E(p.guild.name)+'</b>'+(p.guild.role?'<span>'+E(p.guild.role)+'</span>':'')+'</div>')+
-      (o.name===false&&(o.title===false||!t)?'':'<div class="pwpf-card-foot">'+(o.name===false?'':'<strong style="font-size:'+Math.round(w*.085)+'px">'+E(p.name)+'</strong>')+(o.title===false||!t?'':this._titleTxt(t,true))+'</div>')+
-      '</div></pw-card></div>'}
+  /* título = etiqueta única: altura fixa, largura acompanha o nome, cor da raridade. Tamanhos: '' normal (cartão), 'sm' pequena (listas e chat), '2l' duas linhas (espaço estreito) */
+  _titleTxt(t,sz){if(!t)return '';return '<span class="pwpf-pill pwpf-r-'+this._rk(t)+(sz?' pwpf-pill-'+sz:'')+'" title="'+pwEsc(t.name)+'">'+pwEsc(t.name)+'</span>'}
+  /* moldura em código: linha fina + 4 cantos de tamanho fixo; só as laterais esticam. O enfeite sobe com a raridade:
+     Comum = linha · Raro = + cantos · Épico = + linha dupla · Lendário = + losango em cima e embaixo. Pequena (< 140px) vira linha + cantos.
+     Arte opcional: frame.corner (canto de cima à esquerda, espelhado nos outros 3) e frame.mid (enfeite do meio); as laterais seguem como linha. */
+  _frame(fr,w){if(!fr||fr.type!=='frame')return '';var E=pwEsc,r=this._rk(fr),sm=w<140,a=fr.corner?' style="background-image:url(\''+E(fr.corner)+'\')"':'',m=fr.mid?' style="background-image:url(\''+E(fr.mid)+'\')"':'';
+    return '<span class="pwpf-fr pwpf-r-'+r+' pwpf-fr-'+r+(sm?' is-sm':'')+(a?' has-art':'')+'" aria-hidden="true"><i class="tl"'+a+'></i><i class="tr"'+a+'></i><i class="bl"'+a+'></i><i class="br"'+a+'></i>'+
+      (!sm&&(r==='legendary'||m)?'<b class="t'+(m?' art':'')+'"'+m+'></b><b class="b'+(m?' art':'')+'"'+m+'></b>':'')+'</span>'}
+  _bgSt(bg){return bg&&bg.grad?' style="background:'+pwEsc(bg.grad)+'"':''}
+  _card(eq,w,h,o){o=o||{};var E=pwEsc,p=this._d.player,ch=this._it(eq.character)||{},bg=this._it(eq.background)||{},fr=this._it(eq.frame),t=this._it(eq.title),fit=ch.fit||{width:270,height:366,left:0,top:0},k=Math.max(w/278,h*.72/366),fl=(w-278*k)/2;
+    var top=o.name===false?'':'<div class="pwpf-card-top">'+(p.guild?(p.guild.emblem?'<img src="'+E(p.guild.emblem)+'" alt="">':PWPF_IC('ball'))+'<b>'+E(p.guild.name)+'</b>'+(p.guild.role?'<span>'+E(p.guild.role)+'</span>':''):'')+(o.preview?'<pw-badge size="sm" tone="neutral" class="pwpf-prevtag">Prévia</pw-badge>':'')+'</div>';
+    return '<div class="pwpf-cardbox'+(o.preview?' is-prev':'')+'" style="width:'+w+'px;height:'+h+'px"><div class="pwpf-card-in"'+this._bgSt(bg)+'>'+(bg.src?'<img class="pwpf-card-bg" src="'+E(bg.src)+'" alt="">':'')+
+      '<div class="pwpf-fig" style="--k:'+k.toFixed(4)+';left:'+fl.toFixed(1)+'px"><img src="'+E(ch.portrait||ch.src||'')+'" alt="'+E(ch.name||'')+'" style="width:'+fit.width+'px;height:'+fit.height+'px;left:'+fit.left+'px;top:'+fit.top+'px"></div>'+top+
+      (o.name===false&&(o.title===false||!t)?'':'<div class="pwpf-card-foot">'+(o.name===false?'':'<strong style="font-size:'+Math.round(w*.095)+'px">'+E(p.name)+'</strong>')+(o.title===false||!t?'':this._titleTxt(t))+'</div>')+
+      '</div>'+this._frame(fr,w)+'</div>'}
+  /* moldura vazia na proporção do cartão (vitrine) ou em retrato quadrado com o personagem */
+  _fthumb(fr,w,h,face){var ch=this._it(this._d.player.equip.character)||{};return '<span class="pwpf-fth" style="width:'+w+'px;height:'+h+'px">'+(face?'<img src="'+pwEsc(ch.src||ch.portrait||'')+'" alt="">':'')+this._frame(fr,w)+'</span>'}
   _banner(eq,w,h,who){var E=pwEsc,p=this._d.player,b=this._it(eq.banner)||{},art=b.img?' style="background-image:linear-gradient(90deg,color-mix(in srgb,var(--pw-black) 78%,transparent),color-mix(in srgb,var(--pw-black) 40%,transparent) 32%,transparent 62%),url(\''+E(b.img)+'\')"':'';
     var ring=this._ring(this._it(eq.ring),this._it(eq.ball),Math.round(h*.78));
     return '<pw-card class="pwpf-banner pwpf-pat-'+(b.img?'img':(b.pattern||'classic'))+'" variant="tech" glow="false"'+(b.theme?' theme="'+E(b.theme)+'"':'')+(b.tone?' tone="'+E(b.tone)+'"':'')+' style="width:'+w+'px;height:'+h+'px"><div class="pwpf-banner-bg"'+art+'>'+(b.fx?'<img class="pwpf-fx" src="'+E(b.fx)+'" alt="">':'')+'</div>'+
       '<div class="pwpf-banner-in">'+ring+(who?'<div class="pwpf-banner-who"><strong>'+E(p.name)+'</strong><span>Rank '+E(p.rank)+' · Treinador</span>'+this._titleTxt(this._it(eq.title))+'</div>':'<span class="pwpf-sp"></span>')+'<div class="pwpf-lvl"><small>Nível do treinador</small><b>'+E(p.level)+'</b></div></div></pw-card>'}
   _vis(it,where){if(!it)return '';var E=pwEsc,eq=this._d.player.equip;where=where||'grid';
     switch(it.type){
-      case 'background':return '<img class="pwpf-v-bg" src="'+E(it.src)+'" alt="">';
-      case 'title':return this._titleTxt(it,where==='det'||where==='dest');
-      case 'frame':{var sz={det:[220,381],dest:[84,145],prev:[40,69]}[where]||[100,173];return '<div class="pwpf-v-frame">'+this._card(Object.assign({},eq,{frame:it.id}),sz[0],sz[1],{name:false,title:false})+'</div>'}
+      case 'background':{var bs={det:[150,320],dest:[84,180],prev:[30,64]}[where]||[90,192];return it.src?'<img class="pwpf-v-bg" src="'+E(it.src)+'" alt="">':'<span class="pwpf-v-grad"'+this._bgSt(it).replace('style="','style="width:'+bs[0]+'px;height:'+bs[1]+'px;')+'></span>'}
+      case 'title':return this._titleTxt(it,where==='dest'?'2l':where==='prev'||where==='grid'?'sm':'');
+      case 'frame':{var sz={det:[150,320],dest:[84,180],prev:[30,64]}[where]||[90,192];return this._fthumb(it,sz[0],sz[1])}
       case 'banner':{var bw=where==='det'?220:where==='dest'?120:104;return '<div class="pwpf-v-banner">'+this._banner(Object.assign({},eq,{banner:it.id}),bw,Math.round(bw*.3))+'</div>'}
       case 'ring':return this._ring(it,this._it(eq.ball),where==='det'?120:60);
       case 'set':{var pt=it.parts||{};return '<span class="pwpf-v-set">'+this._ring(this._it(pt.ring),this._it(eq.ball),where==='det'?110:58)+'</span>'}
-      case 'character':return '<img class="pwpf-v-img" src="'+E(it.src||it.portrait)+'" alt="">';
+      case 'character':return where==='det'?'<img class="pwpf-v-port" src="'+E(it.portrait||it.src)+'" alt="">':'<img class="pwpf-v-img" src="'+E(it.src||it.portrait)+'" alt="">';
       default:if(it.px)return this._px(it,{det:200,dest:160,prev:48}[where]||128,{det:3.2,dest:2.6,prev:1}[where]||2.5);return '<img class="pwpf-v-img" src="'+E(it.src)+'" alt="">'}}
   /* ---------- casca ---------- */
   _render(){if(!this._init)return;var d=this._d,p=d.player,ro=this._ro();this._theme(p.theme);
@@ -8872,16 +8953,16 @@ class PWWidgetProfile extends HTMLElement{
   _body(){var b=this.querySelector('.pwpf-body');b.className='pwpf-body pwpf-'+(this._mode?'pz':this._tab);b.innerHTML=this._mode?this._pzHtml():this._tab==='vitrine'?this._vitrine():this._perfil();if(this._mode)this._pz()}
   _sec(t,extra){return '<h3 class="pwpf-sec"><span>'+t+'</span>'+(extra||'')+'</h3>'}
   _dest(){var p=this._d.player,ro=this._ro(),E=pwEsc,v=p.highlights.slice(0,3).map(id=>this._it(id)).filter(Boolean);
-    var c=v.map(it=>'<pw-card glow="false" interactive class="pwpf-dest" data-item="'+it.id+'" data-open="1" aria-label="'+E(it.name)+': ver descrição"><span class="pwpf-dest-vis">'+this._vis(it,'dest')+'</span><span class="pwpf-dest-name">'+(it.type==='title'?'Título':E(it.name))+'</span>'+this._rtxt(it)+'<i class="pwpf-rbar pwpf-r-'+this._rk(it)+'" aria-hidden="true"></i></pw-card>');
+    var c=v.map(it=>'<pw-card glow="false" interactive class="pwpf-dest" data-item="'+it.id+'" data-open="1" aria-label="'+E(it.name)+': ver descrição"><span class="pwpf-dest-vis">'+this._vis(it,'dest')+'</span><span class="pwpf-dest-name">'+(it.type==='title'?'Título':E(it.name))+'</span>'+this._rtxt(it)+this._rbar(it)+'</pw-card>');
     while(c.length<3)c.push('<div class="pwpf-dest-empty">'+PWPF_IC('star')+'<span>'+(ro?'Vazio':'Escolha na Vitrine')+'</span></div>');return '<div class="pwpf-dests">'+c.join('')+'</div>'}
-  _csz(){var b=this.querySelector('.pwpf-body'),h=b&&b.clientHeight||660;h=Math.max(360,Math.min(640,(h-8)*.88));return [Math.round(h*.565),Math.round(h)]}
+  _csz(){var b=this.querySelector('.pwpf-body'),h=b&&b.clientHeight||660;h=Math.max(380,Math.min(720,h-8));return [Math.round(h*.46),Math.round(h)]}
   _catId(type){var c=this._d.categories.find(c=>c.type===type);return c?c.id:''}
   /* aba Perfil: card do personagem | nível, dados, coleção e destaques | títulos e medalhas */
   _perfil(){var d=this._d,p=d.player,E=pwEsc,eq=p.equip,ro=this._ro();
     var acts=ro?(d.actions||[['friend','Adicionar amigo','user-plus'],['whisper','Sussurrar','chat'],['trade','Propor troca','swap'],['duel','Desafiar','sword'],['guild','Convidar p/ guilda','people']]):[];
     var rows=[['crown','VIP',p.vip],['home','Casa',p.house],['clock','Treinador desde',p.since]].filter(r=>r[2]!=null&&r[2]!=='');
     var col=(p.stats||[]).map(s=>'<div class="pwpf-colst"'+(s.go?' data-go="'+E(s.go)+'" role="button" tabindex="0" data-tip="Ver na Vitrine"':'')+'>'+PWPF_IC(s.icon||'star')+'<span><b>'+E(s.value)+'</b><small>'+E(s.label)+'</small></span></div>').join('');
-    var tc=this._catId('title'),ts=(p.owned[tc]||[]).map(id=>this._it(id)).filter(Boolean).sort((a,b)=>(b.id===eq.title)-(a.id===eq.title)||PWPF_RORD[this._rk(a)]-PWPF_RORD[this._rk(b)]);
+    var tc=this._catId('title')||'titles',ts=(p.owned[tc]||[]).map(id=>this._it(id)).filter(Boolean).sort((a,b)=>(b.id===eq.title)-(a.id===eq.title)||PWPF_RORD[this._rk(a)]-PWPF_RORD[this._rk(b)]);
     var tl=ts.map(it=>{var on=it.id===eq.title;return '<div class="pwpf-trow'+(on?' is-on':'')+'" data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+E(it.name)+': ver descrição"><i class="pwpf-dot pwpf-r-'+this._rk(it)+'"></i><span class="pwpf-trow-n">'+E(it.name)+'</span><span class="pwpf-trow-r">'+(on?'Em uso':PWPF_RAR[this._rk(it)][0])+'</span></div>'}).join('');
     var md=(p.medals||[]).map(m=>'<span class="pwpf-medal'+(m.got?' is-got':'')+'" role="img" aria-label="'+E(m.name)+(m.got?'':' (bloqueada)')+'" data-tip="'+E(m.name)+'">'+PWPF_IC(m.icon||'star')+'</span>').join('');
     return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,...this._csz())+'</div></section>'+
@@ -8893,21 +8974,45 @@ class PWWidgetProfile extends HTMLElement{
       '<section class="pwpf-c3">'+this._sec('Títulos','<small>'+ts.length+'</small>')+'<div class="pwpf-tlist pw-scroll">'+(tl||'<span class="pwpf-note">Nenhum título ainda.</span>')+'</div>'+
       (md?this._sec('Medalhas','<pw-badge size="sm" appearance="outline">próxima etapa</pw-badge>')+'<div class="pwpf-medals">'+md+'</div>':'')+'</section>'}
   /* ---------- Vitrine ---------- */
+  _usable(it){return !!it&&['frame','title','background','character'].includes(it.type)}
+  _inUse(it){return !!it&&this._d.player.equip[it.type]===it.id}
+  _emuso(it){return this._inUse(it)?'<pw-badge size="sm" tone="neutral" class="pwpf-emuso">Em uso</pw-badge>':''}
   _vitrine(){var d=this._d,p=d.player,E=pwEsc,ro=this._ro(),cats=d.categories.filter(c=>(p.owned[c.id]||[]).length);if(!this._cat||!cats.some(c=>c.id===this._cat))this._cat=(cats[0]||{}).id;
-    var cat=cats.find(c=>c.id===this._cat)||{},ids=p.owned[this._cat]||[];if(!this._sel||ids.indexOf(this._sel)<0)this._sel=ids[0]||'';
+    var cat=cats.find(c=>c.id===this._cat)||{},ids=p.owned[this._cat]||[],its=ids.map(id=>this._it(id)).filter(Boolean),ty=cat.type;if(!this._sel||ids.indexOf(this._sel)<0)this._sel=(ty&&this._usable({type:ty})&&ids.indexOf(p.equip[ty])>=0)?p.equip[ty]:ids[0]||'';
     var tabs='<pw-tabs class="pwpf-cats" aria-label="Coleções">'+cats.map(c=>'<pw-tab icon="'+(c.icon||'star')+'" data-c="'+c.id+'"'+(c.id===this._cat?' selected':'')+'>'+E(c.short||c.name)+'<span class="pwpf-tcount">'+(p.owned[c.id]||[]).length+'</span></pw-tab>').join('')+'</pw-tabs>';
-    var grid=ids.map(id=>this._it(id)).filter(Boolean).map(it=>{var dst=p.highlights.includes(it.id);
-      return '<pw-card glow="false" interactive class="pwpf-piece pwpf-piece-'+it.type+(dst?' is-dest':'')+'" data-item="'+it.id+'"'+(it.id===this._sel?' selected':'')+' aria-label="'+E(it.name)+'">'+(dst?'<span class="pwpf-star" data-tip="Em destaque no perfil">'+PWPF_IC('star')+'</span>':'')+
-        '<span class="pwpf-piece-vis">'+this._vis(it,'grid')+'</span>'+(it.type==='title'?'':'<span class="pwpf-piece-name">'+E(it.short||it.name)+'</span>')+'<i class="pwpf-rbar pwpf-r-'+this._rk(it)+'" aria-hidden="true"></i></pw-card>'}).join('');
+    var star=it=>p.highlights.includes(it.id)?'<span class="pwpf-star" data-tip="Em destaque no perfil">'+PWPF_IC('star')+'</span>':'',sel=it=>it.id===this._sel?' selected':'',list;
+    if(ty==='title')list='<div class="pwpf-tl2">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-trow2" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'">'+this._titleTxt(it)+'<span class="pwpf-trow2-r">'+(this._inUse(it)?'<span class="pwpf-on">'+PWPF_IC('check')+'Em uso</span>':'')+star(it)+this._rtxt(it)+'</span></pw-card>').join('')+'</div>'+this._sizesTitle();
+    else if(ty==='character')list='<div class="pwpf-grid pwpf-grid-port">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-port" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'"><img class="pwpf-port-img" src="'+E(it.portrait||it.src)+'" alt="">'+this._emuso(it)+'<span class="pwpf-port-name">'+E(it.short||it.name)+'</span></pw-card>').join('')+'</div>';
+    else list='<div class="pwpf-grid'+(ty==='frame'?' pwpf-grid-fr':'')+'">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-piece pwpf-piece-'+it.type+'" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'">'+this._emuso(it)+star(it)+
+        '<span class="pwpf-piece-vis">'+this._vis(it,'grid')+'</span><span class="pwpf-piece-name">'+E(it.short||it.name)+'</span>'+(it.type==='shiny'?'':this._rtxt(it))+this._rbar(it)+'</pw-card>').join('')+'</div>'+(ty==='frame'?this._sizesFrame(this._it(this._sel)):'');
     var it=this._it(this._sel),o=it&&it.origin||'',cap=/^Capturado em /.test(o);
-    var det=it?'<pw-card glow="false" class="pwpf-det"><div class="pwpf-det-vis">'+this._vis(it,'det')+'</div><div class="pwpf-det-h"><h3>'+E(it.name)+'</h3>'+this._rtxt(it)+this._novo(it)+'</div>'+
-      (o?'<div class="pwpf-rows"><div class="pwpf-row"><span class="pwpf-row-l">'+PWPF_IC(cap?'clock':'map-pin')+(cap?'Capturado em':'Origem')+'</span><b>'+E(cap?o.replace(/^Capturado em /,''):o)+'</b></div></div>':'')+
-      '<p>'+E(it.desc||'')+'</p><div class="pwpf-det-act">'+this._hlBtn(it)+'</div></pw-card>':'';
-    return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(p.equip,...this._csz())+'</div></section>'+
+    var det=it?'<pw-card glow="false" class="pwpf-det"><div class="pwpf-det-vis pwpf-det-'+it.type+'">'+this._vis(it,'det')+'</div><div class="pwpf-det-h"><h3>'+E(it.name)+'</h3>'+this._rtxt(it)+this._novo(it)+'</div>'+
+      (cap?'<div class="pwpf-rows"><div class="pwpf-row"><span class="pwpf-row-l">'+PWPF_IC('clock')+'Capturado em</span><b>'+E(o.replace(/^Capturado em /,''))+'</b></div></div>':o?'<div class="pwpf-orig2"><small>Origem</small><b>'+E(o)+'</b></div>':'')+
+      '<p>'+E(it.desc||'')+'</p><div class="pwpf-det-act">'+this._acts(it)+'</div></pw-card>':'';
+    var pv=!ro&&this._usable(it)&&!this._inUse(it),eq=pv?Object.assign({},p.equip,{[it.type]:it.id}):p.equip;
+    return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,...this._csz(),{preview:pv})+'</div></section>'+
       '<section class="pwpf-mid"><div class="pwpf-vhead">'+tabs+'<span class="pwpf-vnote">'+PWPF_IC('star')+(ro?'em destaque no perfil de '+E(p.name):'em destaque no perfil · '+p.highlights.length+' de 3')+'</span></div>'+
-      '<div class="pwpf-grid pw-scroll" aria-label="'+E(cat.name||'')+'">'+grid+'</div></section>'+det}
-  _hlBtn(it){if(this._ro())return '<span class="pwpf-note">Só o dono escolhe os destaques.</span>';var on=this._d.player.highlights.includes(it.id);
-    return '<pw-button size="md" fx="none" particles="0" block icon="star" '+(on?'variant="secondary" appearance="outline"':'variant="primary"')+' data-hl="'+it.id+'">'+(on?'Tirar dos destaques':'Destacar no perfil')+'</pw-button>'}
+      '<div class="pwpf-vlist pw-scroll" aria-label="'+E(cat.name||'')+'">'+list+'</div></section>'+det}
+  _rbar(it){return it&&it.rarity?'<i class="pwpf-rbar pwpf-r-'+this._rk(it)+'" aria-hidden="true"></i>':''}
+  _who(sz){var p=this._d.player,E=pwEsc;return '<span class="pwpf-who2"><b>'+E(p.name)+'</b>'+(sz?'<small>Nível '+E(p.level)+(p.guild?' · '+E(p.guild.name):'')+'</small>':'')+'</span>'}
+  /* a mesma moldura em outros tamanhos: retrato quadrado, miniatura e lista */
+  _sizesFrame(fr){if(!fr)return '';return this._sec('A mesma moldura em outros tamanhos','<small>os cantos não mudam · as laterais esticam</small>')+
+    '<div class="pwpf-sizes"><pw-card glow="false" class="pwpf-size"><span class="pwpf-size-v">'+this._fthumb(fr,150,150,1)+'</span><span class="pwpf-size-n">Retrato quadrado</span></pw-card>'+
+    '<pw-card glow="false" class="pwpf-size"><span class="pwpf-size-v">'+this._fthumb(fr,56,56,1)+this._fthumb(fr,36,36,1)+'</span><span class="pwpf-size-n">Miniatura</span></pw-card>'+
+    '<pw-card glow="false" class="pwpf-size"><span class="pwpf-size-v">'+this._fthumb(fr,48,48,1)+this._who(1)+'</span><span class="pwpf-size-n">Em uma lista</span></pw-card></div>'}
+  /* um formato só, em três tamanhos */
+  _sizesTitle(){var t=this._it(this._sel);if(!t)return '';var fr=this._it(this._d.player.equip.frame);
+    return this._sec('Um formato só, em três tamanhos','<small>a largura acompanha o nome · a cor é a raridade</small>')+'<div class="pwpf-tsizes">'+
+      '<div class="pwpf-tsz"><span><b>Normal</b><small>cartão do perfil</small></span>'+this._titleTxt(t)+'</div>'+
+      '<div class="pwpf-tsz"><span><b>Pequena</b><small>listas e chat</small></span><span class="pwpf-tsz-v">'+this._fthumb(fr,32,32,1)+this._who()+this._titleTxt(t,'sm')+'</span></div>'+
+      '<div class="pwpf-tsz"><span><b>Duas linhas</b><small>espaço estreito, como os destaques</small></span>'+this._titleTxt(t,'2l')+'</div></div>'}
+  _acts(it){if(this._ro())return '<span class="pwpf-note">Só o dono escolhe o que usa e destaca.</span>';var b=[];
+    if(it.type==='shiny'||it.type==='title')b.push(this._hlBtn(it,it.type==='title'));
+    if(this._usable(it))b.push(this._inUse(it)?'<pw-button size="md" fx="none" particles="0" block icon="check" variant="secondary" appearance="outline" disabled>Em uso</pw-button>':'<pw-button size="md" fx="none" particles="0" block variant="primary" data-use="'+it.id+'">Usar no perfil</pw-button>');
+    return b.join('')}
+  _use(id){var it=this._it(id),p=this._d.player;if(!it||!this._usable(it))return;p.equip[it.type]=id;this.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{equip:Object.assign({},p.equip),theme:p.theme||''}}));this._body()}
+  _hlBtn(it,sec){if(this._ro())return '<span class="pwpf-note">Só o dono escolhe os destaques.</span>';var on=this._d.player.highlights.includes(it.id);
+    return '<pw-button size="md" fx="none" particles="0" block icon="star" '+(on||sec?'variant="secondary" appearance="outline"':'variant="primary"')+' data-hl="'+it.id+'">'+(on?'Tirar do destaque':'Destacar no perfil')+'</pw-button>'}
   _toggleHl(id){var p=this._d.player,i=p.highlights.indexOf(id),out=null;if(i>=0)p.highlights.splice(i,1);else{if(p.highlights.length>=3)out=p.highlights.pop();p.highlights.push(id)}
     if(out){var m=this._it(out).name+' saiu dos destaques para entrar '+this._it(id).name+'.',ev=new CustomEvent('notify',{bubbles:true,cancelable:true,detail:{title:'Destaques do perfil',message:m,tone:'info'}});
       /* quem hospeda pode mostrar o aviso no próprio widget de notificações (preventDefault); senão vira um pw-toast */
@@ -8931,13 +9036,13 @@ class PWWidgetProfile extends HTMLElement{
     b.querySelectorAll('.pwpf-parts pw-list-item').forEach(x=>x.toggleAttribute('selected',x.getAttribute('value')===this._part));
     var pv=b.querySelector('.pwpf-prev');pv.className='pwpf-prev pwpf-prev-'+this._part;
     pv.innerHTML=this._part==='theme'?'<div class="pwpf-themeprev"'+(cur==='preto'?' data-pw-palette="preto"':cur?' data-pw-theme="'+E(cur)+'"':'')+'>'+this._banner(p.equip,560,124)+'<div class="pwpf-themeprev-row"><pw-button variant="primary" size="md" fx="none" particles="0">Botão</pw-button><pw-tabs><pw-tab selected>Aba</pw-tab><pw-tab>Outra</pw-tab></pw-tabs><pw-badge tone="brand">Lendário</pw-badge></div></div>':
-      ['banner','ring','ball'].includes(this._part)?this._banner(p.equip,640,140,true):this._card(p.equip,320,556);
+      ['banner','ring','ball'].includes(this._part)?this._banner(p.equip,640,140,true):this._card(p.equip,262,558);
     b.querySelector('.pwpf-legend').innerHTML=sel?'<strong>'+E(sel.it?sel.it.name:sel.name)+'</strong>'+(sel.it?this._rar(sel.it)+this._novo(sel.it):'')+(sel.it&&sel.it.origin?'<span>'+E(sel.it.origin)+'</span>':''):'<span>Nenhum conjunto completo equipado</span>';
     b.querySelector('.pwpf-opts-t').textContent=part[1];b.querySelector('.pwpf-opts-n').textContent=ops.length+' '+(ops.length===1?'opção':'opções');
     var GR={pkreal:'Pokémon · Realismo',pkds:'Pokémon · Desenho'},GO={pkreal:0,pkds:1},ordered=this._part==='frame'?ops.slice().sort((a,c)=>(GO[a.group]??2)-(GO[c.group]??2)||a.i-c.i):ops;
     var grid=b.querySelector('.pwpf-optgrid');grid.className='pwpf-optgrid pw-scroll pwpf-opt-'+this._part;
     grid.innerHTML=ordered.map(o=>{var lab=this._part==='frame'?(GR[o.group]||'Molduras do card'):'',sep=lab&&lab!==g?(g=lab,'<div class="pwpf-optsep">'+lab+'</div>'):'';
-      var vis=this._part==='theme'?'<span class="pwpf-swatch"'+(o.id==='preto'?' data-pw-palette="preto"':o.id?' data-pw-theme="'+E(o.id)+'"':'')+'><i></i></span>':this._part==='set'?this._vis(o.it,'grid'):this._vis(o.it,'grid');
+      var vis=this._part==='theme'?'<span class="pwpf-swatch"'+(o.id==='preto'?' data-pw-palette="preto"':o.id?' data-pw-theme="'+E(o.id)+'"':'')+'><i></i></span>':this._vis(o.it,o.it&&['frame','background'].includes(o.it.type)?'prev':'grid');
       return sep+'<pw-card glow="false" interactive class="pwpf-opt" data-op="'+E(o.id)+'"'+(o.id===cur?' selected':'')+' data-tip="'+E(o.it?o.it.name:o.name)+'" aria-label="'+E(o.name)+'"><span class="pwpf-opt-vis">'+vis+'</span><span class="pwpf-opt-name">'+E(o.name)+'</span>'+(o.it&&o.it.new?'<span class="pwpf-opt-new">Novo</span>':'')+'</pw-card>'}).join('');
     b.querySelectorAll('[data-step]').forEach(x=>x.toggleAttribute('disabled',ops.length<2));
     requestAnimationFrame(()=>{var m=grid.querySelector('[selected]');if(m&&(m.offsetTop<grid.scrollTop||m.offsetTop+m.offsetHeight>grid.scrollTop+grid.clientHeight))grid.scrollTo({top:m.offsetTop-(grid.clientHeight-m.offsetHeight)/2,behavior:'smooth'})})}
@@ -8949,6 +9054,7 @@ class PWWidgetProfile extends HTMLElement{
     var go=t.closest('[data-go]');if(go){this._cat=go.dataset.go;this._tab='vitrine';this._sel='';this._render();return}
     var c=t.closest('[data-cat]');if(c){this._cat=c.dataset.cat;this._body();return}
     var v=t.closest('[data-view]');if(v){this._view=v.dataset.view;this._body();return}
+    var u=t.closest('[data-use]');if(u){this._use(u.dataset.use);return}
     var h=t.closest('[data-hl]');if(h){this._toggleHl(h.dataset.hl);return}
     var s=t.closest('[data-step]');if(s){this._step(+s.dataset.step);return}
     var op=t.closest('[data-op]');if(op){this._pick(op.dataset.op);return}

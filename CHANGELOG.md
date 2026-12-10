@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.152.0
+- `pw-widget-profile`: moldura do card agora é código, não imagem. Linha fina + 4 cantos de tamanho fixo; só as laterais esticam, então a mesma moldura serve no card alto, no retrato quadrado e na miniatura. O enfeite sobe com a raridade: Comum = linha, Raro = + cantos, Épico = + linha dupla, Lendário = + losango em cima e embaixo. Abaixo de 140px simplifica para linha e cantos. Arte opcional por moldura: `frame.corner` (canto, espelhado nos 4) e `frame.mid` (enfeite do meio).
+- Título é uma etiqueta única (altura fixa, largura do nome, cor da raridade) em 3 tamanhos: normal (card), pequena (listas e chat) e duas linhas (espaço estreito, como os destaques).
+- Vitrine por tipo de peça: Títulos em lista (com "Em uso", estrela de destaque e raridade) e o bloco "Um formato só, em três tamanhos"; Molduras em miniaturas na proporção do card e o bloco "A mesma moldura em outros tamanhos" (retrato quadrado, miniatura, lista); Fundos em degradê (`items[].grad`); Personagens em grade de retratos, sem raridade.
+- O card da esquerda vira prévia do item clicado (selo "Prévia"); selo "Em uso" no equipado; botão "Usar no perfil" (moldura, título, fundo, personagem) e "Destacar no perfil" nos shinies e títulos.
+
 ## 0.151.0
 - `pw-widget-profile`: novo layout. **Perfil** em três colunas: card do personagem (guilda no topo, nome e título embaixo) | nível em destaque com rank, VIP, Casa e Treinador desde, números da Coleção (clicáveis para a Vitrine) e 3 destaques altos com barra da raridade | lista de Títulos (o equipado marcado "Em uso") e Medalhas. **Vitrine**: card à esquerda, `pw-tabs` das coleções com contagem, grade de 4 colunas com barra da raridade e estrela nos destaques, painel de detalhe com "Capturado em"/Origem e o botão Destacar.
 - Títulos viram pílula com contorno na cor da raridade (Lendário laranja, Épico roxo, Raro azul, Comum cinza), no card, na Vitrine e nos destaques.
