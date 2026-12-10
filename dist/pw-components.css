@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.183.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.184.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4220,6 +4220,31 @@ pw-widget-profile .pwpf-perfil .pwpf-stage2.is-img{flex:none;height:auto;contain
 pw-widget-profile .pwpf-perfil .pwpf-scenebox{width:100%!important;height:auto;scale:1;translate:2% 0}
 pw-widget-profile .pwpf-body.pwpf-perfil{grid-template-columns:auto 360px 540px}
 pw-widget-profile .pwpf-pright{gap:var(--pw-space-12)}
+/* v23: títulos em destaque, coleção sobre a cena, nome do jogador na cena, filtro de shinies e busca de jogadores */
+pw-widget-profile .pwpf-tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pw-space-2);margin-bottom:var(--pw-space-3)}
+pw-widget-profile pw-card.pwpf-tcard{width:auto;height:auto;min-height:96px}
+pw-widget-profile pw-card.pwpf-tcard>.pwc-content{position:relative;align-items:center;justify-content:center;gap:var(--pw-space-1-5,6px);padding:var(--pw-space-3) var(--pw-space-2) var(--pw-space-4);text-align:center}
+pw-widget-profile pw-card.pwpf-tcard .pwpf-pill-2l{max-width:100%;font-size:10px;padding:var(--pw-space-1-5,6px) var(--pw-space-2)}
+pw-widget-profile pw-card.pwpf-tcard .pwpf-rtxt{font-size:11px}
+pw-widget-profile .pwpf-tcard-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--pw-space-1);min-height:96px;border:1px solid var(--pw-border-subtle);border-radius:var(--pw-radius-md);background:var(--pw-surface-raised);color:var(--pw-text-muted);font:var(--pw-text-label-md);text-align:center}
+pw-widget-profile .pwpf-tcard-empty[data-go]{cursor:pointer}
+pw-widget-profile .pwpf-tcard-empty[data-go]:hover{color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-tcard-empty :is(pw-icon,.pwpf-ic){width:20px;height:20px}
+pw-widget-profile .pwpf-pcoll{max-width:none;align-self:stretch}
+pw-widget-profile .pwpf-pright{gap:var(--pw-space-8)}
+pw-widget-profile .pwpf-scenebox .pwpf-actor-tag{gap:1px}
+pw-widget-profile .pwpf-scenebox .pwpf-actor-tag b{font:700 13px/1.15 var(--pw-font-body);color:var(--pw-status-success)}
+pw-widget-profile .pwpf-scenebox .pwpf-actor-tag i{width:30px;height:4px;margin-top:2px}
+pw-widget-profile .pwpf-pkf{display:flex;gap:var(--pw-space-1);margin-top:calc(-1 * var(--pw-space-2))}
+pw-widget-profile .pwpf-vhead{flex-direction:column;align-items:flex-start;gap:var(--pw-space-3)}
+pw-widget-profile .pwpf-act{align-items:center}
+pw-widget-profile .pwpf-search{width:240px}
+/* v24: pedestais */
+pw-widget-profile .pwpf-v-ped{display:block;object-fit:contain;image-rendering:pixelated;width:120px;height:118px}
+pw-widget-profile .pwpf-v-ped-det{width:100%;height:280px}
+pw-widget-profile .pwpf-v-ped-prev{width:48px;height:48px}
+pw-widget-profile .pwpf-v-ped-dest{width:110px;height:108px}
+pw-widget-profile .pwpf-pz-ped{width:min(520px,100%);height:auto;image-rendering:pixelated;filter:drop-shadow(0 20px 26px color-mix(in srgb,var(--pw-black) 60%,transparent))}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

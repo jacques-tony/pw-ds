@@ -27,6 +27,13 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.184.0
+
+- `pw-widget-profile`: seção **Títulos em destaque** no Perfil (3 cards, lista própria `player.hlTitles`, separada dos Pokémon em `highlights`); Coleção movida para cima da cena; a cena mostra só os Pokémon e o nome do jogador sobre o personagem.
+- Vitrine: Shinies virou filtro (Todos / Normais / Shinies) dentro de Pokémon.
+- Busca de jogadores no header (`pw-search`), com evento cancelável `playersearch`, `viewPlayer(player)` e botão "Meu perfil" para voltar.
+- Pedestais: novo tipo de item `pedestal` ({image,w,h,spots}) equipável em `equip.pedestal`, com categoria na Vitrine e seção "Pedestal" no Personalizar; o pedestal equipado vira a cena do Perfil.
+
 ## 0.183.0
 - `pw-widget-profile` (Perfil): rearquitetado no enquadramento da referência — bloco centralizado na tela com três colunas: card do personagem; nível grande com Rank, Status, VIP, Casa e Treinador desde, depois Coleção (4 ícones em linha) e Medalhas (5 quadros); à direita Guilda e Título lado a lado e a cena com os Pokémon embaixo. Títulos de seção centralizados entre linhas, tudo mais compacto.
 
