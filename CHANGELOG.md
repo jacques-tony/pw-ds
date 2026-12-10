@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.162.0
+- `pw-widget-profile`: trocar de moldura não move nada no card. Nome, título, selo "Prévia", guilda e personagem têm posição fixa (só dependem da largura do card); a moldura desenhada recorta o fundo com `clip-path` em vez de mudar o tamanho dele. Sai o `img9.pad`.
+- Sem piscada: ao trocar o item selecionado, o card é atualizado no lugar e só o que mudou é substituído (as imagens iguais não recarregam).
+
 ## 0.161.0
 - `pw-widget-profile` (moldura desenhada): o card mantém sempre o mesmo tamanho e proporção, com qualquer moldura. A arte inteira, pokébola incluída, fica dentro do card; a linha da moldura desce o quanto o enfeite precisa (`img9.outset`) e o conteúdo do card acompanha. Sai o encolhimento do card da 0.160.0.
 

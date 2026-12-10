@@ -8951,7 +8951,7 @@ class PWWidgetProfile extends HTMLElement{
      Comum = linha · Raro = + cantos · Épico = + linha dupla · Lendário = + losango em cima e embaixo. Pequena (< 140px) vira linha + cantos.
      Arte opcional: frame.corner (canto de cima à esquerda, espelhado nos outros 3) e frame.mid (enfeite do meio); as laterais seguem como linha. */
   /* moldura desenhada (frame.img9): a arte é fatiada em 9 partes. Cantos e enfeites de cima/baixo ficam na escala da largura; só as laterais esticam na altura.
-     img9 = {src, w: largura da arte, slice:[topo,dir,base,esq], outset:[topo,dir,base,esq] (quanto da arte fica fora da linha da moldura, ex.: pokébola; a arte inteira fica dentro do card e a linha desce), radius: canto externo, pad:[topo,lado] onde o conteúdo do card começa, inset: quanto o fundo do card entra para dentro da arte} — tudo em px da arte. */
+     img9 = {src, w: largura da arte, slice:[topo,dir,base,esq], outset:[topo,dir,base,esq] (quanto da arte fica fora da linha da moldura, ex.: pokébola; a arte inteira fica dentro do card e a linha desce), radius: canto externo, inset: quanto o fundo do card entra para dentro da arte} — tudo em px da arte. */
   _frame9(fr,w){var g=fr.img9,k=w/g.w,sl=g.slice,o=g.outset||[0,0,0,0],px=v=>(v*k).toFixed(2)+'px',bw=sl.map(px).join(' ');
     return '<span class="pwpf-fr pwpf-fr-art9" aria-hidden="true" style="border-width:'+bw+';border-image-source:url(\''+pwEsc(g.src)+'\');border-image-slice:'+sl.join(' ')+';border-image-width:'+bw+'"></span>'}
   /* o conteúdo do card fica um pouco para dentro da arte (inset) e com o mesmo canto, para nada aparecer por fora do desenho */
@@ -8964,11 +8964,14 @@ class PWWidgetProfile extends HTMLElement{
   _faceImg(ch,w,h,z,yc,cls){var f=ch.face,pw=ch.pw||[248,336],s=z*w/f[2];return '<img class="'+cls+'" src="'+pwEsc(ch.portrait||ch.src||'')+'" alt="'+pwEsc(ch.name||'')+'" style="width:'+(pw[0]*s).toFixed(1)+'px;height:'+(pw[1]*s).toFixed(1)+'px;left:'+(w/2-f[0]*s).toFixed(1)+'px;top:'+(yc*h-f[1]*s).toFixed(1)+'px">'}
   /* o mesmo em porcentagem, para cards de largura fluida (asp = largura/altura do card) */
   _facePct(ch,z,yc,asp){var f=ch.face,pw=ch.pw||[248,336],k=z/f[2];return '<img class="pwpf-port-img" src="'+pwEsc(ch.portrait||ch.src||'')+'" alt="" style="width:'+(pw[0]*k*100).toFixed(2)+'%;left:'+((.5-f[0]*k)*100).toFixed(2)+'%;margin-top:'+((yc/asp-f[1]*k)*100).toFixed(2)+'%">'}
+  _frClip(fr,w){if(!fr||!fr.img9)return '';var g=fr.img9,k=w/g.w,o=g.outset||[0,0,0,0],i=g.inset||0,r=Math.max(0,(g.radius||0)-i)*k;
+    return 'clip-path:inset('+[0,1,2,3].map(n=>((o[n]+i)*k).toFixed(1)+'px').join(' ')+' round '+r.toFixed(1)+'px);'}
   _bgSt(bg){return bg&&bg.grad?' style="background:'+pwEsc(bg.grad)+'"':''}
   _card(eq,w,h,o){o=o||{};var E=pwEsc,p=this._d.player,ch=this._it(eq.character)||{},bg=this._it(eq.background)||{},fr=this._it(eq.frame),t=this._it(eq.title),mt=0;
     var fit=ch.fit||{width:270,height:366,left:0,top:0},k=Math.max(w/278,h*.72/366),fl=(w-278*k)/2;
-    var pd=fr&&fr.img9&&fr.img9.pad,k9=pd?w/fr.img9.w:0,top=o.name===false?'':'<div class="pwpf-card-top"'+(pd?' style="top:'+((pd[0]+((fr.img9.outset||[0])[0]||0))*k9).toFixed(1)+'px;left:'+(pd[1]*k9).toFixed(1)+'px;right:'+(pd[1]*k9).toFixed(1)+'px"':'')+'>'+(p.guild?(p.guild.emblem?'<img src="'+E(p.guild.emblem)+'" alt="">':PWPF_IC('ball'))+'<b>'+E(p.guild.name)+'</b>'+(p.guild.role?'<span>'+E(p.guild.role)+'</span>':''):'')+(o.preview?'<pw-badge size="sm" tone="neutral" class="pwpf-prevtag">Prévia</pw-badge>':'')+'</div>';
-    return '<div class="pwpf-cardbox'+(o.preview?' is-prev':'')+'" style="width:'+w+'px;height:'+h+'px'+(mt?';margin-top:'+mt+'px':'')+'"><div class="pwpf-card-in"'+(this._bgSt(bg)||' style=""').replace('style="','style="'+this._frRad(fr,w))+'>'+(bg.src?'<img class="pwpf-card-bg" src="'+E(bg.src)+'" alt="">':'')+
+    /* posição fixa (só depende da largura do card): trocar de moldura não move nada */
+    var top=o.name===false?'':'<div class="pwpf-card-top" style="top:'+Math.round(w*.25)+'px;left:'+Math.round(w*.09)+'px;right:'+Math.round(w*.09)+'px">'+(p.guild?(p.guild.emblem?'<img src="'+E(p.guild.emblem)+'" alt="">':PWPF_IC('ball'))+'<b>'+E(p.guild.name)+'</b>'+(p.guild.role?'<span>'+E(p.guild.role)+'</span>':''):'')+(o.preview?'<pw-badge size="sm" tone="neutral" class="pwpf-prevtag">Prévia</pw-badge>':'')+'</div>';
+    return '<div class="pwpf-cardbox'+(o.preview?' is-prev':'')+'" style="width:'+w+'px;height:'+h+'px'+(mt?';margin-top:'+mt+'px':'')+'"><div class="pwpf-card-in"'+(this._bgSt(bg)||' style=""').replace('style="','style="'+this._frClip(fr,w))+'>'+(bg.src?'<img class="pwpf-card-bg" src="'+E(bg.src)+'" alt="">':'')+
       (ch.face?this._faceImg(ch,w,h,.56,.40,'pwpf-card-face'):'<div class="pwpf-fig" style="--k:'+k.toFixed(4)+';left:'+fl.toFixed(1)+'px"><img src="'+E(ch.portrait||ch.src||'')+'" alt="'+E(ch.name||'')+'" style="width:'+fit.width+'px;height:'+fit.height+'px;left:'+fit.left+'px;top:'+fit.top+'px"></div>')+top+
       (o.name===false&&(o.title===false||!t)?'':'<div class="pwpf-card-foot">'+(o.name===false?'':'<strong style="font-size:'+Math.round(w*.095)+'px">'+E(p.name)+'</strong>')+(o.title===false||!t?'':this._titleTxt(t))+'</div>')+
       '</div>'+this._frame(fr,w)+'</div>'}
@@ -9001,7 +9004,13 @@ class PWWidgetProfile extends HTMLElement{
       foot.innerHTML='<span><pw-kbd>Esc</pw-kbd>Voltar</span>'+(ro?'':'<span>'+PWPF_IC('star')+'Até 3 destaques no perfil</span>')}
     this._body()}
   _theme(t){var r=this.querySelector('.pwpf-shell');if(!r)return;r.removeAttribute('data-pw-theme');r.removeAttribute('data-pw-palette');if(t==='preto')r.setAttribute('data-pw-palette','preto');else if(t)r.setAttribute('data-pw-theme',t)}
-  _body(){var b=this.querySelector('.pwpf-body');b.className='pwpf-body pwpf-'+(this._mode?'pz':this._tab);b.innerHTML=this._mode?this._pzHtml():this._tab==='vitrine'?this._vitrine():this._perfil();if(this._mode)this._pz()}
+  _body(){var b=this.querySelector('.pwpf-body'),cls='pwpf-body pwpf-'+(this._mode?'pz':this._tab),html=this._mode?this._pzHtml():this._tab==='vitrine'?this._vitrine():this._perfil(),old=!this._mode&&b.className===cls&&b.querySelector('.pwpf-c1 .pwpf-cardbox');
+    if(old){var t=document.createElement('div');t.innerHTML=html;var nb=t.querySelector('.pwpf-c1 .pwpf-cardbox');if(nb){this._morph(old,nb);nb.replaceWith(old);b.replaceChildren(...t.childNodes);return}}
+    b.className=cls;b.innerHTML=html;if(this._mode)this._pz()}
+  /* atualiza o card no lugar: só troca o que mudou (imagens iguais não recarregam, nada pisca) */
+  _morph(o,n){if(o.isEqualNode(n))return;if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName||o.nodeType!==1||/^PW-/.test(o.nodeName)){o.replaceWith(n);return}
+    [...o.attributes].forEach(a=>{if(!n.hasAttribute(a.name))o.removeAttribute(a.name)});[...n.attributes].forEach(a=>{if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value)});
+    var oc=[...o.childNodes],nc=[...n.childNodes];nc.forEach((c,i)=>{var x=oc[i];if(!x)o.appendChild(c);else if(x.nodeType===3&&c.nodeType===3){if(x.nodeValue!==c.nodeValue)x.nodeValue=c.nodeValue}else this._morph(x,c)});oc.slice(nc.length).forEach(x=>x.remove())}
   _sec(t,extra){return '<h3 class="pwpf-sec"><span>'+t+'</span>'+(extra||'')+'</h3>'}
   _dest(){var p=this._d.player,ro=this._ro(),E=pwEsc,v=p.highlights.slice(0,3).map(id=>this._it(id)).filter(Boolean);
     var c=v.map(it=>'<pw-card glow="false" interactive class="pwpf-dest" data-item="'+it.id+'" data-open="1" aria-label="'+E(it.name)+': ver descrição"><span class="pwpf-dest-vis">'+this._vis(it,'dest')+'</span><span class="pwpf-dest-name">'+(it.type==='title'?'Título':E(it.name))+'</span>'+this._rtxt(it)+this._rbar(it)+'</pw-card>');
