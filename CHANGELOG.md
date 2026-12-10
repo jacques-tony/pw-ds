@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.183.0
+- `pw-widget-profile` (Perfil): rearquitetado no enquadramento da referência — bloco centralizado na tela com três colunas: card do personagem; nível grande com Rank, Status, VIP, Casa e Treinador desde, depois Coleção (4 ícones em linha) e Medalhas (5 quadros); à direita Guilda e Título lado a lado e a cena com os Pokémon embaixo. Títulos de seção centralizados entre linhas, tudo mais compacto.
+
 ## 0.182.0
 - `pw-widget-profile` (Perfil): Coleção sai da coluna do meio e vai para cima da cena; a cena ficou menor (86%) e sem distorção (a proporção da imagem é mantida). Ordem: card | Treinador e Informações | Coleção com a cena embaixo.
 
