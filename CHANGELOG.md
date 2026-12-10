@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.178.0
+- `pw-widget-profile` (Perfil): cena pode ser uma imagem (`scene.image`, ilha já recortada com transparência) no lugar do vídeo. `scene.spots` diz onde ficam o treinador (`trainer`) e os 3 Pokémon (`mons`), em % da imagem; o tamanho deles acompanha a escala da imagem. As nuvens continuam. O vídeo segue suportado como alternativa.
+- Dados de exemplo: cena "Belzareth" com o treinador no círculo central e os Pokémon nos dois pilares e no canto da muralha.
+
 ## 0.177.0
 - `pw-widget-profile` (Perfil): nuvens com 50% de opacidade e menos densas (3 nuvens, mais ralas).
 

@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.177.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.178.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -4334,6 +4334,15 @@ pw-widget-profile .pwpf-clouds>.c5{top:68%;width:480px;height:140px;animation:pw
 @keyframes pwpf-cloud-l{from{left:100%}to{left:-600px}}
 @media (prefers-reduced-motion:reduce){pw-widget-profile .pwpf-clouds>i{animation:none;left:30%}}
 pw-widget-profile .pwpf-clouds>.c4,pw-widget-profile .pwpf-clouds>.c5{display:none}
+/* v19: cena em imagem (ilha recortada), treinador e Pokémon nos lugares marcados */
+pw-widget-profile .pwpf-perfil .pwpf-stage2.is-img{-webkit-mask-image:none;mask-image:none;overflow:visible;display:flex;align-items:center;justify-content:center}
+pw-widget-profile .pwpf-scenebox{position:relative;height:100%;max-width:100%}
+pw-widget-profile .pwpf-sceneimg{display:block;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 24px 30px color-mix(in srgb,var(--pw-black) 60%,transparent))}
+pw-widget-profile .pwpf-scenebox .pwpf-mon,pw-widget-profile .pwpf-scenebox .pwpf-trainer{position:absolute;z-index:2;transform:translate(-50%,calc(-100% + 34px))}
+pw-widget-profile .pwpf-scenebox .pwpf-trainer{transform:translate(-50%,-72%)}
+pw-widget-profile .pwpf-scenebox{container-type:size;translate:3.5% 0}
+pw-widget-profile .pwpf-scenebox .pwpf-trainer .pwpf-spr{width:14cqh;height:14cqh;transform:none;margin-top:0}
+pw-widget-profile .pwpf-scenebox .pwpf-mon-tag{font-size:11px;padding:2px 8px}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

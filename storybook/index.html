@@ -4423,6 +4423,15 @@ pw-widget-profile .pwpf-clouds>.c5{top:68%;width:480px;height:140px;animation:pw
 @keyframes pwpf-cloud-l{from{left:100%}to{left:-600px}}
 @media (prefers-reduced-motion:reduce){pw-widget-profile .pwpf-clouds>i{animation:none;left:30%}}
 pw-widget-profile .pwpf-clouds>.c4,pw-widget-profile .pwpf-clouds>.c5{display:none}
+/* v19: cena em imagem (ilha recortada), treinador e Pokémon nos lugares marcados */
+pw-widget-profile .pwpf-perfil .pwpf-stage2.is-img{-webkit-mask-image:none;mask-image:none;overflow:visible;display:flex;align-items:center;justify-content:center}
+pw-widget-profile .pwpf-scenebox{position:relative;height:100%;max-width:100%}
+pw-widget-profile .pwpf-sceneimg{display:block;width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 24px 30px color-mix(in srgb,var(--pw-black) 60%,transparent))}
+pw-widget-profile .pwpf-scenebox .pwpf-mon,pw-widget-profile .pwpf-scenebox .pwpf-trainer{position:absolute;z-index:2;transform:translate(-50%,calc(-100% + 34px))}
+pw-widget-profile .pwpf-scenebox .pwpf-trainer{transform:translate(-50%,-72%)}
+pw-widget-profile .pwpf-scenebox{container-type:size;translate:3.5% 0}
+pw-widget-profile .pwpf-scenebox .pwpf-trainer .pwpf-spr{width:14cqh;height:14cqh;transform:none;margin-top:0}
+pw-widget-profile .pwpf-scenebox .pwpf-mon-tag{font-size:11px;padding:2px 8px}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9018,7 +9027,7 @@ customElements.define('pw-widget-outfit',PWWidgetOutfit);
    Abre por cima do jogo, com o fundo escurecido e desfocado. Dados por .data (ou <script type="application/json">):
    { player:{name,rank,level,vip,guild:{name,role},stats:[{icon,label,value}],equip:{character,background,frame,banner,ring,ball,title},theme,owned:{cat:[ids]},highlights:[ids]},
      categories:[{id,name,short,icon,type}], items:[{id,type,name,short,rarity,origin,desc,src,new,...}], themes:[[id,nome]] }
-   Atributo readonly: perfil de outro jogador (só para ver). Eventos: open, close, change {equip,theme}, highlight {highlights}, action {action,player} (ações sociais no topo do perfil de outro jogador; padrão: amigo, sussurrar, convidar p/ guilda). Opcionais: scene {video,poster,w,h} (cena em vídeo da aba Perfil, com bordas macias), equip.outfit (treinador na cena), destaques do tipo pokemon/shiny aparecem ao lado dele e o título destacado sobre o nome, player.status, player.house, player.since, player.medals [{icon,name,got}], stats[].go (abre a coleção na Vitrine), categories[].total, data.actions [[id,rótulo,ícone]], items[].px [largura,altura] (sprite em pixel art, ampliado sem borrar). */
+   Atributo readonly: perfil de outro jogador (só para ver). Eventos: open, close, change {equip,theme}, highlight {highlights}, action {action,player} (ações sociais no topo do perfil de outro jogador; padrão: amigo, sussurrar, convidar p/ guilda). Opcionais: scene {image,w,h,spots:{trainer:[x%,y%],mons:[[x%,y%]…]}} (cena em imagem com os lugares do treinador e dos Pokémon) ou {video,poster,w,h} (cena em vídeo com bordas macias), equip.outfit (treinador na cena), destaques do tipo pokemon/shiny aparecem ao lado dele e o título destacado sobre o nome, player.status, player.house, player.since, player.medals [{icon,name,got}], stats[].go (abre a coleção na Vitrine), categories[].total, data.actions [[id,rótulo,ícone]], items[].px [largura,altura] (sprite em pixel art, ampliado sem borrar). */
 /* ícones da biblioteca nova (Line Icon Pack) quando existem; senão, o pw-icon */
 var PWPF_IC=n=>(typeof PW_LIP!=='undefined'&&PW_LIP[n])?'<span class="pwpf-ic" aria-hidden="true">'+pwIcon(n)+'</span>':'<pw-icon name="'+n+'"></pw-icon>';
 var PWPF_RAR={common:['Comum','neutral'],rare:['Raro','info'],epic:['Épico','new'],legendary:['Lendário','brand']},PWPF_RORD={legendary:0,epic:1,rare:2,common:3};
@@ -9132,11 +9141,16 @@ class PWWidgetProfile extends HTMLElement{
   _csz(){var b=this.querySelector('.pwpf-body'),h=b&&b.clientHeight||660;h=Math.max(380,h-2);return [Math.round(h*.46),Math.round(h)]}
   _catId(type){var c=this._d.categories.find(c=>c.type===type);return c?c.id:''}
   /* aba Perfil: card do personagem | cena (vídeo) com o treinador e os destaques no centro | painel de informações */
-  _mon(it,slot){var w=it.px?it.px[0]:96,h=it.px?it.px[1]:96,k=it.anim?.6:2.2;return '<span class="pwpf-mon pwpf-mon-'+slot+'" data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+pwEsc(it.name)+': ver descrição"><img src="'+pwEsc(it.src)+'" alt="" style="width:'+Math.round(w*k)+'px;height:'+Math.round(h*k)+'px"><span class="pwpf-mon-tag"><span class="pwpf-r-'+this._rk(it)+'">'+PWPF_IC('sparkles')+'</span>'+pwEsc(it.short||it.name)+'</span></span>'}
+  /* at = [x%,y%] na cena em imagem; lá o tamanho segue a escala da imagem (cqh = % da altura da cena) */
+  _mon(it,slot,at,sh){var w=it.px?it.px[0]:96,h=it.px?it.px[1]:96,k=it.anim?.6:2.2,sz=at&&sh?'width:'+(w/(it.anim?4:1)/sh*100*1.35).toFixed(2)+'cqh;height:auto':'width:'+Math.round(w*k)+'px;height:'+Math.round(h*k)+'px';return '<span class="pwpf-mon pwpf-mon-'+slot+'"'+(at?' style="left:'+at[0]+'%;top:'+at[1]+'%"':'')+' data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+pwEsc(it.name)+': ver descrição"><img src="'+pwEsc(it.src)+'" alt="" style="'+sz+'"><span class="pwpf-mon-tag"><span class="pwpf-r-'+this._rk(it)+'">'+PWPF_IC('sparkles')+'</span>'+pwEsc(it.short||it.name)+'</span></span>'}
   /* treinador como no mapa do jogo: folha de sprite 4×3 de 64px (frame de frente) */
   _outfit(of,cls){if(!of)return '';var E=pwEsc;return of.sheet?'<span class="pwpf-spr'+(cls?' '+cls:'')+'" role="img" aria-label="'+E(of.name)+'" style="background-image:url(\''+E(of.sheet)+'\');translate:'+(+of.ox||0)+'px '+(+of.oy||0)+'px"></span>':'<img class="pwpf-spr-img" src="'+E(of.src||'')+'" alt="'+E(of.name||'')+'">'}
   /* cena: vídeo com bordas macias e orgânicas (sem card), treinador no centro e até 3 Pokémon destacados em volta; o título destacado fica sobre o treinador */
-  _stage(){var p=this._d.player,E=pwEsc,eq=p.equip,hl=p.highlights.map(id=>this._it(id)).filter(Boolean),pk=hl.filter(i=>i.type==='pokemon'||i.type==='shiny'),ht=hl.find(i=>i.type==='title'),of=this._it(eq.outfit),sl=pk.length===1?['b']:['l','r','b'];
+  _stage(){var p=this._d.player,E=pwEsc,eq=p.equip,hl=p.highlights.map(id=>this._it(id)).filter(Boolean),pk=hl.filter(i=>i.type==='pokemon'||i.type==='shiny'),ht=hl.find(i=>i.type==='title'),of=this._it(eq.outfit),sl=pk.length===1?['b']:['l','r','b'],sc=this._d.scene||{};
+    /* cena em imagem (scene.image): ilha recortada com transparência; scene.spots diz onde ficam o treinador e os Pokémon, em % da imagem */
+    if(sc.image){var sp=sc.spots||{},tm=sp.trainer||[50,60],mm=sp.mons||[[30,70],[70,70],[50,35]];
+      return '<section class="pwpf-stage2 is-img"><div class="pwpf-scenebox" style="aspect-ratio:'+(sc.w||1)+'/'+(sc.h||1)+'"><img class="pwpf-sceneimg" src="'+E(sc.image)+'" alt="">'+
+        pk.slice(0,3).map((it,i)=>this._mon(it,'p',mm[i],sc.h)).join('')+'<span class="pwpf-trainer" style="left:'+tm[0]+'%;top:'+tm[1]+'%">'+(ht?'<span class="pwpf-actor-tag">'+this._titleTxt(ht,'sm')+'</span>':'')+this._outfit(of)+'</span></div></section>'}
     return '<section class="pwpf-stage2"><div class="pwpf-vidslot"></div>'+pk.slice(0,3).map((it,i)=>this._mon(it,sl[i])).join('')+
       '<span class="pwpf-trainer">'+(ht?'<span class="pwpf-actor-tag">'+this._titleTxt(ht,'sm')+'</span>':'')+this._outfit(of)+'</span></section>'}
   _perfil(){var d=this._d,p=d.player,E=pwEsc,eq=p.equip,ro=this._ro();
