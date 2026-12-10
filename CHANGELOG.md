@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.174.0
+- Simulador: o botão "Tela cheia" fica visível por cima do perfil aberto (antes era escondido).
+
 ## 0.173.0
 - `pw-widget-profile`: sai o rodapé com "Esc Voltar" e "Até 3 destaques no perfil" no Perfil e na Vitrine; o espaço volta para o conteúdo. O rodapé do Personalizar (Cancelar, Trocar) continua.
 
