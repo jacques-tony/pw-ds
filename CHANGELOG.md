@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.171.0
+- `pw-widget-profile` (Perfil): a cena vira um pedestal 3D. O vídeo é o topo de uma ilha em perspectiva com contorno em degraus (recorte por `clip-path`), com 4 camadas de terra por baixo formando a lateral e sombra projetada; treinador e Pokémon ficam sobre o topo.
+
 ## 0.170.0
 - `pw-widget-profile` (Perfil): novo formato. Card à esquerda; à direita a cena (vídeo, treinador e Pokémon destacados com etiqueta de nome) sem card, com bordas macias e orgânicas que somem no fundo transparente; embaixo, três colunas: Treinador (nível, rank, status), Coleção (2×2) e Informações (VIP, Casa, Treinador desde). O vídeo é um elemento único levado para a cena a cada render, então não reinicia. Saem da aba Perfil a lista de Títulos e as Medalhas (títulos seguem na Vitrine).
 

@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.170.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.171.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4124,6 +4124,21 @@ pw-widget-profile .pwpf-pinfo .pwpf-cols{grid-template-columns:repeat(2,minmax(0
 pw-widget-profile .pwpf-pinfo .pwpf-lv{align-items:center}
 pw-widget-profile .pwpf-pinfo .pwpf-lv-n{font-size:96px}
 pw-widget-profile .pwpf-pinfo .pwpf-row{padding:var(--pw-space-3) 0}
+/* v17: cena como pedestal 3D — o vídeo é o topo de uma ilha em perspectiva com laterais de terra */
+pw-widget-profile .pwpf-perfil .pwpf-stage2{-webkit-mask-image:none;mask-image:none;overflow:visible}
+pw-widget-profile .pwpf-isl{position:absolute;left:8%;right:8%;top:2%;bottom:5%;filter:drop-shadow(0 28px 26px color-mix(in srgb,var(--pw-black) 70%,transparent))}
+pw-widget-profile .pwpf-isl>i,pw-widget-profile .pwpf-isl>.pwpf-vidslot{position:absolute;inset:0;clip-path:polygon(50% 0%,60% 6%,66% 3%,78% 10%,76% 16%,90% 23%,100% 33%,94% 37%,100% 46%,88% 55%,92% 61%,78% 70%,72% 67%,62% 76%,66% 82%,54% 90%,50% 97%,42% 92%,36% 95%,22% 86%,26% 81%,10% 72%,14% 66%,0% 56%,8% 49%,2% 42%,14% 33%,12% 26%,26% 19%,34% 21%,42% 10%)}
+pw-widget-profile .pwpf-isl>.s1{transform:translateY(8px);background:color-mix(in srgb,var(--pw-orange-900) 75%,var(--pw-black))}
+pw-widget-profile .pwpf-isl>.s2{transform:translateY(18px);background:color-mix(in srgb,var(--pw-orange-900) 55%,var(--pw-black))}
+pw-widget-profile .pwpf-isl>.s3{transform:translateY(30px);background:color-mix(in srgb,var(--pw-orange-900) 38%,var(--pw-black))}
+pw-widget-profile .pwpf-isl>.s4{transform:translateY(40px);background:color-mix(in srgb,var(--pw-orange-900) 22%,var(--pw-black))}
+pw-widget-profile .pwpf-isl>.s1,pw-widget-profile .pwpf-isl>.s2,pw-widget-profile .pwpf-isl>.s3{background-image:repeating-linear-gradient(90deg,transparent 0 18px,color-mix(in srgb,var(--pw-black) 18%,transparent) 18px 22px)}
+pw-widget-profile .pwpf-isl>.pwpf-vidslot{overflow:hidden;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pw-white) 12%,transparent)}
+pw-widget-profile .pwpf-isl>.pwpf-vidslot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--pw-white) 6%,transparent),transparent 30%,transparent 70%,color-mix(in srgb,var(--pw-black) 30%,transparent))}
+pw-widget-profile .pwpf-perfil .pwpf-mon-l{left:36%;top:76%}
+pw-widget-profile .pwpf-perfil .pwpf-mon-r{left:66%;top:76%}
+pw-widget-profile .pwpf-perfil .pwpf-mon-b{left:52%;top:44%}
+pw-widget-profile .pwpf-perfil .pwpf-trainer{top:66%}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
