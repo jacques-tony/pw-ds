@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.153.0
+- `pw-widget-profile` (Vitrine): coleções viram botões pequenos (`pw-button size="sm"`), sem o aviso "em destaque no perfil". Personagens em grade de 5 colunas mais baixa, com zoom no rosto e o rosto na mesma posição em todos (`items[].face` = [x, y, tamanho] na arte); degradê do nome 20% maior; imagem e degradê ficam dentro da borda do card; selecionado com a borda clara. Espaço reservado para a barra de rolagem.
+- O card da esquerda ocupa toda a altura disponível e enquadra o personagem pelo rosto.
+
 ## 0.152.0
 - `pw-widget-profile`: moldura do card agora é código, não imagem. Linha fina + 4 cantos de tamanho fixo; só as laterais esticam, então a mesma moldura serve no card alto, no retrato quadrado e na miniatura. O enfeite sobe com a raridade: Comum = linha, Raro = + cantos, Épico = + linha dupla, Lendário = + losango em cima e embaixo. Abaixo de 140px simplifica para linha e cantos. Arte opcional por moldura: `frame.corner` (canto, espelhado nos 4) e `frame.mid` (enfeite do meio).
 - Título é uma etiqueta única (altura fixa, largura do nome, cor da raridade) em 3 tamanhos: normal (card), pequena (listas e chat) e duas linhas (espaço estreito, como os destaques).

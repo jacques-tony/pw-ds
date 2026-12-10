@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.152.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.153.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -4147,12 +4147,12 @@ pw-widget-profile .pwpf-vitrine pw-card.pwpf-piece-frame,pw-widget-profile .pwpf
 pw-widget-profile .pwpf-vitrine .pwpf-piece-frame .pwpf-piece-vis,pw-widget-profile .pwpf-vitrine .pwpf-piece-background .pwpf-piece-vis{padding:var(--pw-space-4) 0 var(--pw-space-2)}
 pw-widget-profile .pwpf-emuso{position:absolute;top:var(--pw-space-2);left:var(--pw-space-2);z-index:5;text-transform:uppercase;letter-spacing:.12em}
 pw-widget-profile .pwpf-v-grad{display:block;border-radius:var(--pw-radius-sm);border:1px solid var(--pw-border-subtle)}
-pw-widget-profile .pwpf-grid-port{grid-template-columns:repeat(4,minmax(0,1fr))}
-pw-widget-profile pw-card.pwpf-port{aspect-ratio:.68;min-height:0;overflow:hidden}
+pw-widget-profile .pwpf-vitrine .pwpf-vlist .pwpf-grid-port{grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--pw-space-3)}
+pw-widget-profile pw-card.pwpf-port{aspect-ratio:.75;min-height:0}
 pw-widget-profile pw-card.pwpf-port>.pwc-content{position:relative;padding:0;height:100%}
 pw-widget-profile .pwpf-port-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 pw-widget-profile .pwpf-port-name{position:absolute;left:0;right:0;bottom:0;padding:var(--pw-space-8) var(--pw-space-2) var(--pw-space-3);text-align:center;font:var(--pw-text-label-lg);color:var(--pw-text-primary);background:linear-gradient(transparent,color-mix(in srgb,var(--pw-black) 80%,transparent));text-shadow:var(--pw-shadow-text-strong)}
-pw-widget-profile pw-card:is(.pwpf-port,.pwpf-trow2)[selected]{box-shadow:inset 0 0 0 2px var(--pw-accent-blue),0 0 0 1px var(--pw-accent-blue);border-radius:var(--pw-radius-md)}
+pw-widget-profile pw-card:is(.pwpf-trow2)[selected]{box-shadow:inset 0 0 0 2px var(--pw-accent-blue),0 0 0 1px var(--pw-accent-blue);border-radius:var(--pw-radius-md)}
 pw-widget-profile .pwpf-tl2{display:flex;flex-direction:column;gap:var(--pw-space-2-5,10px)}
 pw-widget-profile pw-card.pwpf-trow2{width:auto;height:auto}
 pw-widget-profile pw-card.pwpf-trow2>.pwc-content{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--pw-space-4);padding:var(--pw-space-4) var(--pw-space-6)}
@@ -4183,6 +4183,17 @@ pw-widget-profile .pwpf-orig2 small{font:var(--pw-text-overline);letter-spacing:
 pw-widget-profile .pwpf-orig2 b{font:var(--pw-text-label-lg);color:var(--pw-text-primary)}
 pw-widget-profile .pwpf-det-act{display:flex;flex-direction:column;gap:var(--pw-space-3)}
 pw-widget-profile pw-card.pwpf-port{width:auto;height:auto}
+/* v5: botões pequenos nas coleções, retratos pelo rosto, card de prévia na altura toda */
+pw-widget-profile .pwpf-cats{display:flex;flex-wrap:wrap;gap:var(--pw-space-2)}
+pw-widget-profile .pwpf-cats .pwpf-tcount{margin-left:var(--pw-space-1-5,6px);opacity:.75}
+pw-widget-profile .pwpf-vlist{scrollbar-gutter:stable;padding-right:var(--pw-space-3)}
+pw-widget-profile .pwpf-port-in{position:absolute;inset:2px;overflow:hidden;border-radius:calc(var(--pw-radius-md) - 2px);background:var(--pw-surface-base)}
+pw-widget-profile .pwpf-port-in>.pwpf-port-img{position:absolute;top:0;inset-inline:auto;height:auto;max-width:none;object-fit:fill}
+pw-widget-profile .pwpf-port-in>.pwpf-port-cover{inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+pw-widget-profile .pwpf-port-in .pwpf-port-name{padding-top:var(--pw-space-10);z-index:2}
+pw-widget-profile pw-card.pwpf-port[selected]>.pwc-content::after{content:"";position:absolute;inset:0;border-radius:var(--pw-radius-md);box-shadow:inset 0 0 0 2px var(--pw-text-primary);pointer-events:none;z-index:6}
+pw-widget-profile .pwpf-card-face{position:absolute;max-width:none;z-index:1}
+pw-widget-profile .pwpf-vitrine .pwpf-c1,pw-widget-profile .pwpf-perfil .pwpf-c1{justify-content:flex-start}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
