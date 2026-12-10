@@ -4379,6 +4379,27 @@ pw-widget-profile .pwpf-scene::after{z-index:2;background:radial-gradient(ellips
 pw-widget-profile .pwpf-trainer .pwpf-spr{transform:scale(2);margin-top:64px}
 pw-widget-profile .pwpf-scene{z-index:0}
 pw-widget-profile .pwpf-shell{z-index:1}
+/* v16: Perfil = card | cena com bordas macias e orgânicas (sem card) + linha Treinador · Coleção · Informações */
+pw-widget-profile .pwpf-perfil{grid-template-columns:auto minmax(0,1fr);gap:var(--pw-space-12)}
+pw-widget-profile .pwpf-pmain{display:flex;flex-direction:column;gap:var(--pw-space-6);min-width:0;min-height:0}
+pw-widget-profile .pwpf-perfil .pwpf-stage2{display:block;flex:1;position:relative;min-height:0;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 48% 48% at 40% 54%,#000 50%,transparent 100%),radial-gradient(ellipse 46% 50% at 62% 48%,#000 50%,transparent 100%),radial-gradient(ellipse 32% 42% at 52% 60%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 48% 48% at 40% 54%,#000 50%,transparent 100%),radial-gradient(ellipse 46% 50% at 62% 48%,#000 50%,transparent 100%),radial-gradient(ellipse 32% 42% at 52% 60%,#000 60%,transparent 100%);mask-composite:add}
+pw-widget-profile .pwpf-vidslot{position:absolute;inset:0;overflow:hidden}
+pw-widget-profile .pwpf-vid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;object-fit:none;image-rendering:pixelated}
+pw-widget-profile .pwpf-perfil .pwpf-mon{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;gap:var(--pw-space-1);transform:translate(-50%,-100%)}
+pw-widget-profile .pwpf-perfil .pwpf-mon-l{left:36%;top:86%}
+pw-widget-profile .pwpf-perfil .pwpf-mon-r{left:66%;top:86%}
+pw-widget-profile .pwpf-perfil .pwpf-mon-b{left:51%;top:50%}
+pw-widget-profile .pwpf-mon-tag{display:inline-flex;align-items:center;gap:var(--pw-space-1-5,6px);padding:var(--pw-space-1) var(--pw-space-3);border-radius:var(--pw-radius-full);background:color-mix(in srgb,var(--pw-black) 70%,transparent);font:var(--pw-text-label-md);font-weight:700;color:var(--pw-text-primary);white-space:nowrap}
+pw-widget-profile .pwpf-mon-tag>span{display:inline-flex;color:var(--pwpf-r)}
+pw-widget-profile .pwpf-mon-tag :is(pw-icon,.pwpf-ic){width:14px;height:14px}
+pw-widget-profile .pwpf-perfil .pwpf-trainer{position:absolute;z-index:2;left:51%;top:74%;transform:translate(-50%,-100%)}
+pw-widget-profile .pwpf-perfil .pwpf-actor-tag{margin-bottom:var(--pw-space-1)}
+pw-widget-profile .pwpf-pinfo{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:var(--pw-space-10);flex:none}
+pw-widget-profile .pwpf-pcol{display:flex;flex-direction:column;gap:var(--pw-space-3);min-width:0}
+pw-widget-profile .pwpf-pinfo .pwpf-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pw-space-4)}
+pw-widget-profile .pwpf-pinfo .pwpf-lv{align-items:center}
+pw-widget-profile .pwpf-pinfo .pwpf-lv-n{font-size:96px}
+pw-widget-profile .pwpf-pinfo .pwpf-row{padding:var(--pw-space-3) 0}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -8974,7 +8995,7 @@ customElements.define('pw-widget-outfit',PWWidgetOutfit);
    Abre por cima do jogo, com o fundo escurecido e desfocado. Dados por .data (ou <script type="application/json">):
    { player:{name,rank,level,vip,guild:{name,role},stats:[{icon,label,value}],equip:{character,background,frame,banner,ring,ball,title},theme,owned:{cat:[ids]},highlights:[ids]},
      categories:[{id,name,short,icon,type}], items:[{id,type,name,short,rarity,origin,desc,src,new,...}], themes:[[id,nome]] }
-   Atributo readonly: perfil de outro jogador (só para ver). Eventos: open, close, change {equip,theme}, highlight {highlights}, action {action,player} (ações sociais no topo do perfil de outro jogador; padrão: amigo, sussurrar, convidar p/ guilda). Opcionais: scene {video,poster,w,h} (cena em vídeo no centro da aba Perfil), equip.outfit (treinador na cena), destaques do tipo pokemon/shiny aparecem ao lado dele e o título destacado sobre o nome, player.status, player.house, player.since, player.medals [{icon,name,got}], stats[].go (abre a coleção na Vitrine), categories[].total, data.actions [[id,rótulo,ícone]], items[].px [largura,altura] (sprite em pixel art, ampliado sem borrar). */
+   Atributo readonly: perfil de outro jogador (só para ver). Eventos: open, close, change {equip,theme}, highlight {highlights}, action {action,player} (ações sociais no topo do perfil de outro jogador; padrão: amigo, sussurrar, convidar p/ guilda). Opcionais: scene {video,poster,w,h} (cena em vídeo da aba Perfil, com bordas macias), equip.outfit (treinador na cena), destaques do tipo pokemon/shiny aparecem ao lado dele e o título destacado sobre o nome, player.status, player.house, player.since, player.medals [{icon,name,got}], stats[].go (abre a coleção na Vitrine), categories[].total, data.actions [[id,rótulo,ícone]], items[].px [largura,altura] (sprite em pixel art, ampliado sem borrar). */
 /* ícones da biblioteca nova (Line Icon Pack) quando existem; senão, o pw-icon */
 var PWPF_IC=n=>(typeof PW_LIP!=='undefined'&&PW_LIP[n])?'<span class="pwpf-ic" aria-hidden="true">'+pwIcon(n)+'</span>':'<pw-icon name="'+n+'"></pw-icon>';
 var PWPF_RAR={common:['Comum','neutral'],rare:['Raro','info'],epic:['Épico','new'],legendary:['Lendário','brand']},PWPF_RORD={legendary:0,epic:1,rare:2,common:3};
@@ -8989,7 +9010,7 @@ class PWWidgetProfile extends HTMLElement{
   connectedCallback(){if(this._init)return;this._init=true;var json=this.querySelector('script[type="application/json"]'),d={};if(json){try{d=JSON.parse(json.textContent)}catch(e){}}
     if(!this._d)this._d=this._norm(d);this._tab='perfil';this._mode='';this._cat='';this._sel='';this._view='grid';this._u='pwpf'+(++uidN);
     this.setAttribute('role','dialog');this.setAttribute('aria-modal','true');this.setAttribute('aria-labelledby',this._u+'t');if(!this.hasAttribute('open'))this.hidden=true;
-    this.innerHTML='<div class="pwpf-veil" aria-hidden="true"></div><div class="pwpf-scene" aria-hidden="true" hidden></div><div class="pwpf-shell"><header class="pwpf-top"><div class="pwpf-who"><span class="pwpf-name" id="'+this._u+'t"></span><span class="pwpf-sub"></span></div><div class="pwpf-tabs"></div><div class="pwpf-act"></div></header><div class="pwpf-body"></div><footer class="pwpf-foot"></footer></div>';
+    this.innerHTML='<div class="pwpf-veil" aria-hidden="true"></div><div class="pwpf-shell"><header class="pwpf-top"><div class="pwpf-who"><span class="pwpf-name" id="'+this._u+'t"></span><span class="pwpf-sub"></span></div><div class="pwpf-tabs"></div><div class="pwpf-act"></div></header><div class="pwpf-body"></div><footer class="pwpf-foot"></footer></div>';
     this.addEventListener('click',e=>this._click(e));
     this.addEventListener('change',e=>{var t=e.target;if(t.closest('.pwpf-tabs')&&e.detail&&e.detail.tab){var a=e.detail.tab.dataset.t;if(a&&a!==this._tab){this._tab=a;this._render()}}
       else if(t.closest('.pwpf-cats')&&e.detail&&e.detail.tab){var c=e.detail.tab.dataset.c;if(c&&c!==this._cat){this._cat=c;this._sel='';setTimeout(()=>this._body(),180)}}
@@ -9000,7 +9021,7 @@ class PWWidgetProfile extends HTMLElement{
     document.addEventListener('keydown',this._key);this._rs=()=>{clearTimeout(this._rt);this._rt=setTimeout(()=>{if(!this.hidden&&!this._mode)this._body()},150)};window.addEventListener('resize',this._rs);this._render()}
   disconnectedCallback(){document.removeEventListener('keydown',this._key);window.removeEventListener('resize',this._rs)}
   show(d){if(d)this.data=d;this._tab='perfil';this._mode='';this.hidden=false;this.setAttribute('open','');this._render();this.dispatchEvent(new CustomEvent('open',{bubbles:true}))}
-  close(){if(this._mode)this._cancel(true);this.hidden=true;var sv=this.querySelector('.pwpf-scene video');if(sv)sv.pause();this.removeAttribute('open');this.querySelectorAll('pw-dialog').forEach(x=>x.remove());this.dispatchEvent(new CustomEvent('close',{bubbles:true}))}
+  close(){if(this._mode)this._cancel(true);this.hidden=true;if(this._vid)this._vid.pause();this.removeAttribute('open');this.querySelectorAll('pw-dialog').forEach(x=>x.remove());this.dispatchEvent(new CustomEvent('close',{bubbles:true}))}
   /* ---------- peças ---------- */
   _it(id){return this._d.map[id]}
   _ro(){return this.hasAttribute('readonly')}
@@ -9088,29 +9109,26 @@ class PWWidgetProfile extends HTMLElement{
   _csz(){var b=this.querySelector('.pwpf-body'),h=b&&b.clientHeight||660;h=Math.max(380,h-2);return [Math.round(h*.46),Math.round(h)]}
   _catId(type){var c=this._d.categories.find(c=>c.type===type);return c?c.id:''}
   /* aba Perfil: card do personagem | cena (vídeo) com o treinador e os destaques no centro | painel de informações */
-  _mon(it,side){var w=it.px?it.px[0]:96,h=it.px?it.px[1]:96,k=it.anim?.5:1.8;return '<span class="pwpf-mon pwpf-mon-'+side+'" data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+pwEsc(it.name)+': ver descrição" data-tip="'+pwEsc(it.name)+'"><img src="'+pwEsc(it.src)+'" alt="" style="width:'+Math.round(w*k)+'px;height:'+Math.round(h*k)+'px"></span>'}
-  /* treinador como no mapa do jogo: folha de sprite 4×3 de 64px (frame de frente), na mesma escala do personagem do jogo */
+  _mon(it,slot){var w=it.px?it.px[0]:96,h=it.px?it.px[1]:96,k=it.anim?.6:2.2;return '<span class="pwpf-mon pwpf-mon-'+slot+'" data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+pwEsc(it.name)+': ver descrição"><img src="'+pwEsc(it.src)+'" alt="" style="width:'+Math.round(w*k)+'px;height:'+Math.round(h*k)+'px"><span class="pwpf-mon-tag"><span class="pwpf-r-'+this._rk(it)+'">'+PWPF_IC('sparkles')+'</span>'+pwEsc(it.short||it.name)+'</span></span>'}
+  /* treinador como no mapa do jogo: folha de sprite 4×3 de 64px (frame de frente) */
   _outfit(of,cls){if(!of)return '';var E=pwEsc;return of.sheet?'<span class="pwpf-spr'+(cls?' '+cls:'')+'" role="img" aria-label="'+E(of.name)+'" style="background-image:url(\''+E(of.sheet)+'\');translate:'+(+of.ox||0)+'px '+(+of.oy||0)+'px"></span>':'<img class="pwpf-spr-img" src="'+E(of.src||'')+'" alt="'+E(of.name||'')+'">'}
-  _stage(){var p=this._d.player,E=pwEsc,eq=p.equip,hl=p.highlights.map(id=>this._it(id)).filter(Boolean),pk=hl.filter(i=>i.type==='pokemon'||i.type==='shiny'),ht=hl.find(i=>i.type==='title')||this._it(eq.title),of=this._it(eq.outfit);
-    return '<section class="pwpf-stage2"><div class="pwpf-actor">'+(pk[2]?'<div class="pwpf-actor-back">'+this._mon(pk[2],'b')+'</div>':'')+
-      '<div class="pwpf-actor-row">'+(pk[0]?this._mon(pk[0],'l'):'')+'<span class="pwpf-trainer">'+
-        '<span class="pwpf-actor-tag">'+(ht?'<small class="pwpf-r-'+this._rk(ht)+'">'+E(ht.name)+'</small>':'')+'<b>'+E(p.name)+'</b><i></i></span>'+this._outfit(of)+'</span>'+(pk[1]?this._mon(pk[1],'r'):'')+'</div></div></section>'}
+  /* cena: vídeo com bordas macias e orgânicas (sem card), treinador no centro e até 3 Pokémon destacados em volta; o título destacado fica sobre o treinador */
+  _stage(){var p=this._d.player,E=pwEsc,eq=p.equip,hl=p.highlights.map(id=>this._it(id)).filter(Boolean),pk=hl.filter(i=>i.type==='pokemon'||i.type==='shiny'),ht=hl.find(i=>i.type==='title'),of=this._it(eq.outfit),sl=pk.length===1?['b']:['l','r','b'];
+    return '<section class="pwpf-stage2"><div class="pwpf-vidslot"></div>'+pk.slice(0,3).map((it,i)=>this._mon(it,sl[i])).join('')+
+      '<span class="pwpf-trainer">'+(ht?'<span class="pwpf-actor-tag">'+this._titleTxt(ht,'sm')+'</span>':'')+this._outfit(of)+'</span></section>'}
   _perfil(){var d=this._d,p=d.player,E=pwEsc,eq=p.equip,ro=this._ro();
     var rows=[['crown','VIP',p.vip],['home','Casa',p.house],['clock','Treinador desde',p.since]].filter(r=>r[2]!=null&&r[2]!=='');
     var col=(p.stats||[]).map(s=>'<div class="pwpf-colst"'+(s.go?' data-go="'+E(s.go)+'" role="button" tabindex="0" data-tip="Ver na Vitrine"':'')+'>'+PWPF_IC(s.icon||'star')+'<span><b>'+E(s.value)+'</b><small>'+E(s.label)+'</small></span></div>').join('');
-    var tc=this._catId('title')||'titles',ts=(p.owned[tc]||[]).map(id=>this._it(id)).filter(Boolean).sort((a,b)=>(b.id===eq.title)-(a.id===eq.title)||PWPF_RORD[this._rk(a)]-PWPF_RORD[this._rk(b)]);
-    var tl=ts.map(it=>{var on=it.id===eq.title;return '<div class="pwpf-trow'+(on?' is-on':'')+'" data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+E(it.name)+': ver descrição"><i class="pwpf-dot pwpf-r-'+this._rk(it)+'"></i><span class="pwpf-trow-n">'+E(it.name)+'</span><span class="pwpf-trow-r">'+(on?'Em uso':PWPF_RAR[this._rk(it)][0])+'</span></div>'}).join('');
-    var md=(p.medals||[]).map(m=>'<span class="pwpf-medal'+(m.got?' is-got':'')+'" role="img" aria-label="'+E(m.name)+(m.got?'':' (bloqueada)')+'" data-tip="'+E(m.name)+'">'+PWPF_IC(m.icon||'star')+'</span>').join('');
-    return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,...this._csz(),{fit:true})+'</div></section>'+this._stage()+
-      '<pw-card glow="false" class="pwpf-info"><div class="pwpf-info-in pw-scroll"><div class="pwpf-lv"><b class="pwpf-lv-n">'+E(p.level)+'</b><div class="pwpf-lv-t"><small>Nível do treinador</small><span>Rank '+E(p.rank)+'º</span>'+(p.status||ro?'<span class="pwpf-lv-st">'+(p.status?'<span class="pwpf-online">'+E(p.status)+'</span>':'')+(ro?'<pw-badge size="sm" appearance="outline">Só para ver</pw-badge>':'')+'</span>':'')+'</div></div>'+
-      '<div class="pwpf-rows">'+rows.map(r=>'<div class="pwpf-row"><span class="pwpf-row-l">'+PWPF_IC(r[0])+E(r[1])+'</span><b>'+E(r[2])+'</b></div>').join('')+'</div>'+
-      (col?this._sec('Coleção')+'<div class="pwpf-cols">'+col+'</div>':'')+
-      this._sec('Títulos','<small>'+ts.length+'</small>')+'<div class="pwpf-tlist pw-scroll">'+(tl||'<span class="pwpf-note">Nenhum título ainda.</span>')+'</div>'+
-      (md?this._sec('Medalhas','<pw-badge size="sm" appearance="outline">próxima etapa</pw-badge>')+'<div class="pwpf-medals">'+md+'</div>':'')+'</div></pw-card>'}
-  /* cena do perfil: vídeo em 100% de escala no centro, com sombra nas bordas; só na aba Perfil */
-  _scene(){var s=this.querySelector('.pwpf-scene'),sc=this._d.scene,on=!!(s&&sc&&sc.video&&this._tab==='perfil'&&!this._mode);if(!s)return;
-    if(on&&!s.firstChild)s.innerHTML='<video src="'+pwEsc(sc.video)+'"'+(sc.poster?' poster="'+pwEsc(sc.poster)+'"':'')+' autoplay muted loop playsinline preload="auto"'+(sc.w?' style="width:'+sc.w+'px;height:'+sc.h+'px"':'')+'></video>';
-    s.hidden=!on;var v=s.querySelector('video');if(v){if(on&&!this.hidden){var pr=v.play();pr&&pr.catch&&pr.catch(()=>{})}else v.pause()}}
+    return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,...this._csz(),{fit:true})+'</div></section>'+
+      '<section class="pwpf-pmain">'+this._stage()+'<div class="pwpf-pinfo">'+
+        '<div class="pwpf-pcol">'+this._sec('Treinador')+'<div class="pwpf-lv"><b class="pwpf-lv-n">'+E(p.level)+'</b><div class="pwpf-lv-t"><small>Nível do treinador</small><span>Rank '+E(p.rank)+'º</span>'+(p.status||ro?'<span class="pwpf-lv-st">'+(p.status?'<span class="pwpf-online">'+E(p.status)+'</span>':'')+(ro?'<pw-badge size="sm" appearance="outline">Só para ver</pw-badge>':'')+'</span>':'')+'</div></div></div>'+
+        (col?'<div class="pwpf-pcol">'+this._sec('Coleção')+'<div class="pwpf-cols">'+col+'</div></div>':'')+
+        '<div class="pwpf-pcol">'+this._sec('Informações')+'<div class="pwpf-rows">'+rows.map(r=>'<div class="pwpf-row"><span class="pwpf-row-l">'+PWPF_IC(r[0])+E(r[1])+'</span><b>'+E(r[2])+'</b></div>').join('')+'</div></div>'+
+      '</div></section>'}
+  /* vídeo da cena: um elemento só, criado uma vez e levado para a cena a cada render (não reinicia nem pisca) */
+  _scene(){var sc=this._d.scene,slot=this.querySelector('.pwpf-vidslot'),on=!!(slot&&sc&&sc.video&&!this._mode);
+    if(on&&!this._vid){var v=document.createElement('video');v.src=sc.video;if(sc.poster)v.poster=sc.poster;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.className='pwpf-vid';if(sc.w){v.style.width=sc.w+'px';v.style.height=sc.h+'px'}this._vid=v}
+    var v=this._vid;if(!v)return;if(on){if(v.parentNode!==slot)slot.appendChild(v);if(!this.hidden){var pr=v.play();pr&&pr.catch&&pr.catch(()=>{})}}else{v.pause();if(v.parentNode)v.remove()}}
   /* ---------- Vitrine ---------- */
   _usable(it){return !!it&&['frame','title','background','character'].includes(it.type)}
   _inUse(it){return !!it&&this._d.player.equip[it.type]===it.id}
