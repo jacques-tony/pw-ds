@@ -4333,7 +4333,6 @@ pw-widget-profile .pwpf-actor{display:flex;flex-direction:column;align-items:cen
 pw-widget-profile .pwpf-actor-row{display:flex;align-items:flex-end;justify-content:center;gap:var(--pw-space-2)}
 pw-widget-profile .pwpf-actor-back{margin-bottom:-60px;opacity:.95}
 pw-widget-profile .pwpf-trainer{position:relative;display:flex;flex-direction:column;align-items:center}
-pw-widget-profile .pwpf-trainer>img{width:192px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 6px 8px color-mix(in srgb,var(--pw-black) 55%,transparent))}
 pw-widget-profile .pwpf-actor-tag{display:flex;flex-direction:column;align-items:center;gap:var(--pw-space-1);margin-bottom:var(--pw-space-1);text-align:center;white-space:nowrap}
 pw-widget-profile .pwpf-actor-tag b{font:800 var(--pw-font-size-xl)/1.1 var(--pw-font-body);color:var(--pw-text-primary);text-shadow:var(--pw-shadow-text-strong)}
 pw-widget-profile .pwpf-actor-tag small{font:var(--pw-text-label-md);color:var(--pw-text-body);text-shadow:var(--pw-shadow-text-strong)}
@@ -4348,10 +4347,28 @@ pw-widget-profile .pwpf-info .pwpf-lv-n{font-size:72px}
 pw-widget-profile .pwpf-info .pwpf-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pw-space-3)}
 pw-widget-profile .pwpf-info .pwpf-tlist{flex:1;min-height:120px}
 pw-widget-profile .pwpf-info .pwpf-row{padding:var(--pw-space-2-5,10px) 0}
-pw-widget-profile .pwpf-pz-outfit{width:220px;height:auto;image-rendering:pixelated}
 pw-widget-profile .pwpf-info .pwpf-medals{gap:var(--pw-space-2);flex-wrap:nowrap}
 pw-widget-profile .pwpf-info .pwpf-medal{width:44px;height:44px}
 pw-widget-profile .pwpf-info .pwpf-medal :is(pw-icon,.pwpf-ic){width:20px;height:20px}
+/* v14: cena limitada à largura dos painéis (fundo do jogo aparece fora), treinador com a sprite do jogo */
+pw-widget-profile .pwpf-scene{inset:0 max(var(--pw-space-16),11%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+pw-widget-profile .pwpf-scene>video{-webkit-mask-image:none;mask-image:none}
+pw-widget-profile .pwpf-scene::after{background:radial-gradient(ellipse 60% 64% at 50% 50%,transparent 50%,color-mix(in srgb,var(--pw-black) 45%,transparent) 82%,color-mix(in srgb,var(--pw-black) 75%,transparent) 100%)}
+pw-widget-profile .pwpf-spr{display:block;width:64px;height:64px;flex:none;background-repeat:no-repeat;background-size:400% 300%;background-position:66.666% 0;image-rendering:pixelated;transform:scale(1.7);transform-origin:50% 100%}
+pw-widget-profile .pwpf-trainer .pwpf-spr{margin-top:46px;filter:drop-shadow(0 4px 4px color-mix(in srgb,var(--pw-black) 55%,transparent))}
+pw-widget-profile .pwpf-actor-tag{gap:1px;margin-bottom:0}
+pw-widget-profile .pwpf-actor-tag>*{text-shadow:1px 0 var(--pw-black),-1px 0 var(--pw-black),0 1px var(--pw-black),0 -1px var(--pw-black),1px 1px var(--pw-black),-1px -1px var(--pw-black)}
+pw-widget-profile .pwpf-actor-tag small{font:700 15px/1.15 var(--pw-font-body);color:var(--pwpf-r)}
+pw-widget-profile .pwpf-actor-tag b{font:700 16px/1.15 var(--pw-font-body);color:var(--pw-status-success)}
+pw-widget-profile .pwpf-actor-tag i{display:block;width:40px;height:5px;margin-top:3px;background:var(--pw-status-success);box-shadow:0 0 0 1px var(--pw-black)}
+pw-widget-profile .pwpf-actor-row{align-items:flex-end;gap:var(--pw-space-6)}
+pw-widget-profile .pwpf-actor-back{margin-bottom:var(--pw-space-2)}
+pw-widget-profile .pwpf-v-out{display:grid;place-items:center;width:64px;height:80px}
+pw-widget-profile .pwpf-v-out .pwpf-spr{transform:scale(1.1)}
+pw-widget-profile .pwpf-pz-outfit{display:grid;place-items:end center;height:260px}
+pw-widget-profile .pwpf-pz-outfit .pwpf-spr{transform:scale(3.2)}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9032,6 +9049,7 @@ class PWWidgetProfile extends HTMLElement{
       case 'ring':return this._ring(it,this._it(eq.ball),where==='det'?120:60);
       case 'set':{var pt=it.parts||{};return '<span class="pwpf-v-set">'+this._ring(this._it(pt.ring),this._it(eq.ball),where==='det'?110:58)+'</span>'}
       case 'character':return where==='det'?'<img class="pwpf-v-port" src="'+E(it.portrait||it.src)+'" alt="">':'<img class="pwpf-v-img" src="'+E(it.src||it.portrait)+'" alt="">';
+      case 'outfit':return '<span class="pwpf-v-out">'+this._outfit(it)+'</span>';
       default:if(it.px)return this._px(it,{det:200,dest:110,prev:48}[where]||128,{det:3.2,dest:2,prev:1}[where]||2.5);return '<img class="pwpf-v-img" src="'+E(it.src)+'" alt="">'}}
   /* ---------- casca ---------- */
   _render(){if(!this._init)return;var d=this._d,p=d.player,ro=this._ro();this._theme(p.theme);
@@ -9060,12 +9078,13 @@ class PWWidgetProfile extends HTMLElement{
   _csz(){var b=this.querySelector('.pwpf-body'),h=b&&b.clientHeight||660;h=Math.max(380,h-2);return [Math.round(h*.46),Math.round(h)]}
   _catId(type){var c=this._d.categories.find(c=>c.type===type);return c?c.id:''}
   /* aba Perfil: card do personagem | cena (vídeo) com o treinador e os destaques no centro | painel de informações */
-  _mon(it,side){var w=it.px?it.px[0]:96,h=it.px?it.px[1]:96,k=it.anim?.6:2.2;return '<span class="pwpf-mon pwpf-mon-'+side+'" data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+pwEsc(it.name)+': ver descrição" data-tip="'+pwEsc(it.name)+'"><img src="'+pwEsc(it.src)+'" alt="" style="width:'+Math.round(w*k)+'px;height:'+Math.round(h*k)+'px"></span>'}
+  _mon(it,side){var w=it.px?it.px[0]:96,h=it.px?it.px[1]:96,k=it.anim?.5:1.8;return '<span class="pwpf-mon pwpf-mon-'+side+'" data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+pwEsc(it.name)+': ver descrição" data-tip="'+pwEsc(it.name)+'"><img src="'+pwEsc(it.src)+'" alt="" style="width:'+Math.round(w*k)+'px;height:'+Math.round(h*k)+'px"></span>'}
+  /* treinador como no mapa do jogo: folha de sprite 4×3 de 64px (frame de frente), na mesma escala do personagem do jogo */
+  _outfit(of,cls){if(!of)return '';var E=pwEsc;return of.sheet?'<span class="pwpf-spr'+(cls?' '+cls:'')+'" role="img" aria-label="'+E(of.name)+'" style="background-image:url(\''+E(of.sheet)+'\');translate:'+(+of.ox||0)+'px '+(+of.oy||0)+'px"></span>':'<img class="pwpf-spr-img" src="'+E(of.src||'')+'" alt="'+E(of.name||'')+'">'}
   _stage(){var p=this._d.player,E=pwEsc,eq=p.equip,hl=p.highlights.map(id=>this._it(id)).filter(Boolean),pk=hl.filter(i=>i.type==='pokemon'||i.type==='shiny'),ht=hl.find(i=>i.type==='title')||this._it(eq.title),of=this._it(eq.outfit);
     return '<section class="pwpf-stage2"><div class="pwpf-actor">'+(pk[2]?'<div class="pwpf-actor-back">'+this._mon(pk[2],'b')+'</div>':'')+
       '<div class="pwpf-actor-row">'+(pk[0]?this._mon(pk[0],'l'):'')+'<span class="pwpf-trainer">'+
-        '<span class="pwpf-actor-tag">'+(ht?this._titleTxt(ht,'sm'):'')+'<b>'+E(p.name)+'</b><small>Nível '+E(p.level)+(p.guild?' · '+E(p.guild.name):'')+'</small></span>'+
-        (of?'<img src="'+E(of.src)+'" alt="'+E(of.name)+'">':'')+'</span>'+(pk[1]?this._mon(pk[1],'r'):'')+'</div></div></section>'}
+        '<span class="pwpf-actor-tag">'+(ht?'<small class="pwpf-r-'+this._rk(ht)+'">'+E(ht.name)+'</small>':'')+'<b>'+E(p.name)+'</b><i></i></span>'+this._outfit(of)+'</span>'+(pk[1]?this._mon(pk[1],'r'):'')+'</div></div></section>'}
   _perfil(){var d=this._d,p=d.player,E=pwEsc,eq=p.equip,ro=this._ro();
     var rows=[['crown','VIP',p.vip],['home','Casa',p.house],['clock','Treinador desde',p.since]].filter(r=>r[2]!=null&&r[2]!=='');
     var col=(p.stats||[]).map(s=>'<div class="pwpf-colst"'+(s.go?' data-go="'+E(s.go)+'" role="button" tabindex="0" data-tip="Ver na Vitrine"':'')+'>'+PWPF_IC(s.icon||'star')+'<span><b>'+E(s.value)+'</b><small>'+E(s.label)+'</small></span></div>').join('');
@@ -9116,7 +9135,7 @@ class PWWidgetProfile extends HTMLElement{
       '<div class="pwpf-tsz"><span><b>Pequena</b><small>listas e chat</small></span><span class="pwpf-tsz-v">'+this._fthumb(fr,32,32,1)+this._who()+this._titleTxt(t,'sm')+'</span></div>'+
       '<div class="pwpf-tsz"><span><b>Duas linhas</b><small>espaço estreito, como os destaques</small></span>'+this._titleTxt(t,'2l')+'</div></div>'}
   _acts(it){if(this._ro())return '<span class="pwpf-note">Só o dono escolhe o que usa e destaca.</span>';var b=[];
-    if(it.type==='shiny'||it.type==='title')b.push(this._hlBtn(it,it.type==='title'));
+    if(it.type==='shiny'||it.type==='pokemon'||it.type==='title')b.push(this._hlBtn(it,it.type==='title'));
     if(this._usable(it))b.push(this._inUse(it)?'<pw-button size="md" fx="none" particles="0" block icon="check" variant="secondary" appearance="outline" disabled>Em uso</pw-button>':'<pw-button size="md" fx="none" particles="0" block variant="primary" data-use="'+it.id+'">Usar no perfil</pw-button>');
     return b.join('')}
   _use(id){var it=this._it(id),p=this._d.player;if(!it||!this._usable(it))return;p.equip[it.type]=id;this.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{equip:Object.assign({},p.equip),theme:p.theme||''}}));this._body()}
@@ -9145,7 +9164,7 @@ class PWWidgetProfile extends HTMLElement{
     b.querySelectorAll('.pwpf-parts pw-list-item').forEach(x=>x.toggleAttribute('selected',x.getAttribute('value')===this._part));
     var pv=b.querySelector('.pwpf-prev');pv.className='pwpf-prev pwpf-prev-'+this._part;
     pv.innerHTML=this._part==='theme'?'<div class="pwpf-themeprev"'+(cur==='preto'?' data-pw-palette="preto"':cur?' data-pw-theme="'+E(cur)+'"':'')+'>'+this._banner(p.equip,560,124)+'<div class="pwpf-themeprev-row"><pw-button variant="primary" size="md" fx="none" particles="0">Botão</pw-button><pw-tabs><pw-tab selected>Aba</pw-tab><pw-tab>Outra</pw-tab></pw-tabs><pw-badge tone="brand">Lendário</pw-badge></div></div>':
-      this._part==='outfit'?'<img class="pwpf-pz-outfit" src="'+E((this._it(p.equip.outfit)||{}).src||'')+'" alt="">':['banner','ring','ball'].includes(this._part)?this._banner(p.equip,640,140,true):this._card(p.equip,262,558);
+      this._part==='outfit'?'<span class="pwpf-pz-outfit">'+this._outfit(this._it(p.equip.outfit))+'</span>':['banner','ring','ball'].includes(this._part)?this._banner(p.equip,640,140,true):this._card(p.equip,262,558);
     b.querySelector('.pwpf-legend').innerHTML=sel?'<strong>'+E(sel.it?sel.it.name:sel.name)+'</strong>'+(sel.it?this._rar(sel.it)+this._novo(sel.it):'')+(sel.it&&sel.it.origin?'<span>'+E(sel.it.origin)+'</span>':''):'<span>Nenhum conjunto completo equipado</span>';
     b.querySelector('.pwpf-opts-t').textContent=part[1];b.querySelector('.pwpf-opts-n').textContent=ops.length+' '+(ops.length===1?'opção':'opções');
     var GR={pkreal:'Pokémon · Realismo',pkds:'Pokémon · Desenho'},GO={pkreal:0,pkds:1},ordered=this._part==='frame'?ops.slice().sort((a,c)=>(GO[a.group]??2)-(GO[c.group]??2)||a.i-c.i):ops;

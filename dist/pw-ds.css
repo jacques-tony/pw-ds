@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.167.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.168.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -4244,7 +4244,6 @@ pw-widget-profile .pwpf-actor{display:flex;flex-direction:column;align-items:cen
 pw-widget-profile .pwpf-actor-row{display:flex;align-items:flex-end;justify-content:center;gap:var(--pw-space-2)}
 pw-widget-profile .pwpf-actor-back{margin-bottom:-60px;opacity:.95}
 pw-widget-profile .pwpf-trainer{position:relative;display:flex;flex-direction:column;align-items:center}
-pw-widget-profile .pwpf-trainer>img{width:192px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 6px 8px color-mix(in srgb,var(--pw-black) 55%,transparent))}
 pw-widget-profile .pwpf-actor-tag{display:flex;flex-direction:column;align-items:center;gap:var(--pw-space-1);margin-bottom:var(--pw-space-1);text-align:center;white-space:nowrap}
 pw-widget-profile .pwpf-actor-tag b{font:800 var(--pw-font-size-xl)/1.1 var(--pw-font-body);color:var(--pw-text-primary);text-shadow:var(--pw-shadow-text-strong)}
 pw-widget-profile .pwpf-actor-tag small{font:var(--pw-text-label-md);color:var(--pw-text-body);text-shadow:var(--pw-shadow-text-strong)}
@@ -4259,10 +4258,28 @@ pw-widget-profile .pwpf-info .pwpf-lv-n{font-size:72px}
 pw-widget-profile .pwpf-info .pwpf-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pw-space-3)}
 pw-widget-profile .pwpf-info .pwpf-tlist{flex:1;min-height:120px}
 pw-widget-profile .pwpf-info .pwpf-row{padding:var(--pw-space-2-5,10px) 0}
-pw-widget-profile .pwpf-pz-outfit{width:220px;height:auto;image-rendering:pixelated}
 pw-widget-profile .pwpf-info .pwpf-medals{gap:var(--pw-space-2);flex-wrap:nowrap}
 pw-widget-profile .pwpf-info .pwpf-medal{width:44px;height:44px}
 pw-widget-profile .pwpf-info .pwpf-medal :is(pw-icon,.pwpf-ic){width:20px;height:20px}
+/* v14: cena limitada à largura dos painéis (fundo do jogo aparece fora), treinador com a sprite do jogo */
+pw-widget-profile .pwpf-scene{inset:0 max(var(--pw-space-16),11%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+pw-widget-profile .pwpf-scene>video{-webkit-mask-image:none;mask-image:none}
+pw-widget-profile .pwpf-scene::after{background:radial-gradient(ellipse 60% 64% at 50% 50%,transparent 50%,color-mix(in srgb,var(--pw-black) 45%,transparent) 82%,color-mix(in srgb,var(--pw-black) 75%,transparent) 100%)}
+pw-widget-profile .pwpf-spr{display:block;width:64px;height:64px;flex:none;background-repeat:no-repeat;background-size:400% 300%;background-position:66.666% 0;image-rendering:pixelated;transform:scale(1.7);transform-origin:50% 100%}
+pw-widget-profile .pwpf-trainer .pwpf-spr{margin-top:46px;filter:drop-shadow(0 4px 4px color-mix(in srgb,var(--pw-black) 55%,transparent))}
+pw-widget-profile .pwpf-actor-tag{gap:1px;margin-bottom:0}
+pw-widget-profile .pwpf-actor-tag>*{text-shadow:1px 0 var(--pw-black),-1px 0 var(--pw-black),0 1px var(--pw-black),0 -1px var(--pw-black),1px 1px var(--pw-black),-1px -1px var(--pw-black)}
+pw-widget-profile .pwpf-actor-tag small{font:700 15px/1.15 var(--pw-font-body);color:var(--pwpf-r)}
+pw-widget-profile .pwpf-actor-tag b{font:700 16px/1.15 var(--pw-font-body);color:var(--pw-status-success)}
+pw-widget-profile .pwpf-actor-tag i{display:block;width:40px;height:5px;margin-top:3px;background:var(--pw-status-success);box-shadow:0 0 0 1px var(--pw-black)}
+pw-widget-profile .pwpf-actor-row{align-items:flex-end;gap:var(--pw-space-6)}
+pw-widget-profile .pwpf-actor-back{margin-bottom:var(--pw-space-2)}
+pw-widget-profile .pwpf-v-out{display:grid;place-items:center;width:64px;height:80px}
+pw-widget-profile .pwpf-v-out .pwpf-spr{transform:scale(1.1)}
+pw-widget-profile .pwpf-pz-outfit{display:grid;place-items:end center;height:260px}
+pw-widget-profile .pwpf-pz-outfit .pwpf-spr{transform:scale(3.2)}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

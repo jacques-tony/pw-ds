@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.168.0
+- `pw-widget-profile` (Perfil): treinador da cena usa a mesma sprite e escala do personagem do jogo (folha 4×3 de 64px em 1.7×, `items[].sheet` + `ox`/`oy`), com o nome no estilo do mapa (título colorido, nome verde e barra). Pokémon destacados um pouco menores. A cena vai só até a largura dos painéis; fora dela aparece o fundo do jogo. O terceiro Pokémon fica acima do nome, sem cobrir.
+- Vitrine: "Destacar no perfil" também nos Pokémon normais.
+
 ## 0.167.0
 - `pw-widget-profile` (Perfil): nova aba no estilo da referência. Cena em vídeo (`data.scene` = {video, poster, w, h}) em 100% de escala no centro, com sombra nas bordas; o treinador (`equip.outfit`) fica no centro da cena com nome, nível e guilda, o título destacado (ou o equipado) sobre o nome e até 3 Pokémon destacados ao redor (clicáveis). Card do personagem à esquerda e painel de informações à direita (nível, VIP, Casa, Treinador desde, Coleção, Títulos e Medalhas). O vídeo pausa fora da aba Perfil e ao fechar.
 - Nova coleção `pokemon` (sprites animados) e nova peça "Roupa" no Personalizar.
