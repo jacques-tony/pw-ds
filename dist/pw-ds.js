@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.165.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.166.0 — https://github.com/jacques-tony/pw-ds */
 (function(){
 if(window.PWDS&&window.PWDS.version)return;
 /* estilos embutidos: basta este <script> (funciona também em páginas que não podem carregar CSS externo) */
@@ -2866,7 +2866,7 @@ class PWWidgetProfile extends HTMLElement{
       case 'ring':return this._ring(it,this._it(eq.ball),where==='det'?120:60);
       case 'set':{var pt=it.parts||{};return '<span class="pwpf-v-set">'+this._ring(this._it(pt.ring),this._it(eq.ball),where==='det'?110:58)+'</span>'}
       case 'character':return where==='det'?'<img class="pwpf-v-port" src="'+E(it.portrait||it.src)+'" alt="">':'<img class="pwpf-v-img" src="'+E(it.src||it.portrait)+'" alt="">';
-      default:if(it.px)return this._px(it,{det:200,dest:160,prev:48}[where]||128,{det:3.2,dest:2.6,prev:1}[where]||2.5);return '<img class="pwpf-v-img" src="'+E(it.src)+'" alt="">'}}
+      default:if(it.px)return this._px(it,{det:200,dest:110,prev:48}[where]||128,{det:3.2,dest:2,prev:1}[where]||2.5);return '<img class="pwpf-v-img" src="'+E(it.src)+'" alt="">'}}
   /* ---------- casca ---------- */
   _render(){if(!this._init)return;var d=this._d,p=d.player,ro=this._ro();this._theme(p.theme);
     this.querySelector('.pwpf-name').textContent=p.name;this.querySelector('.pwpf-sub').textContent=ro?'Perfil de outro jogador · só para ver':'Seu perfil';
@@ -2904,7 +2904,7 @@ class PWWidgetProfile extends HTMLElement{
       '<section class="pwpf-main pw-scroll"><div class="pwpf-pgrp"><div class="pwpf-lv"><b class="pwpf-lv-n">'+E(p.level)+'</b><div class="pwpf-lv-t"><small>Nível do treinador</small><span>Rank '+E(p.rank)+'º entre os treinadores</span>'+(p.status||ro?'<span class="pwpf-lv-st">'+(p.status?'<span class="pwpf-online">'+E(p.status)+'</span>':'')+(ro?'<pw-badge size="sm" appearance="outline">Só para ver</pw-badge>':'')+'</span>':'')+'</div></div>'+
       '<div class="pwpf-rows">'+rows.map(r=>'<div class="pwpf-row"><span class="pwpf-row-l">'+PWPF_IC(r[0])+E(r[1])+'</span><b>'+E(r[2])+'</b></div>').join('')+'</div></div>'+
       (col?'<div class="pwpf-pgrp">'+this._sec('Coleção')+'<div class="pwpf-cols">'+col+'</div></div>':'')+
-      '<div class="pwpf-pgrp" style="--pwpf-dh:'+Math.round(this._csz()[1]*.36)+'px">'+this._sec('Destaques','<small>'+(ro?'escolhidos pelo jogador':p.highlights.length+' de 3 · escolhidos na Vitrine')+'</small>')+this._dest()+'</div></section>'+
+      '<div class="pwpf-pgrp" style="--pwpf-dh:'+Math.round(this._csz()[1]*.29)+'px">'+this._sec('Destaques','<small>'+(ro?'escolhidos pelo jogador':p.highlights.length+' de 3 · escolhidos na Vitrine')+'</small>')+this._dest()+'</div></section>'+
       '<section class="pwpf-c3">'+this._sec('Títulos','<small>'+ts.length+'</small>')+'<div class="pwpf-tlist pw-scroll">'+(tl||'<span class="pwpf-note">Nenhum título ainda.</span>')+'</div>'+
       (md?this._sec('Medalhas','<pw-badge size="sm" appearance="outline">próxima etapa</pw-badge>')+'<div class="pwpf-medals">'+md+'</div>':'')+'</section>'}
   /* ---------- Vitrine ---------- */
@@ -3309,5 +3309,5 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
  var oConf=P.confirm;P.confirm=function(){this._ok=1;var r=oConf.apply(this,arguments);if(!this.hidden)this._ok=0;return r};
  P.close=function(){clearInterval(this._wt2);if(this.hasAttribute('full')&&!this._ok&&this._init0)this._applyS(this._init0);this._ok=0;var r=oClose.apply(this,arguments);this.removeAttribute('full');return r};
 })();
-window.PWDS=Object.assign(window.PWDS||{},{version:"0.165.0"});
+window.PWDS=Object.assign(window.PWDS||{},{version:"0.166.0"});
 })();

@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.166.0
+- `pw-widget-profile` (Perfil): destaques mais 20% mais baixos, alinhados à base do card; sprites dos destaques um pouco menores para não encostar no nome.
+
 ## 0.165.0
 - `pw-widget-profile` (Perfil): destaques 25% mais baixos, ainda alinhados à base do card; o card usa toda a altura da área (sem a folga de 14px).
 
