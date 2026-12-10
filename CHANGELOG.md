@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.147.0
+- `pw-widget-profile`: saiu "Próximas metas" (e `player.goals`). Os destaques ganharam mais espaço: vêm primeiro, ocupam a maior parte da linha, cards mais altos com a arte maior. Corrigido o cabeçalho da Vitrine (título, contagem e controles), que quebrava por uma classe repetida. Títulos em texto não repetem mais o nome embaixo.
+
 ## 0.146.0
 - `pw-widget-profile`: nova aba Perfil. Card do personagem maior à esquerda; nome, rank, guilda e status online; progresso total da coleção; ações sociais no perfil de outro jogador (Adicionar amigo, Sussurrar, Propor troca, Desafiar, Convidar para a guilda, mais) com o evento `action`; banner; Números em destaque; 3 destaques com o nome real do título; Próximas metas (`player.goals`); e o progresso de cada coleção em anel (posse/total, `categories[].total` opcional). Botões Perfil e Vitrine à esquerda do topo.
 

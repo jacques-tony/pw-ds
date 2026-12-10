@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.146.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.147.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -3993,22 +3993,21 @@ pw-widget-profile .pwpf-total-r{display:flex;align-items:center;gap:var(--pw-spa
 pw-widget-profile .pwpf-total-r pw-progress{flex:1}
 pw-widget-profile .pwpf-total-r b{font:700 var(--pw-font-size-3xl)/1 var(--pw-font-body);color:var(--pw-text-primary);font-variant-numeric:tabular-nums}
 pw-widget-profile .pwpf-acts{display:flex;flex-wrap:wrap;gap:var(--pw-space-2)}
-pw-widget-profile .pwpf-mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:var(--pw-space-8)}
-pw-widget-profile .pwpf-mid.has-goals{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1fr)}
+pw-widget-profile .pwpf-row2{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:var(--pw-space-10);align-items:start}
 pw-widget-profile .pwpf-blk{display:flex;flex-direction:column;gap:var(--pw-space-3);min-width:0}
 pw-widget-profile .pwpf-nums{display:grid;grid-template-columns:1fr 1fr;gap:var(--pw-space-4) var(--pw-space-6)}
 pw-widget-profile .pwpf-numc{display:flex;flex-direction:column;gap:var(--pw-space-1)}
 pw-widget-profile .pwpf-numc small{display:inline-flex;align-items:center;gap:var(--pw-space-1-5,6px);font:var(--pw-text-label-md);color:var(--pw-text-muted)}
 pw-widget-profile .pwpf-numc small pw-icon{width:14px;height:14px;color:var(--pw-text-accent)}
 pw-widget-profile .pwpf-numc b{font:700 var(--pw-font-size-3xl)/1.1 var(--pw-font-body);color:var(--pw-text-primary);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-pw-widget-profile .pwpf-mid pw-card.pwpf-dest,pw-widget-profile .pwpf-mid .pwpf-dest-empty{height:170px}
-pw-widget-profile .pwpf-goals{display:flex;flex-direction:column;gap:var(--pw-space-3);padding:var(--pw-space-4);border-radius:var(--pw-radius-lg);background:var(--pw-surface-raised)}
-pw-widget-profile .pwpf-goal{display:grid;grid-template-columns:auto 1fr;gap:var(--pw-space-3);align-items:start}
-pw-widget-profile .pwpf-goal-ic pw-icon{width:18px;height:18px;color:var(--pw-text-accent);margin-top:2px}
-pw-widget-profile .pwpf-goal>div{display:flex;flex-direction:column;gap:var(--pw-space-1-5,6px);min-width:0}
-pw-widget-profile .pwpf-goal-t{display:flex;justify-content:space-between;gap:var(--pw-space-2)}
-pw-widget-profile .pwpf-goal-t b{font:var(--pw-text-label-lg);color:var(--pw-text-primary)}
-pw-widget-profile .pwpf-goal-t span,pw-widget-profile .pwpf-goal small{font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+/* destaques em destaque: cards altos, arte grande, nome legível */
+pw-widget-profile .pwpf-blk-dest pw-card.pwpf-dest,pw-widget-profile .pwpf-blk-dest .pwpf-dest-empty{height:236px}
+pw-widget-profile .pwpf-blk-dest .pwpf-dests{gap:var(--pw-space-4)}
+pw-widget-profile .pwpf-blk-dest .pwpf-dest-vis .pwpf-v-img{max-height:130px}
+pw-widget-profile .pwpf-blk-dest .pwpf-dest-vis .pwpf-plate{transform:scale(1.5)}
+pw-widget-profile .pwpf-blk-dest .pwpf-dest-vis .pwpf-v-frame{transform:scale(1.55);transform-origin:center}
+pw-widget-profile .pwpf-blk-dest .pwpf-dest-name{font:var(--pw-text-title-sm)}
+pw-widget-profile .pwpf-row2 .pwpf-nums{row-gap:var(--pw-space-5)}
 pw-widget-profile .pwpf-pcts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:var(--pw-space-3)}
 pw-widget-profile pw-card.pwpf-pctc{width:auto;height:150px}
 pw-widget-profile pw-card.pwpf-pctc>.pwc-content{padding:var(--pw-space-3);gap:var(--pw-space-1);align-items:center;justify-content:center;text-align:center}
