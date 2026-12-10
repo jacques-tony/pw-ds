@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.185.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.186.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -4439,6 +4439,34 @@ pw-widget-profile .pwpf-pcoll{max-width:340px;width:100%;align-self:center}
 pw-widget-profile .pwpf-pright .pwpf-cols{gap:var(--pw-space-1)}
 pw-widget-profile .pwpf-pright .pwpf-colst{gap:0;padding:0}
 pw-widget-profile .pwpf-pright .pwpf-colst>:is(pw-icon,.pwpf-ic){width:26px;height:26px;margin-bottom:2px}
+/* v26: blocos em cards translúcidos; card | nível+informações | coleção+títulos+medalhas | pedestal */
+pw-widget-profile .pwpf-body.pwpf-perfil{grid-template-columns:auto 300px 380px minmax(360px,480px);justify-content:center;align-content:center;align-items:stretch;gap:var(--pw-space-4);padding-top:0}
+pw-widget-profile .pwpf-perfil>.pwpf-c1{align-self:stretch;display:flex;align-items:stretch}
+pw-widget-profile .pwpf-pmid,pw-widget-profile .pwpf-pright{align-self:stretch;display:flex;flex-direction:column;gap:var(--pw-space-4);min-width:0}
+pw-widget-profile .pwpf-pmid>.pwpf-bx-info{flex:1}
+pw-widget-profile .pwpf-pright>.pwpf-bx-med{flex:1}
+pw-widget-profile pw-card.pwpf-box{width:auto;height:auto;border-radius:var(--pw-radius-lg);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+pw-widget-profile pw-card.pwpf-box>svg.pwc-frame{opacity:.72}
+pw-widget-profile pw-card.pwpf-box>.pwc-content{padding:var(--pw-space-4);gap:var(--pw-space-3);height:100%;justify-content:flex-start}
+pw-widget-profile .pwpf-box .pwpf-secc{margin:0}
+pw-widget-profile .pwpf-bx-lv>.pwc-content{align-items:center;gap:var(--pw-space-1)}
+pw-widget-profile .pwpf-bx-lv .pwpf-lv-big{font-size:56px;line-height:1}
+pw-widget-profile .pwpf-box .pwpf-rows{margin:0}
+pw-widget-profile .pwpf-pcoll{max-width:none;width:auto;align-self:stretch}
+pw-widget-profile .pwpf-box .pwpf-cols{margin:0;gap:var(--pw-space-2)}
+pw-widget-profile .pwpf-box .pwpf-tcards{margin:0}
+pw-widget-profile .pwpf-bx-med>.pwc-content{justify-content:flex-start}
+pw-widget-profile .pwpf-pstage{position:relative;align-self:center;min-width:0;width:100%;display:block}
+pw-widget-profile .pwpf-pstage .pwpf-scenebox{margin:0}
+/* v26b: blocos preenchem a altura do card sem vazios */
+pw-widget-profile .pwpf-body.pwpf-perfil{grid-template-columns:auto 280px 360px minmax(380px,520px)}
+pw-widget-profile .pwpf-pright>.pwpf-bx-med{flex:none}
+pw-widget-profile .pwpf-pright>.pwpf-bx-tit{flex:1}
+pw-widget-profile .pwpf-bx-tit .pwpf-tcards{flex:1;align-items:stretch}
+pw-widget-profile .pwpf-bx-tit pw-card.pwpf-tcard,pw-widget-profile .pwpf-bx-tit .pwpf-tcard-empty{height:100%}
+pw-widget-profile .pwpf-bx-info .pwpf-rows{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+pw-widget-profile .pwpf-box .pwpf-medals{justify-content:space-between}
+pw-widget-profile .pwpf-box .pwpf-medal{width:48px;height:48px}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

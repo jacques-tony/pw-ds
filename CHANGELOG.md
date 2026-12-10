@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.186.0
+
+- `pw-widget-profile` Perfil: Nível, Informações, Coleção, Títulos em destaque e Medalhas em `pw-card` translúcidos (glow off, blur de fundo); o pedestal fica fora de card. Layout em 4 colunas alinhadas à altura do card do personagem.
+
 ## 0.185.0
 
 - `pw-widget-profile`: com 3 destaques, destacar um novo tira o primeiro que foi destacado (vale para títulos e Pokémon).
