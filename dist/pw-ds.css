@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.155.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.156.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -3763,7 +3763,7 @@ pw-dialog.pwmm-mk .pwd-foot pw-button{flex:1}pw-dialog.pwmm-mk .pwd-foot pw-butt
 /* perfil em tela cheia: cobre o jogo com o fundo escurecido e desfocado, deixando ver um pouco dele */
 pw-widget-profile{position:absolute;inset:0;z-index:600;display:block;font-family:var(--pw-font-body);color:var(--pw-text-body)}
 pw-widget-profile[hidden]{display:none}
-pw-widget-profile .pwpf-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--pw-surface-base) 72%,transparent);backdrop-filter:blur(6px) saturate(.9);-webkit-backdrop-filter:blur(6px) saturate(.9)}
+pw-widget-profile .pwpf-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--pw-surface-base) 82%,transparent);backdrop-filter:blur(6px) saturate(.9);-webkit-backdrop-filter:blur(6px) saturate(.9)}
 pw-widget-profile .pwpf-shell{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:var(--pw-space-6) var(--pw-space-16) var(--pw-space-5);gap:var(--pw-space-6);box-sizing:border-box}
 pw-widget-profile[open] .pwpf-shell{animation:pwpf-in .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pwpf-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

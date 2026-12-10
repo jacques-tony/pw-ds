@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.156.0
+- `pw-widget-profile`: fundo do perfil (véu sobre o jogo) 10% mais escuro.
+
 ## 0.155.0
 - `pw-widget-profile` (Perfil): a coluna do meio vira 3 blocos (nível e dados, Coleção, Destaques) com o espaço distribuído entre eles; destaques 10% mais baixos e alinhados à base do card da esquerda.
 
