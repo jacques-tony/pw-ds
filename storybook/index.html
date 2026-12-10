@@ -4319,6 +4319,8 @@ pw-widget-profile .pwpf-row-l>:is(pw-icon,.pwpf-ic),pw-widget-profile .pwpf-cols
 pw-widget-profile .pwpf-shell{padding:var(--pw-space-16) max(var(--pw-space-16),11%) var(--pw-space-8);gap:var(--pw-space-8)}
 pw-widget-profile .pwpf-vitrine .pwpf-vlist .pwpf-grid-fr{grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--pw-space-3)}
 pw-widget-profile pw-card.pwpf-size>.pwc-content{min-height:180px;padding:var(--pw-space-5) var(--pw-space-4) var(--pw-space-4)}
+pw-widget-profile .pwpf-perfil .pwpf-cardwrap,pw-widget-profile .pwpf-vitrine .pwpf-cardwrap{padding:0}
+pw-widget-profile .pwpf-body{overflow:visible}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9024,7 +9026,7 @@ class PWWidgetProfile extends HTMLElement{
   _dest(){var p=this._d.player,ro=this._ro(),E=pwEsc,v=p.highlights.slice(0,3).map(id=>this._it(id)).filter(Boolean);
     var c=v.map(it=>'<pw-card glow="false" interactive class="pwpf-dest" data-item="'+it.id+'" data-open="1" aria-label="'+E(it.name)+': ver descrição"><span class="pwpf-dest-vis">'+this._vis(it,'dest')+'</span><span class="pwpf-dest-name">'+(it.type==='title'?'Título':E(it.name))+'</span>'+this._rtxt(it)+this._rbar(it)+'</pw-card>');
     while(c.length<3)c.push('<div class="pwpf-dest-empty">'+PWPF_IC('star')+'<span>'+(ro?'Vazio':'Escolha na Vitrine')+'</span></div>');return '<div class="pwpf-dests">'+c.join('')+'</div>'}
-  _csz(){var b=this.querySelector('.pwpf-body'),h=b&&b.clientHeight||660;h=Math.max(380,h-14);return [Math.round(h*.46),Math.round(h)]}
+  _csz(){var b=this.querySelector('.pwpf-body'),h=b&&b.clientHeight||660;h=Math.max(380,h-2);return [Math.round(h*.46),Math.round(h)]}
   _catId(type){var c=this._d.categories.find(c=>c.type===type);return c?c.id:''}
   /* aba Perfil: card do personagem | nível, dados, coleção e destaques | títulos e medalhas */
   _perfil(){var d=this._d,p=d.player,E=pwEsc,eq=p.equip,ro=this._ro();
@@ -9037,7 +9039,7 @@ class PWWidgetProfile extends HTMLElement{
       '<section class="pwpf-main pw-scroll"><div class="pwpf-pgrp"><div class="pwpf-lv"><b class="pwpf-lv-n">'+E(p.level)+'</b><div class="pwpf-lv-t"><small>Nível do treinador</small><span>Rank '+E(p.rank)+'º entre os treinadores</span>'+(p.status||ro?'<span class="pwpf-lv-st">'+(p.status?'<span class="pwpf-online">'+E(p.status)+'</span>':'')+(ro?'<pw-badge size="sm" appearance="outline">Só para ver</pw-badge>':'')+'</span>':'')+'</div></div>'+
       '<div class="pwpf-rows">'+rows.map(r=>'<div class="pwpf-row"><span class="pwpf-row-l">'+PWPF_IC(r[0])+E(r[1])+'</span><b>'+E(r[2])+'</b></div>').join('')+'</div></div>'+
       (col?'<div class="pwpf-pgrp">'+this._sec('Coleção')+'<div class="pwpf-cols">'+col+'</div></div>':'')+
-      '<div class="pwpf-pgrp" style="--pwpf-dh:'+Math.round(this._csz()[1]*.48)+'px">'+this._sec('Destaques','<small>'+(ro?'escolhidos pelo jogador':p.highlights.length+' de 3 · escolhidos na Vitrine')+'</small>')+this._dest()+'</div></section>'+
+      '<div class="pwpf-pgrp" style="--pwpf-dh:'+Math.round(this._csz()[1]*.36)+'px">'+this._sec('Destaques','<small>'+(ro?'escolhidos pelo jogador':p.highlights.length+' de 3 · escolhidos na Vitrine')+'</small>')+this._dest()+'</div></section>'+
       '<section class="pwpf-c3">'+this._sec('Títulos','<small>'+ts.length+'</small>')+'<div class="pwpf-tlist pw-scroll">'+(tl||'<span class="pwpf-note">Nenhum título ainda.</span>')+'</div>'+
       (md?this._sec('Medalhas','<pw-badge size="sm" appearance="outline">próxima etapa</pw-badge>')+'<div class="pwpf-medals">'+md+'</div>':'')+'</section>'}
   /* ---------- Vitrine ---------- */

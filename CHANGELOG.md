@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.165.0
+- `pw-widget-profile` (Perfil): destaques 25% mais baixos, ainda alinhados à base do card; o card usa toda a altura da área (sem a folga de 14px).
+
 ## 0.164.0
 - `pw-widget-profile`: proporção da tela como a referência — 11% de respiro em cada lateral e mais espaço em cima; tudo se ajusta à altura sem rolagem da tela (card, colunas e grades). Molduras da Vitrine em uma linha de 5 e bloco de tamanhos mais baixo.
 
