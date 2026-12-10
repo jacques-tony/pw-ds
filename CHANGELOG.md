@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.176.0
+- `pw-widget-profile` (Perfil): nuvens já começam sobre a cena (passando por cima do treinador e dos Pokémon) e com opacidade maior (26%).
+
 ## 0.175.0
 - `pw-widget-profile` (Perfil): degradê orgânico da cena some antes de qualquer borda reta; treinador e Pokémon centralizados na cena; nuvens com opacidade bem baixa passam devagar por cima da cena e por baixo dos painéis, para a esquerda e para a direita (param com "reduzir movimento").
 
