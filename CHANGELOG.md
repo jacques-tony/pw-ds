@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.155.0
+- `pw-widget-profile` (Perfil): a coluna do meio vira 3 blocos (nível e dados, Coleção, Destaques) com o espaço distribuído entre eles; destaques 10% mais baixos e alinhados à base do card da esquerda.
+
 ## 0.154.0
 - `pw-widget-profile` (Vitrine): item selecionado usa o estado selecionado do card com a borda clara em todas as coleções (Shinies a Personagens); selo "Destacado" no lugar da estrela; no detalhe, o fundo aparece como um recorte ocupando toda a largura; blocos de tamanhos sem as legendas.
 - Card do personagem com degradê mais forte atrás do nome e do título, para contraste.
