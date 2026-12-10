@@ -4400,21 +4400,6 @@ pw-widget-profile .pwpf-pinfo .pwpf-cols{grid-template-columns:repeat(2,minmax(0
 pw-widget-profile .pwpf-pinfo .pwpf-lv{align-items:center}
 pw-widget-profile .pwpf-pinfo .pwpf-lv-n{font-size:96px}
 pw-widget-profile .pwpf-pinfo .pwpf-row{padding:var(--pw-space-3) 0}
-/* v17: cena como pedestal 3D — o vídeo é o topo de uma ilha em perspectiva com laterais de terra */
-pw-widget-profile .pwpf-perfil .pwpf-stage2{-webkit-mask-image:none;mask-image:none;overflow:visible}
-pw-widget-profile .pwpf-isl{position:absolute;left:8%;right:8%;top:2%;bottom:5%;filter:drop-shadow(0 28px 26px color-mix(in srgb,var(--pw-black) 70%,transparent))}
-pw-widget-profile .pwpf-isl>i,pw-widget-profile .pwpf-isl>.pwpf-vidslot{position:absolute;inset:0;clip-path:polygon(50% 0%,60% 6%,66% 3%,78% 10%,76% 16%,90% 23%,100% 33%,94% 37%,100% 46%,88% 55%,92% 61%,78% 70%,72% 67%,62% 76%,66% 82%,54% 90%,50% 97%,42% 92%,36% 95%,22% 86%,26% 81%,10% 72%,14% 66%,0% 56%,8% 49%,2% 42%,14% 33%,12% 26%,26% 19%,34% 21%,42% 10%)}
-pw-widget-profile .pwpf-isl>.s1{transform:translateY(8px);background:color-mix(in srgb,var(--pw-orange-900) 75%,var(--pw-black))}
-pw-widget-profile .pwpf-isl>.s2{transform:translateY(18px);background:color-mix(in srgb,var(--pw-orange-900) 55%,var(--pw-black))}
-pw-widget-profile .pwpf-isl>.s3{transform:translateY(30px);background:color-mix(in srgb,var(--pw-orange-900) 38%,var(--pw-black))}
-pw-widget-profile .pwpf-isl>.s4{transform:translateY(40px);background:color-mix(in srgb,var(--pw-orange-900) 22%,var(--pw-black))}
-pw-widget-profile .pwpf-isl>.s1,pw-widget-profile .pwpf-isl>.s2,pw-widget-profile .pwpf-isl>.s3{background-image:repeating-linear-gradient(90deg,transparent 0 18px,color-mix(in srgb,var(--pw-black) 18%,transparent) 18px 22px)}
-pw-widget-profile .pwpf-isl>.pwpf-vidslot{overflow:hidden;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pw-white) 12%,transparent)}
-pw-widget-profile .pwpf-isl>.pwpf-vidslot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--pw-white) 6%,transparent),transparent 30%,transparent 70%,color-mix(in srgb,var(--pw-black) 30%,transparent))}
-pw-widget-profile .pwpf-perfil .pwpf-mon-l{left:36%;top:76%}
-pw-widget-profile .pwpf-perfil .pwpf-mon-r{left:66%;top:76%}
-pw-widget-profile .pwpf-perfil .pwpf-mon-b{left:52%;top:44%}
-pw-widget-profile .pwpf-perfil .pwpf-trainer{top:66%}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9127,9 +9112,9 @@ class PWWidgetProfile extends HTMLElement{
   _mon(it,slot){var w=it.px?it.px[0]:96,h=it.px?it.px[1]:96,k=it.anim?.6:2.2;return '<span class="pwpf-mon pwpf-mon-'+slot+'" data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+pwEsc(it.name)+': ver descrição"><img src="'+pwEsc(it.src)+'" alt="" style="width:'+Math.round(w*k)+'px;height:'+Math.round(h*k)+'px"><span class="pwpf-mon-tag"><span class="pwpf-r-'+this._rk(it)+'">'+PWPF_IC('sparkles')+'</span>'+pwEsc(it.short||it.name)+'</span></span>'}
   /* treinador como no mapa do jogo: folha de sprite 4×3 de 64px (frame de frente) */
   _outfit(of,cls){if(!of)return '';var E=pwEsc;return of.sheet?'<span class="pwpf-spr'+(cls?' '+cls:'')+'" role="img" aria-label="'+E(of.name)+'" style="background-image:url(\''+E(of.sheet)+'\');translate:'+(+of.ox||0)+'px '+(+of.oy||0)+'px"></span>':'<img class="pwpf-spr-img" src="'+E(of.src||'')+'" alt="'+E(of.name||'')+'">'}
-  /* cena: o vídeo vira o topo de uma ilha em perspectiva (pedestal com bordas 3D), treinador no centro e até 3 Pokémon destacados em volta; o título destacado fica sobre o treinador */
+  /* cena: vídeo com bordas macias e orgânicas (sem card), treinador no centro e até 3 Pokémon destacados em volta; o título destacado fica sobre o treinador */
   _stage(){var p=this._d.player,E=pwEsc,eq=p.equip,hl=p.highlights.map(id=>this._it(id)).filter(Boolean),pk=hl.filter(i=>i.type==='pokemon'||i.type==='shiny'),ht=hl.find(i=>i.type==='title'),of=this._it(eq.outfit),sl=pk.length===1?['b']:['l','r','b'];
-    return '<section class="pwpf-stage2"><div class="pwpf-isl" aria-hidden="true"><i class="s4"></i><i class="s3"></i><i class="s2"></i><i class="s1"></i><div class="pwpf-vidslot"></div></div>'+pk.slice(0,3).map((it,i)=>this._mon(it,sl[i])).join('')+
+    return '<section class="pwpf-stage2"><div class="pwpf-vidslot"></div>'+pk.slice(0,3).map((it,i)=>this._mon(it,sl[i])).join('')+
       '<span class="pwpf-trainer">'+(ht?'<span class="pwpf-actor-tag">'+this._titleTxt(ht,'sm')+'</span>':'')+this._outfit(of)+'</span></section>'}
   _perfil(){var d=this._d,p=d.player,E=pwEsc,eq=p.equip,ro=this._ro();
     var rows=[['crown','VIP',p.vip],['home','Casa',p.house],['clock','Treinador desde',p.since]].filter(r=>r[2]!=null&&r[2]!=='');

@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.172.0
+- `pw-widget-profile` (Perfil): volta a cena da 0.170.0 (vídeo sem card, com bordas macias e orgânicas); sai o pedestal 3D da 0.171.0.
+
 ## 0.171.0
 - `pw-widget-profile` (Perfil): a cena vira um pedestal 3D. O vídeo é o topo de uma ilha em perspectiva com contorno em degraus (recorte por `clip-path`), com 4 camadas de terra por baixo formando a lateral e sombra projetada; treinador e Pokémon ficam sobre o topo.
 
