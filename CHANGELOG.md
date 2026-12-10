@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.173.0
+- `pw-widget-profile`: sai o rodapé com "Esc Voltar" e "Até 3 destaques no perfil" no Perfil e na Vitrine; o espaço volta para o conteúdo. O rodapé do Personalizar (Cancelar, Trocar) continua.
+
 ## 0.172.0
 - `pw-widget-profile` (Perfil): volta a cena da 0.170.0 (vídeo sem card, com bordas macias e orgânicas); sai o pedestal 3D da 0.171.0.
 

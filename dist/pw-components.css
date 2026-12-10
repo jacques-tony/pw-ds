@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.172.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.173.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4124,6 +4124,8 @@ pw-widget-profile .pwpf-pinfo .pwpf-cols{grid-template-columns:repeat(2,minmax(0
 pw-widget-profile .pwpf-pinfo .pwpf-lv{align-items:center}
 pw-widget-profile .pwpf-pinfo .pwpf-lv-n{font-size:96px}
 pw-widget-profile .pwpf-pinfo .pwpf-row{padding:var(--pw-space-3) 0}
+pw-widget-profile .pwpf-foot[hidden]{display:none}
+pw-widget-profile .pwpf-shell:has(>.pwpf-foot[hidden]){grid-template-rows:auto minmax(0,1fr)}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

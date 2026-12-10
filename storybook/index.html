@@ -4400,6 +4400,8 @@ pw-widget-profile .pwpf-pinfo .pwpf-cols{grid-template-columns:repeat(2,minmax(0
 pw-widget-profile .pwpf-pinfo .pwpf-lv{align-items:center}
 pw-widget-profile .pwpf-pinfo .pwpf-lv-n{font-size:96px}
 pw-widget-profile .pwpf-pinfo .pwpf-row{padding:var(--pw-space-3) 0}
+pw-widget-profile .pwpf-foot[hidden]{display:none}
+pw-widget-profile .pwpf-shell:has(>.pwpf-foot[hidden]){grid-template-rows:auto minmax(0,1fr)}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9092,7 +9094,7 @@ class PWWidgetProfile extends HTMLElement{
     else{var tb=(k,n,ic)=>'<pw-button size="md" fx="none" particles="0" icon="'+ic+'" data-t="'+k+'" aria-pressed="'+(this._tab===k)+'" '+(this._tab===k?'variant="primary"':'variant="secondary" appearance="outline"')+'>'+n+'</pw-button>';
       tabs.innerHTML='<div class="pwpf-tabbar" role="group" aria-label="Perfil">'+tb('perfil','Perfil','user')+tb('vitrine','Vitrine','star')+'</div>';
       act.innerHTML=(ro?(d.actions||[['friend','Adicionar amigo','user-plus'],['whisper','Sussurrar','chat'],['guild','Convidar p/ guilda','people']]).map((a,i)=>'<pw-button size="md" fx="none" particles="0" icon="'+a[2]+'" data-act="'+a[0]+'" '+(i?'variant="secondary" appearance="outline"':'variant="primary"')+'>'+pwEsc(a[1])+'</pw-button>').join(''):'<pw-button variant="primary" size="md" fx="none" particles="0" icon="pencil" data-o="edit">Personalizar</pw-button>')+'<pw-button variant="secondary" size="md" fx="none" particles="0" icon="close" aria-label="Fechar" data-tip="Fechar (Esc)" data-o="close"></pw-button>';
-      foot.innerHTML='<span><pw-kbd>Esc</pw-kbd>Voltar</span>'+(ro?'':'<span>'+PWPF_IC('star')+'Até 3 destaques no perfil</span>')}
+      foot.innerHTML=''}foot.hidden=!this._mode;
     this._body()}
   _theme(t){var r=this.querySelector('.pwpf-shell');if(!r)return;r.removeAttribute('data-pw-theme');r.removeAttribute('data-pw-palette');if(t==='preto')r.setAttribute('data-pw-palette','preto');else if(t)r.setAttribute('data-pw-theme',t)}
   _body(){var b=this.querySelector('.pwpf-body'),cls='pwpf-body pwpf-'+(this._mode?'pz':this._tab),html=this._mode?this._pzHtml():this._tab==='vitrine'?this._vitrine():this._perfil(),old=!this._mode&&b.className===cls&&b.querySelector('.pwpf-c1 .pwpf-cardbox');
