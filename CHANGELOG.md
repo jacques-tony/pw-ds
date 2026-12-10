@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.151.0
+- `pw-widget-profile`: novo layout. **Perfil** em três colunas: card do personagem (guilda no topo, nome e título embaixo) | nível em destaque com rank, VIP, Casa e Treinador desde, números da Coleção (clicáveis para a Vitrine) e 3 destaques altos com barra da raridade | lista de Títulos (o equipado marcado "Em uso") e Medalhas. **Vitrine**: card à esquerda, `pw-tabs` das coleções com contagem, grade de 4 colunas com barra da raridade e estrela nos destaques, painel de detalhe com "Capturado em"/Origem e o botão Destacar.
+- Títulos viram pílula com contorno na cor da raridade (Lendário laranja, Épico roxo, Raro azul, Comum cinza), no card, na Vitrine e nos destaques.
+- Novos campos opcionais: `player.house`, `player.since`, `player.medals`, `stats[].go`, `items[].px` (sprite em pixel art ampliado sem borrar).
+- O card se ajusta à altura da tela. Dados de exemplo: só as sprites 45° de Pokémon shiny do DS e 5 molduras fantasia novas no lugar das antigas.
+
 ## 0.150.0
 - `pw-widget-profile`: destaques, coleção, painéis laterais, peças da Vitrine e opções do Personalizar usam o card padrão do DS (`pw-card glow="false"`), sólido. Só o fundo principal do perfil continua transparente.
 
