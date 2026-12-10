@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.164.0
+- `pw-widget-profile`: proporção da tela como a referência — 11% de respiro em cada lateral e mais espaço em cima; tudo se ajusta à altura sem rolagem da tela (card, colunas e grades). Molduras da Vitrine em uma linha de 5 e bloco de tamanhos mais baixo.
+
 ## 0.163.0
 - `pw-widget-profile`: todos os ícones do perfil (Perfil, Vitrine, Personalizar e diálogos) usam a biblioteca nova (Line Icon Pack) quando o ícone existe nela; os outros seguem no `pw-icon`. Ícones de VIP, Casa, Treinador desde, Capturas, Pokédex, Shinies e Títulos em amarelo (`--pw-text-accent`).
 - Dados de exemplo: ícones das coleções e dos números trocados por nomes que existem na biblioteca nova (sparkles, crown, gem, palette, user, pokedex).
