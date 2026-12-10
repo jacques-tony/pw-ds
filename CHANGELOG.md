@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.163.0
+- `pw-widget-profile`: todos os ícones do perfil (Perfil, Vitrine, Personalizar e diálogos) usam a biblioteca nova (Line Icon Pack) quando o ícone existe nela; os outros seguem no `pw-icon`. Ícones de VIP, Casa, Treinador desde, Capturas, Pokédex, Shinies e Títulos em amarelo (`--pw-text-accent`).
+- Dados de exemplo: ícones das coleções e dos números trocados por nomes que existem na biblioteca nova (sparkles, crown, gem, palette, user, pokedex).
+
 ## 0.162.0
 - `pw-widget-profile`: trocar de moldura não move nada no card. Nome, título, selo "Prévia", guilda e personagem têm posição fixa (só dependem da largura do card); a moldura desenhada recorta o fundo com `clip-path` em vez de mudar o tamanho dele. Sai o `img9.pad`.
 - Sem piscada: ao trocar o item selecionado, o card é atualizado no lugar e só o que mudou é substituído (as imagens iguais não recarregam).
