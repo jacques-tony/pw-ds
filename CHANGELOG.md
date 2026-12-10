@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.148.0
+- `pw-widget-profile`: o efeito das molduras animadas agora usa a própria arte da moldura como máscara, sem a borda preta em volta. O card do personagem no Perfil e no Personalizar não mostra mais o nome e o rank (já estão no cabeçalho).
+
 ## 0.147.0
 - `pw-widget-profile`: saiu "Próximas metas" (e `player.goals`). Os destaques ganharam mais espaço: vêm primeiro, ocupam a maior parte da linha, cards mais altos com a arte maior. Corrigido o cabeçalho da Vitrine (título, contagem e controles), que quebrava por uma classe repetida. Títulos em texto não repetem mais o nome embaixo.
 

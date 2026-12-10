@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.147.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.148.0 — https://github.com/jacques-tony/pw-ds */
 (function(){
 if(window.PWDS&&window.PWDS.version)return;
 /* estilos embutidos: basta este <script> (funciona também em páginas que não podem carregar CSS externo) */
@@ -2825,7 +2825,7 @@ class PWWidgetProfile extends HTMLElement{
     if(fr.img){var bx=fr.box||[.07,.06,.93,.94],ov=4,aw=w-6+2*ov,ah=h-6+2*ov,Wd=aw/(bx[2]-bx[0]),Hd=ah/(bx[3]-bx[1]);
       if(fr.ratio&&Math.abs((Wd/Hd)/fr.ratio-1)>.06){var s=Math.min(Wd,Hd*fr.ratio);Wd=s;Hd=s/fr.ratio}
       var left=3-ov-bx[0]*Wd+(aw-(bx[2]-bx[0])*Wd)/2,top=3-ov-bx[1]*Hd+(ah-(bx[3]-bx[1])*Hd)/2,st='left:'+left.toFixed(1)+'px;top:'+top.toFixed(1)+'px;width:'+Wd.toFixed(1)+'px;height:'+Hd.toFixed(1)+'px';
-      png='<img class="pwpf-frame-art" src="'+E(fr.img)+'" alt="" style="'+st+'">'+(fr.fx?'<img class="pwpf-fx pwpf-frame-fx" src="'+E(fr.fx)+'" alt="" style="'+st+'">':'');
+      png='<img class="pwpf-frame-art" src="'+E(fr.img)+'" alt="" style="'+st+'">'+(fr.fx?'<img class="pwpf-fx pwpf-frame-fx" src="'+E(fr.fx)+'" alt="" style="'+st+';-webkit-mask:url(\''+E(fr.img)+'\') center/100% 100% no-repeat;mask:url(\''+E(fr.img)+'\') center/100% 100% no-repeat">':'');
       if(fr.measure){var m=fr.measure;nameSt=' style="top:'+Math.max(16,top+m[1]*Hd+3).toFixed(0)+'px;left:'+Math.max(20,left+m[0]*Wd+6).toFixed(0)+'px"';plateSt=' style="bottom:'+Math.max(4,(h-3)-(top+m[3]*Hd)+4).toFixed(0)+'px"'}}
     var fx=fr.effect==='solar'?'<span class="pwpf-solar" aria-hidden="true"></span><span class="pwpf-solar-crown" aria-hidden="true">'+PWPF_IC('crown')+'</span><span class="pwpf-gem g1"></span><span class="pwpf-gem g2"></span><span class="pwpf-gem g3"></span><span class="pwpf-gem g4"></span>':'';
     return '<div class="pwpf-cardbox" style="width:'+w+'px;height:'+h+'px">'+fx+png+'<pw-card class="pwpf-card'+(fr.img?' pwpf-card-art':'')+'" variant="tech" glow="false"'+(fr.theme?' theme="'+E(fr.theme)+'"':'')+(fr.tone?' tone="'+E(fr.tone)+'"':'')+' style="width:'+w+'px;height:'+h+'px">'+
@@ -2878,7 +2878,7 @@ class PWWidgetProfile extends HTMLElement{
     var nums=[['trophy','Rank','#'+p.rank],['crown','VIP',p.vip]].concat((p.stats||[]).map(s=>[s.icon||'star',s.label,s.value]));
     var col=cats.map(c=>{var n=(p.owned[c.id]||[]).length,t=this._total(c),v=Math.min(100,Math.round(n/t*100));
       return '<pw-card variant="tertiary" glow="false" interactive class="pwpf-pctc" data-go="'+c.id+'" aria-label="'+E(c.name)+': '+n+' de '+t+'" data-tip="Ver '+E(c.name)+' na Vitrine"><span class="pwpf-pct-w">'+this._ringPct(v)+'</span><b class="pwpf-pctc-t">'+E(c.short||c.name)+'</b><span class="pwpf-pctc-n">'+n+' de '+t+'</span></pw-card>'}).join('');
-    return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,390,675)+'</div></section>'+
+    return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,390,675,{name:false})+'</div></section>'+
       '<section class="pwpf-main"><div class="pwpf-head"><div class="pwpf-id"><h2>'+E(p.name)+'</h2><span>Rank #'+E(p.rank)+(p.guild?' · '+E(p.guild.name)+(p.guild.role?' ('+E(p.guild.role)+')':''):'')+'</span>'+(p.status?'<span class="pwpf-online">'+E(p.status)+'</span>':'')+(ro?'<pw-badge size="sm" appearance="outline">Só para ver</pw-badge>':'')+'</div>'+
         '<div class="pwpf-total"><span class="pwpf-ov">Coleção completa</span><div class="pwpf-total-r"><pw-progress value="'+pc+'" max="100" size="md" aria-label="Coleção completa"></pw-progress><b>'+pc+'%</b></div></div></div>'+
       (acts.length?'<div class="pwpf-acts">'+acts.map((a,i)=>'<pw-button size="md" fx="none" particles="0" icon="'+a[2]+'" data-act="'+a[0]+'" '+(i?'variant="secondary" appearance="outline"':'variant="primary"')+'>'+E(a[1])+'</pw-button>').join('')+'<pw-button size="md" fx="none" particles="0" icon="more" variant="secondary" aria-label="Mais ações" data-act="more"></pw-button></div>':'')+
@@ -2924,7 +2924,7 @@ class PWWidgetProfile extends HTMLElement{
     b.querySelectorAll('.pwpf-parts pw-list-item').forEach(x=>x.toggleAttribute('selected',x.getAttribute('value')===this._part));
     var pv=b.querySelector('.pwpf-prev');pv.className='pwpf-prev pwpf-prev-'+this._part;
     pv.innerHTML=this._part==='theme'?'<div class="pwpf-themeprev"'+(cur==='preto'?' data-pw-palette="preto"':cur?' data-pw-theme="'+E(cur)+'"':'')+'>'+this._banner(p.equip,560,124)+'<div class="pwpf-themeprev-row"><pw-button variant="primary" size="md" fx="none" particles="0">Botão</pw-button><pw-tabs><pw-tab selected>Aba</pw-tab><pw-tab>Outra</pw-tab></pw-tabs><pw-badge tone="brand">Lendário</pw-badge></div></div>':
-      ['banner','ring','ball'].includes(this._part)?this._banner(p.equip,640,140,true):this._card(p.equip,320,553);
+      ['banner','ring','ball'].includes(this._part)?this._banner(p.equip,640,140,true):this._card(p.equip,320,553,{name:false});
     b.querySelector('.pwpf-legend').innerHTML=sel?'<strong>'+E(sel.it?sel.it.name:sel.name)+'</strong>'+(sel.it?this._rar(sel.it)+this._novo(sel.it):'')+(sel.it&&sel.it.origin?'<span>'+E(sel.it.origin)+'</span>':''):'<span>Nenhum conjunto completo equipado</span>';
     b.querySelector('.pwpf-opts-t').textContent=part[1];b.querySelector('.pwpf-opts-n').textContent=ops.length+' '+(ops.length===1?'opção':'opções');
     var GR={pkreal:'Pokémon · Realismo',pkds:'Pokémon · Desenho'},GO={pkreal:0,pkds:1},ordered=this._part==='frame'?ops.slice().sort((a,c)=>(GO[a.group]??2)-(GO[c.group]??2)||a.i-c.i):ops;
@@ -3262,5 +3262,5 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
  var oConf=P.confirm;P.confirm=function(){this._ok=1;var r=oConf.apply(this,arguments);if(!this.hidden)this._ok=0;return r};
  P.close=function(){clearInterval(this._wt2);if(this.hasAttribute('full')&&!this._ok&&this._init0)this._applyS(this._init0);this._ok=0;var r=oClose.apply(this,arguments);this.removeAttribute('full');return r};
 })();
-window.PWDS=Object.assign(window.PWDS||{},{version:"0.147.0"});
+window.PWDS=Object.assign(window.PWDS||{},{version:"0.148.0"});
 })();
