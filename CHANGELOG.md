@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.185.0
+
+- `pw-widget-profile`: com 3 destaques, destacar um novo tira o primeiro que foi destacado (vale para títulos e Pokémon).
+- Perfil: conteúdo alinhado ao topo; Coleção compacta (340px), ícones e números mais juntos.
+
 ## 0.184.0
 
 - `pw-widget-profile`: seção **Títulos em destaque** no Perfil (3 cards, lista própria `player.hlTitles`, separada dos Pokémon em `highlights`); Coleção movida para cima da cena; a cena mostra só os Pokémon e o nome do jogador sobre o personagem.
