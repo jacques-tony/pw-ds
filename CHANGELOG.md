@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.187.0
+
+- `pw-widget-profile` Perfil volta às 3 colunas, agora com cards translúcidos: card do personagem | Nível, Informações, Títulos em destaque e Medalhas | Coleção + pedestal (fora de card). Tudo alinhado ao topo e à base do card do personagem.
+
 ## 0.186.0
 
 - `pw-widget-profile` Perfil: Nível, Informações, Coleção, Títulos em destaque e Medalhas em `pw-card` translúcidos (glow off, blur de fundo); o pedestal fica fora de card. Layout em 4 colunas alinhadas à altura do card do personagem.

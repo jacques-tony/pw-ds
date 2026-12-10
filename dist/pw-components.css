@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.186.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.187.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4280,6 +4280,30 @@ pw-widget-profile .pwpf-bx-tit pw-card.pwpf-tcard,pw-widget-profile .pwpf-bx-tit
 pw-widget-profile .pwpf-bx-info .pwpf-rows{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 pw-widget-profile .pwpf-box .pwpf-medals{justify-content:space-between}
 pw-widget-profile .pwpf-box .pwpf-medal{width:48px;height:48px}
+/* v27: 3 colunas (card | nível, informações, títulos, medalhas | coleção + pedestal), tudo na altura do card */
+pw-widget-profile .pwpf-body.pwpf-perfil{grid-template-columns:auto 340px minmax(400px,520px);gap:var(--pw-space-4)}
+pw-widget-profile .pwpf-pmid{gap:var(--pw-space-2)}
+pw-widget-profile .pwpf-pmid>.pwpf-box{flex:none}
+pw-widget-profile .pwpf-pmid>.pwpf-bx-info{flex:1}
+pw-widget-profile .pwpf-pmid pw-card.pwpf-box>.pwc-content{padding:var(--pw-space-2) var(--pw-space-3);gap:var(--pw-space-1-5,6px)}
+pw-widget-profile .pwpf-bx-lv>.pwc-content{flex-direction:row;align-items:center;justify-content:space-between}
+pw-widget-profile .pwpf-bx-lv .pwpf-secc{flex:none}
+pw-widget-profile .pwpf-bx-lv .pwpf-secc::before,pw-widget-profile .pwpf-bx-lv .pwpf-secc::after,pw-widget-profile .pwpf-bx-lv .pwpf-secc span::before,pw-widget-profile .pwpf-bx-lv .pwpf-secc span::after{display:none}
+pw-widget-profile .pwpf-bx-lv .pwpf-lv-big{font-size:36px;line-height:1;margin-left:auto}
+pw-widget-profile .pwpf-bx-lv .pwpf-ro{order:3}
+pw-widget-profile .pwpf-bx-info .pwpf-row{padding:2px 0}
+pw-widget-profile .pwpf-bx-info .pwpf-row-l :is(pw-icon,.pwpf-ic){width:16px;height:16px}
+pw-widget-profile .pwpf-pmid .pwpf-bx-tit .pwpf-tcards{flex:none}
+pw-widget-profile .pwpf-pmid .pwpf-bx-tit pw-card.pwpf-tcard,pw-widget-profile .pwpf-pmid .pwpf-bx-tit .pwpf-tcard-empty{height:auto;min-height:74px}
+pw-widget-profile .pwpf-pmid pw-card.pwpf-tcard>.pwc-content{padding:var(--pw-space-2) var(--pw-space-1) var(--pw-space-3);gap:4px}
+pw-widget-profile .pwpf-pmid .pwpf-medal{width:40px;height:40px}
+pw-widget-profile .pwpf-pmid .pwpf-medal :is(pw-icon,.pwpf-ic){width:20px;height:20px}
+pw-widget-profile .pwpf-pright{gap:var(--pw-space-2);min-height:0}
+pw-widget-profile .pwpf-pright>.pwpf-pcoll{flex:none}
+pw-widget-profile .pwpf-pright pw-card.pwpf-box>.pwc-content{padding:var(--pw-space-2) var(--pw-space-3);gap:var(--pw-space-1-5,6px)}
+pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img{flex:1 1 0;min-height:0;height:auto;display:flex;align-items:center;justify-content:center;container-type:normal}
+pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img>.pwpf-scenebox{width:auto!important;height:100%;max-width:100%;translate:0 0;scale:1}
+pw-widget-profile .pwpf-body.pwpf-perfil>:is(.pwpf-pmid,.pwpf-pright){padding-top:var(--pwpf-cardtop,24px)}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
