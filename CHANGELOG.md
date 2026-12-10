@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.179.0
+- `pw-widget-profile` (Perfil, cena em imagem): nome dos Pokémon acima deles. Dados de exemplo: Dragonite, Gengar e treinador um pouco mais para a esquerda e para baixo.
+
 ## 0.178.0
 - `pw-widget-profile` (Perfil): cena pode ser uma imagem (`scene.image`, ilha já recortada com transparência) no lugar do vídeo. `scene.spots` diz onde ficam o treinador (`trainer`) e os 3 Pokémon (`mons`), em % da imagem; o tamanho deles acompanha a escala da imagem. As nuvens continuam. O vídeo segue suportado como alternativa.
 - Dados de exemplo: cena "Belzareth" com o treinador no círculo central e os Pokémon nos dois pilares e no canto da muralha.
