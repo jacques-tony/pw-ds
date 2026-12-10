@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.181.0
+- `pw-widget-profile` (Perfil): disposição como a referência. Card do personagem menor à esquerda; ao lado dele uma coluna com Treinador (nível, rank, online), Informações (VIP, Casa, Treinador desde) e Coleção (4 itens em linha, ícone em cima); a cena fica à direita, maior, ocupando a altura toda. Tudo menor.
+
 ## 0.180.0
 - `pw-widget-profile` (Perfil, cena em imagem): treinador e Pokémon na proporção original em relação à cena (1 px da sprite = 1 px da imagem da cena). Antes estavam 1,34× maiores. A sprite do treinador continua quadrada (64×64), sem distorção.
 

@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.180.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.181.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4157,6 +4157,24 @@ pw-widget-profile .pwpf-scenebox{container-type:size;translate:3.5% 0}
 pw-widget-profile .pwpf-scenebox .pwpf-trainer .pwpf-spr{width:calc(6400cqh / var(--pwpf-sh,612));height:calc(6400cqh / var(--pwpf-sh,612));transform:none;margin-top:0}
 pw-widget-profile .pwpf-scenebox .pwpf-mon-tag{font-size:11px;padding:2px 8px}
 pw-widget-profile .pwpf-scenebox .pwpf-mon{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 10px))}
+/* v20: Perfil como a referência — card menor, coluna com nível, informações e coleção, cena à direita; tudo menor */
+pw-widget-profile .pwpf-body.pwpf-perfil{grid-template-columns:auto minmax(280px,380px) minmax(0,1fr);gap:var(--pw-space-10);align-items:center}
+pw-widget-profile .pwpf-perfil>.pwpf-c1{align-self:center}
+pw-widget-profile .pwpf-pmid{position:relative;z-index:2;display:flex;flex-direction:column;gap:var(--pw-space-6);min-width:0}
+pw-widget-profile .pwpf-pmid .pwpf-sec{margin:0}
+pw-widget-profile .pwpf-pmid .pwpf-lv{align-items:center;gap:var(--pw-space-4)}
+pw-widget-profile .pwpf-pmid .pwpf-lv-n{font-size:64px}
+pw-widget-profile .pwpf-pmid .pwpf-lv-t small{font-size:10px}
+pw-widget-profile .pwpf-pmid .pwpf-lv-t>span{font:var(--pw-text-label-lg)}
+pw-widget-profile .pwpf-pmid .pwpf-row{padding:var(--pw-space-2) 0}
+pw-widget-profile .pwpf-pmid .pwpf-row-l{font:var(--pw-text-label-lg)}
+pw-widget-profile .pwpf-pmid .pwpf-row-l :is(pw-icon,.pwpf-ic){width:18px;height:18px}
+pw-widget-profile .pwpf-pmid .pwpf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--pw-space-2)}
+pw-widget-profile .pwpf-pmid .pwpf-colst{flex-direction:column;align-items:center;text-align:center;gap:2px}
+pw-widget-profile .pwpf-pmid .pwpf-colst>:is(pw-icon,.pwpf-ic){width:32px;height:32px;margin-bottom:var(--pw-space-1)}
+pw-widget-profile .pwpf-pmid .pwpf-colst b{font:800 var(--pw-font-size-lg)/1.1 var(--pw-font-body)}
+pw-widget-profile .pwpf-pmid .pwpf-colst small{font:var(--pw-text-label-md);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-perfil .pwpf-stage2.is-img{height:100%;container-type:size}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
