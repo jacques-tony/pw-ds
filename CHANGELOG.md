@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.150.0
+- `pw-widget-profile`: destaques, coleção, painéis laterais, peças da Vitrine e opções do Personalizar usam o card padrão do DS (`pw-card glow="false"`), sólido. Só o fundo principal do perfil continua transparente.
+
 ## 0.149.0
 - `pw-widget-profile`: no detalhe da Vitrine (e no diálogo do item), a moldura aparece grande, ocupando a largura com 24px de folga de cada lado.
 
