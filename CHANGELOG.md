@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.180.0
+- `pw-widget-profile` (Perfil, cena em imagem): treinador e Pokémon na proporção original em relação à cena (1 px da sprite = 1 px da imagem da cena). Antes estavam 1,34× maiores. A sprite do treinador continua quadrada (64×64), sem distorção.
+
 ## 0.179.0
 - `pw-widget-profile` (Perfil, cena em imagem): nome dos Pokémon acima deles. Dados de exemplo: Dragonite, Gengar e treinador um pouco mais para a esquerda e para baixo.
 

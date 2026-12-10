@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.179.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.180.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4154,7 +4154,7 @@ pw-widget-profile .pwpf-sceneimg{display:block;width:100%;height:100%;image-rend
 pw-widget-profile .pwpf-scenebox .pwpf-mon,pw-widget-profile .pwpf-scenebox .pwpf-trainer{position:absolute;z-index:2;transform:translate(-50%,calc(-100% + 34px))}
 pw-widget-profile .pwpf-scenebox .pwpf-trainer{transform:translate(-50%,-72%)}
 pw-widget-profile .pwpf-scenebox{container-type:size;translate:3.5% 0}
-pw-widget-profile .pwpf-scenebox .pwpf-trainer .pwpf-spr{width:14cqh;height:14cqh;transform:none;margin-top:0}
+pw-widget-profile .pwpf-scenebox .pwpf-trainer .pwpf-spr{width:calc(6400cqh / var(--pwpf-sh,612));height:calc(6400cqh / var(--pwpf-sh,612));transform:none;margin-top:0}
 pw-widget-profile .pwpf-scenebox .pwpf-mon-tag{font-size:11px;padding:2px 8px}
 pw-widget-profile .pwpf-scenebox .pwpf-mon{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 10px))}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
