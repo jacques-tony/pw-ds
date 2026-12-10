@@ -4402,6 +4402,26 @@ pw-widget-profile .pwpf-pinfo .pwpf-lv-n{font-size:96px}
 pw-widget-profile .pwpf-pinfo .pwpf-row{padding:var(--pw-space-3) 0}
 pw-widget-profile .pwpf-foot[hidden]{display:none}
 pw-widget-profile .pwpf-shell:has(>.pwpf-foot[hidden]){grid-template-rows:auto minmax(0,1fr)}
+/* v18: cena com degradê orgânico que esconde todas as bordas retas, grupo centralizado e nuvens passando por baixo dos painéis */
+pw-widget-profile .pwpf-perfil .pwpf-stage2{-webkit-mask-image:radial-gradient(ellipse 40% 42% at 43% 50%,#000 45%,transparent 100%),radial-gradient(ellipse 38% 40% at 59% 46%,#000 45%,transparent 100%),radial-gradient(ellipse 30% 38% at 50% 58%,#000 50%,transparent 100%),radial-gradient(ellipse 24% 30% at 50% 40%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 40% 42% at 43% 50%,#000 45%,transparent 100%),radial-gradient(ellipse 38% 40% at 59% 46%,#000 45%,transparent 100%),radial-gradient(ellipse 30% 38% at 50% 58%,#000 50%,transparent 100%),radial-gradient(ellipse 24% 30% at 50% 40%,#000 50%,transparent 100%);mask-composite:add}
+pw-widget-profile .pwpf-perfil .pwpf-mon-l{left:35%;top:80%}
+pw-widget-profile .pwpf-perfil .pwpf-mon-r{left:65%;top:80%}
+pw-widget-profile .pwpf-perfil .pwpf-mon-b{left:50%;top:46%}
+pw-widget-profile .pwpf-perfil .pwpf-trainer{left:50%;top:70%}
+pw-widget-profile .pwpf-body.pwpf-perfil{position:relative}
+pw-widget-profile .pwpf-perfil>.pwpf-c1,pw-widget-profile .pwpf-perfil .pwpf-pinfo{position:relative;z-index:2}
+pw-widget-profile .pwpf-perfil .pwpf-stage2{z-index:0}
+pw-widget-profile .pwpf-clouds{position:absolute;left:-14%;right:-14%;top:0;height:72%;z-index:1;pointer-events:none;overflow:hidden;opacity:.16}
+pw-widget-profile .pwpf-clouds>i{position:absolute;display:block;width:420px;height:150px;filter:blur(10px);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--pw-white) 90%,transparent),transparent) 0 40%/55% 70% no-repeat,radial-gradient(closest-side,color-mix(in srgb,var(--pw-white) 90%,transparent),transparent) 40% 0/50% 90% no-repeat,radial-gradient(closest-side,color-mix(in srgb,var(--pw-white) 90%,transparent),transparent) 100% 45%/55% 75% no-repeat,radial-gradient(closest-side,color-mix(in srgb,var(--pw-white) 90%,transparent),transparent) 60% 100%/60% 55% no-repeat}
+pw-widget-profile .pwpf-clouds>.c1{top:6%;animation:pwpf-cloud-r 70s linear infinite;animation-delay:-10s}
+pw-widget-profile .pwpf-clouds>.c2{top:30%;width:560px;height:180px;animation:pwpf-cloud-l 90s linear infinite;animation-delay:-40s}
+pw-widget-profile .pwpf-clouds>.c3{top:52%;width:360px;animation:pwpf-cloud-r 80s linear infinite;animation-delay:-55s}
+pw-widget-profile .pwpf-clouds>.c4{top:16%;width:300px;height:110px;animation:pwpf-cloud-l 64s linear infinite;animation-delay:-20s}
+pw-widget-profile .pwpf-clouds>.c5{top:68%;width:480px;height:140px;animation:pwpf-cloud-l 100s linear infinite;animation-delay:-70s}
+@keyframes pwpf-cloud-r{from{left:-600px}to{left:100%}}
+@keyframes pwpf-cloud-l{from{left:100%}to{left:-600px}}
+@media (prefers-reduced-motion:reduce){pw-widget-profile .pwpf-clouds>i{animation:none;left:30%}}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9121,7 +9141,8 @@ class PWWidgetProfile extends HTMLElement{
   _perfil(){var d=this._d,p=d.player,E=pwEsc,eq=p.equip,ro=this._ro();
     var rows=[['crown','VIP',p.vip],['home','Casa',p.house],['clock','Treinador desde',p.since]].filter(r=>r[2]!=null&&r[2]!=='');
     var col=(p.stats||[]).map(s=>'<div class="pwpf-colst"'+(s.go?' data-go="'+E(s.go)+'" role="button" tabindex="0" data-tip="Ver na Vitrine"':'')+'>'+PWPF_IC(s.icon||'star')+'<span><b>'+E(s.value)+'</b><small>'+E(s.label)+'</small></span></div>').join('');
-    return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,...this._csz(),{fit:true})+'</div></section>'+
+    return '<div class="pwpf-clouds" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>'+
+      '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,...this._csz(),{fit:true})+'</div></section>'+
       '<section class="pwpf-pmain">'+this._stage()+'<div class="pwpf-pinfo">'+
         '<div class="pwpf-pcol">'+this._sec('Treinador')+'<div class="pwpf-lv"><b class="pwpf-lv-n">'+E(p.level)+'</b><div class="pwpf-lv-t"><small>Nível do treinador</small><span>Rank '+E(p.rank)+'º</span>'+(p.status||ro?'<span class="pwpf-lv-st">'+(p.status?'<span class="pwpf-online">'+E(p.status)+'</span>':'')+(ro?'<pw-badge size="sm" appearance="outline">Só para ver</pw-badge>':'')+'</span>':'')+'</div></div></div>'+
         (col?'<div class="pwpf-pcol">'+this._sec('Coleção')+'<div class="pwpf-cols">'+col+'</div></div>':'')+

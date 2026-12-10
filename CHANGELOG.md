@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.175.0
+- `pw-widget-profile` (Perfil): degradê orgânico da cena some antes de qualquer borda reta; treinador e Pokémon centralizados na cena; nuvens com opacidade bem baixa passam devagar por cima da cena e por baixo dos painéis, para a esquerda e para a direita (param com "reduzir movimento").
+
 ## 0.174.0
 - Simulador: o botão "Tela cheia" fica visível por cima do perfil aberto (antes era escondido).
 
