@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.154.0
+- `pw-widget-profile` (Vitrine): item selecionado usa o estado selecionado do card com a borda clara em todas as coleções (Shinies a Personagens); selo "Destacado" no lugar da estrela; no detalhe, o fundo aparece como um recorte ocupando toda a largura; blocos de tamanhos sem as legendas.
+- Card do personagem com degradê mais forte atrás do nome e do título, para contraste.
+
 ## 0.153.0
 - `pw-widget-profile` (Vitrine): coleções viram botões pequenos (`pw-button size="sm"`), sem o aviso "em destaque no perfil". Personagens em grade de 5 colunas mais baixa, com zoom no rosto e o rosto na mesma posição em todos (`items[].face` = [x, y, tamanho] na arte); degradê do nome 20% maior; imagem e degradê ficam dentro da borda do card; selecionado com a borda clara. Espaço reservado para a barra de rolagem.
 - O card da esquerda ocupa toda a altura disponível e enquadra o personagem pelo rosto.
