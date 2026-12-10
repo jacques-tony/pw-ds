@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.149.0
+- `pw-widget-profile`: no detalhe da Vitrine (e no diálogo do item), a moldura aparece grande, ocupando a largura com 24px de folga de cada lado.
+
 ## 0.148.0
 - `pw-widget-profile`: o efeito das molduras animadas agora usa a própria arte da moldura como máscara, sem a borda preta em volta. O card do personagem no Perfil e no Personalizar não mostra mais o nome e o rank (já estão no cabeçalho).
 
