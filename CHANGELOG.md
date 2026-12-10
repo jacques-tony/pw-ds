@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.160.0
+- `pw-widget-profile` (moldura desenhada): o fundo do card entra um pouco para dentro da arte (`img9.inset`) e acompanha o canto dela, sem aparecer por fora do desenho; o que a moldura passa por cima (a pokébola) agora entra na altura disponível, alinhado ao topo das abas, em vez de sair acima delas.
+- Dados de exemplo: a arte "Clássica com Pokébola" perdeu o contorno escuro externo.
+
 ## 0.159.0
 - `pw-widget-profile`: moldura desenhada por artista (`frame.img9`). A arte é fatiada em 9 partes com `border-image`: cantos e enfeites de cima e de baixo ficam na escala da largura do card e só as laterais esticam na altura, então a mesma arte serve no card alto, no retrato quadrado e na miniatura sem deformar. Campos: `src`, `w`, `slice`, `outset` (o que passa da borda, ex.: pokébola), `radius` (canto externo) e `pad` (onde o conteúdo do card começa). Exemplo novo: "Clássica com Pokébola".
 
