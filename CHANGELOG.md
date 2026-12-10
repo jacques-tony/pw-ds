@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.161.0
+- `pw-widget-profile` (moldura desenhada): o card mantém sempre o mesmo tamanho e proporção, com qualquer moldura. A arte inteira, pokébola incluída, fica dentro do card; a linha da moldura desce o quanto o enfeite precisa (`img9.outset`) e o conteúdo do card acompanha. Sai o encolhimento do card da 0.160.0.
+
 ## 0.160.0
 - `pw-widget-profile` (moldura desenhada): o fundo do card entra um pouco para dentro da arte (`img9.inset`) e acompanha o canto dela, sem aparecer por fora do desenho; o que a moldura passa por cima (a pokébola) agora entra na altura disponível, alinhado ao topo das abas, em vez de sair acima delas.
 - Dados de exemplo: a arte "Clássica com Pokébola" perdeu o contorno escuro externo.
