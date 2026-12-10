@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.169.0
+- `pw-widget-profile` (Perfil): a cena volta a ocupar a tela toda, com sombras em degradê passando por baixo dos painéis até as bordas (laterais, topo e base) e vinheta suave; os painéis ficam por cima das sombras. Treinador na mesma escala dos Pokémon (2×).
+- Dados de exemplo: nova roupa "Outfit 4589", equipada.
+
 ## 0.168.0
 - `pw-widget-profile` (Perfil): treinador da cena usa a mesma sprite e escala do personagem do jogo (folha 4×3 de 64px em 1.7×, `items[].sheet` + `ox`/`oy`), com o nome no estilo do mapa (título colorido, nome verde e barra). Pokémon destacados um pouco menores. A cena vai só até a largura dos painéis; fora dela aparece o fundo do jogo. O terceiro Pokémon fica acima do nome, sem cobrir.
 - Vitrine: "Destacar no perfil" também nos Pokémon normais.

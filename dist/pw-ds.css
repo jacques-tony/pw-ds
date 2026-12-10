@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.168.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.169.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -4280,6 +4280,16 @@ pw-widget-profile .pwpf-v-out{display:grid;place-items:center;width:64px;height:
 pw-widget-profile .pwpf-v-out .pwpf-spr{transform:scale(1.1)}
 pw-widget-profile .pwpf-pz-outfit{display:grid;place-items:end center;height:260px}
 pw-widget-profile .pwpf-pz-outfit .pwpf-spr{transform:scale(3.2)}
+/* v15: cena em tela cheia com sombras por baixo dos painéis (como a referência); treinador na mesma escala dos Pokémon */
+pw-widget-profile .pwpf-scene{inset:0;-webkit-mask-image:none;mask-image:none}
+pw-widget-profile .pwpf-scene>video{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
+pw-widget-profile .pwpf-scene::before{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(90deg,color-mix(in srgb,var(--pw-black) 88%,transparent) 0,color-mix(in srgb,var(--pw-black) 62%,transparent) 14%,color-mix(in srgb,var(--pw-black) 20%,transparent) 30%,transparent 40%,transparent 60%,color-mix(in srgb,var(--pw-black) 20%,transparent) 70%,color-mix(in srgb,var(--pw-black) 62%,transparent) 86%,color-mix(in srgb,var(--pw-black) 88%,transparent) 100%),
+  linear-gradient(180deg,color-mix(in srgb,var(--pw-black) 70%,transparent) 0,transparent 18%,transparent 78%,color-mix(in srgb,var(--pw-black) 75%,transparent) 100%)}
+pw-widget-profile .pwpf-scene::after{z-index:2;background:radial-gradient(ellipse 70% 75% at 50% 50%,transparent 55%,color-mix(in srgb,var(--pw-black) 55%,transparent) 100%)}
+pw-widget-profile .pwpf-trainer .pwpf-spr{transform:scale(2);margin-top:64px}
+pw-widget-profile .pwpf-scene{z-index:0}
+pw-widget-profile .pwpf-shell{z-index:1}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
