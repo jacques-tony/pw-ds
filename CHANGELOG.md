@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.190.1
+
+- `pw-widget-profile`: Coleção volta ao espaçamento compacto da 0.188 (a regra dependia do card removido na 0.190).
+
 ## 0.190.0
 
 - `pw-widget-profile` Perfil: grupos (Nível, Informações, Títulos em destaque, Medalhas, Coleção) sem card; nível com o número à esquerda e o rótulo à direita.
