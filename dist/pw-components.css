@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.193.3 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.194.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4339,7 +4339,7 @@ pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img>.pwpf-scenebox.is-real{flex:n
 pw-widget-profile .pwpf-pright:has(.pwpf-scenebox.is-real)>.pwpf-pcoll{position:relative;z-index:2}
 pw-widget-profile .pwpf-body.pwpf-perfil:has(.pwpf-scenebox.is-real)>:is(.pwpf-c1,.pwpf-pmid){align-self:end;height:568px}
 pw-widget-profile .pwpf-body.pwpf-perfil:has(.pwpf-scenebox.is-real)>.pwpf-pright{align-self:end;padding-top:0;padding-bottom:24px}
-pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img:has(>.pwpf-scenebox.is-real){flex:none;height:563px}
+pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img:has(>.pwpf-scenebox.is-real){flex:none}
 /* v34: nuvens em volta do pedestal em tamanho real */
 pw-widget-profile .pwpf-stage2:has(>.pwpf-scenebox.is-real)>.pwpf-clouds{left:-12%;right:-12%;top:-14%;bottom:-10%;opacity:.7;z-index:2;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 46% 52%,transparent 50%,#000 68%,#000 82%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 46% 52%,transparent 50%,#000 68%,#000 82%,transparent 100%)}
 pw-widget-profile .pwpf-stage2:has(>.pwpf-scenebox.is-real)>.pwpf-scenebox{position:relative;z-index:1}

@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.194.0
+
+- `pw-widget-profile`: 8 novos pedestais em tamanho real (Árvore Azul, Cânion da Lagoa, Floresta Antiga, Ilha Celeste, Ruína Dourada, Santuário Nevado, Templo do Outono, Vale Lavanda), com 6 lugares para Pokémon e o personagem no selo central; nuvens ao redor.
+- A altura da área do pedestal real passa a vir de `base` e `top` de cada pedestal, mantendo sempre 48px até a Coleção e a base alinhada ao fim do card.
+
 ## 0.193.3
 
 - `pw-widget-profile`: 48px entre a Coleção e o topo do desenho do pedestal em tamanho real.
