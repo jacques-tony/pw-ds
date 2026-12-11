@@ -4693,6 +4693,11 @@ pw-widget-profile .pwpf-body.pwpf-perfil .pwpf-pright>.pwpf-pcoll.pwpf-r4-tit{wi
 pw-widget-profile .pwpf-r4-tc>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 pw-widget-profile .pwpf-r4-tc:not(.is-empty){border-color:color-mix(in srgb,var(--pwpf-r) 75%,transparent)}
 pw-widget-profile .pwpf-body.pwpf-perfil .pwpf-r4-tc{min-height:0;padding:var(--pw-space-3) 0;align-items:center;justify-content:center;text-align:center}
+/* v42: Vitrine no mesmo enquadramento do Perfil: abas no mesmo lugar, card do avatar na mesma posição e tamanho */
+pw-widget-profile .pwpf-shell:has(>.pwpf-body.pwpf-vitrine){grid-template-rows:auto auto;grid-template-columns:max-content;align-content:center;justify-content:center;gap:var(--pw-space-12)}
+pw-widget-profile .pwpf-body.pwpf-vitrine{width:var(--pwpf-gw,1530px);height:var(--pwpf-gh,592px);grid-template-columns:auto minmax(0,1fr) minmax(300px,380px);column-gap:calc(var(--pw-space-16) + var(--pw-space-2));align-items:stretch;padding:0}
+pw-widget-profile .pwpf-body.pwpf-vitrine>.pwpf-c1{height:auto;padding:0;align-self:stretch;display:flex;align-items:stretch}
+pw-widget-profile .pwpf-body.pwpf-vitrine>.pwpf-c1 .pwpf-cardwrap{width:auto;height:auto;padding:0}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9401,7 +9406,7 @@ class PWWidgetProfile extends HTMLElement{
     if(old){var t=document.createElement('div');t.innerHTML=html;var nb=t.querySelector('.pwpf-c1 .pwpf-cardbox');if(nb){this._morph(old,nb);nb.replaceWith(old);b.replaceChildren(...t.childNodes);this._scene();this._fitCard();return}}
     b.className=cls;b.innerHTML=html;if(this._mode)this._pz();this._scene();this._fitCard()}
   /* Perfil: o card do avatar ocupa toda a altura da linha (do topo do nível/Coleção ao fim das Medalhas/pedestal) */
-  _fitCard(){if(this._mode||this._tab!=='perfil')return;var r=this.querySelector('.pwpf-body.pwpf-perfil>.pwpf-pright');if(!r)return;var H=Math.max(592,Math.round(r.offsetHeight));if(Math.abs(H-(this._pch||592))>1){this._pch=H;this._body()}}
+  _fitCard(){if(this._mode||this._tab!=='perfil')return;var r=this.querySelector('.pwpf-body.pwpf-perfil>.pwpf-pright');if(!r)return;var H=Math.max(592,Math.round(r.offsetHeight)),bd=this.querySelector('.pwpf-body.pwpf-perfil'),sh=this.querySelector('.pwpf-shell');if(bd&&sh){sh.style.setProperty('--pwpf-gw',bd.offsetWidth+'px');sh.style.setProperty('--pwpf-gh',H+'px')}if(Math.abs(H-(this._pch||592))>1){this._pch=H;this._body()}}
   /* atualiza o card no lugar: só troca o que mudou (imagens iguais não recarregam, nada pisca) */
   _morph(o,n){if(o.isEqualNode(n))return;if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName||o.nodeType!==1||/^PW-/.test(o.nodeName)){o.replaceWith(n);return}
     [...o.attributes].forEach(a=>{if(!n.hasAttribute(a.name))o.removeAttribute(a.name)});[...n.attributes].forEach(a=>{if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value)});
@@ -9454,11 +9459,11 @@ class PWWidgetProfile extends HTMLElement{
   _emuso(it){return this._inUse(it)?'<pw-badge size="sm" tone="neutral" class="pwpf-emuso">Em uso</pw-badge>':''}
   _vitrine(){var d=this._d,p=d.player,E=pwEsc,ro=this._ro(),cats=d.categories.filter(c=>(p.owned[c.id]||[]).length);if(!this._cat||!cats.some(c=>c.id===this._cat))this._cat=(cats[0]||{}).id;
     var cat=cats.find(c=>c.id===this._cat)||{},ids=p.owned[this._cat]||[],ty=cat.type,isPk=ty==='pokemon',pkAll=isPk?ids.concat(p.owned.shinies||[]):null,pkf=this._pkf||'all';
-    /* Pokémon: shinies entram como filtro dentro da coleção (Todos · Normais · Shinies) */
+    /* Pokémon: shinies entram como filtro dentro da coleção (Todos · Normais · Shinys) */
     if(isPk)ids=pkAll.filter(id=>{var x=this._it(id);return x&&(pkf==='all'||(pkf==='shiny')===(x.type==='shiny'))});
     var its=ids.map(id=>this._it(id)).filter(Boolean);if(!this._sel||ids.indexOf(this._sel)<0)this._sel=(ty&&this._usable({type:ty})&&ids.indexOf(p.equip[ty])>=0)?p.equip[ty]:ids[0]||'';
     var tabs='<div class="pwpf-cats" role="group" aria-label="Coleções">'+cats.map(c=>{var on=c.id===this._cat;return '<pw-button size="sm" fx="none" particles="0" icon="'+(c.icon||'star')+'" data-cat="'+c.id+'" aria-pressed="'+on+'" '+(on?'variant="primary"':'variant="secondary" appearance="outline"')+'>'+E(c.short||c.name)+'<span class="pwpf-tcount">'+((p.owned[c.id]||[]).length+(c.type==='pokemon'?(p.owned.shinies||[]).length:0))+'</span></pw-button>'}).join('')+'</div>'+
-      (isPk?'<div class="pwpf-pkf" role="group" aria-label="Filtro">'+[['all','Todos',pkAll.length],['normal','Normais',pkAll.filter(id=>(this._it(id)||{}).type!=='shiny').length],['shiny','Shinies',pkAll.filter(id=>(this._it(id)||{}).type==='shiny').length]].map(f=>'<pw-button size="sm" fx="none" particles="0" data-pkf="'+f[0]+'" aria-pressed="'+(pkf===f[0])+'" variant="secondary"'+(pkf===f[0]?'':' appearance="outline"')+'>'+f[1]+'<span class="pwpf-tcount">'+f[2]+'</span></pw-button>').join('')+'</div>':'');
+      (isPk?'<div class="pwpf-pkf" role="group" aria-label="Filtro">'+[['all','Todos',pkAll.length],['normal','Normais',pkAll.filter(id=>(this._it(id)||{}).type!=='shiny').length],['shiny','Shinys',pkAll.filter(id=>(this._it(id)||{}).type==='shiny').length]].map(f=>'<pw-button size="sm" fx="none" particles="0" data-pkf="'+f[0]+'" aria-pressed="'+(pkf===f[0])+'" variant="secondary"'+(pkf===f[0]?'':' appearance="outline"')+'>'+f[1]+'<span class="pwpf-tcount">'+f[2]+'</span></pw-button>').join('')+'</div>':'');
     var star=it=>this._isHl(it.id)?'<pw-badge size="sm" tone="brand" class="pwpf-destb">Destacado</pw-badge>':'',sel=it=>it.id===this._sel?' selected':'',list;
     if(ty==='title')list='<div class="pwpf-tl2">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-trow2" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'">'+this._titleTxt(it)+'<span class="pwpf-trow2-r">'+(this._inUse(it)?'<span class="pwpf-on">'+PWPF_IC('check')+'Em uso</span>':'')+star(it)+this._rtxt(it)+'</span></pw-card>').join('')+'</div>'+this._sizesTitle();
     else if(ty==='character')list='<div class="pwpf-grid pwpf-grid-port">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-port" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'"><span class="pwpf-port-in">'+(it.face?this._facePct(it,.55,.4,.75):'<img class="pwpf-port-img pwpf-port-cover" src="'+E(it.portrait||it.src)+'" alt="">')+'<span class="pwpf-port-name">'+E(it.short||it.name)+'</span></span>'+this._emuso(it)+'</pw-card>').join('')+'</div>';
@@ -9469,7 +9474,7 @@ class PWWidgetProfile extends HTMLElement{
       (cap?'<div class="pwpf-rows"><div class="pwpf-row"><span class="pwpf-row-l">'+PWPF_IC('clock')+'Capturado em</span><b>'+E(o.replace(/^Capturado em /,''))+'</b></div></div>':o?'<div class="pwpf-orig2"><small>Origem</small><b>'+E(o)+'</b></div>':'')+
       '<p>'+E(it.desc||'')+'</p><div class="pwpf-det-act">'+this._acts(it)+'</div></pw-card>':'';
     var pv=!ro&&this._usable(it)&&['frame','title','background','character'].includes(it.type)&&!this._inUse(it),eq=pv?Object.assign({},p.equip,{[it.type]:it.id}):p.equip;
-    return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,...this._csz(),{preview:pv,fit:true})+'</div></section>'+
+    return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,Math.round((this._pch||592)*264/592),this._pch||592,{preview:pv,fit:true})+'</div></section>'+
       '<section class="pwpf-mid"><div class="pwpf-vhead">'+tabs+'</div>'+
       '<div class="pwpf-vlist pw-scroll" aria-label="'+E(cat.name||'')+'">'+list+'</div></section>'+det}
   _rbar(it){return it&&it.rarity?'<i class="pwpf-rbar pwpf-r-'+this._rk(it)+'" aria-hidden="true"></i>':''}

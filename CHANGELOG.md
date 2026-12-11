@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.199.0
+
+- `pw-widget-profile`: "Shinies" passa a "Shinys" em toda a interface (filtro, coleção, título e medalha da demo).
+- Vitrine no mesmo enquadramento do Perfil: abas e ações do header no mesmo lugar, card do avatar na mesma posição e tamanho, mesma largura e altura de bloco e 72px até a lista.
+
 ## 0.198.3
 
 - `pw-widget-profile`: texto dos Títulos em destaque centralizado, com 12px de respiro só em cima e embaixo.
