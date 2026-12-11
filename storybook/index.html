@@ -4676,6 +4676,10 @@ pw-widget-profile .pwpf-body.pwpf-perfil:has(.pwpf-scenebox.is-real)>.pwpf-prigh
 /* v37: fundo 15% mais escuro; nível alinhado ao topo da Coleção e blocos distribuídos até o fim do card */
 pw-widget-profile .pwpf-veil{background:color-mix(in srgb,color-mix(in srgb,var(--pw-surface-base) 85%,var(--pw-black)) 86%,transparent)}
 pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-pmid.pwpf-r4{height:auto!important;align-self:stretch!important;justify-content:space-between;gap:var(--pw-space-8)}
+/* v38: card do avatar na altura toda da linha (JS _fitCard); coluna 1 acompanha a largura do card */
+pw-widget-profile .pwpf-body.pwpf-perfil{grid-template-columns:auto 400px auto!important}
+pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-c1{align-self:stretch!important;display:flex;align-items:stretch}
+pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-c1 .pwpf-cardwrap{width:auto;height:auto}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9381,8 +9385,10 @@ class PWWidgetProfile extends HTMLElement{
     this._body()}
   _theme(t){var r=this.querySelector('.pwpf-shell');if(!r)return;r.removeAttribute('data-pw-theme');r.removeAttribute('data-pw-palette');if(t==='preto')r.setAttribute('data-pw-palette','preto');else if(t)r.setAttribute('data-pw-theme',t)}
   _body(){var b=this.querySelector('.pwpf-body'),cls='pwpf-body pwpf-'+(this._mode?'pz':this._tab),html=this._mode?this._pzHtml():this._tab==='vitrine'?this._vitrine():this._perfil(),old=!this._mode&&b.className===cls&&b.querySelector('.pwpf-c1 .pwpf-cardbox');
-    if(old){var t=document.createElement('div');t.innerHTML=html;var nb=t.querySelector('.pwpf-c1 .pwpf-cardbox');if(nb){this._morph(old,nb);nb.replaceWith(old);b.replaceChildren(...t.childNodes);this._scene();return}}
-    b.className=cls;b.innerHTML=html;if(this._mode)this._pz();this._scene()}
+    if(old){var t=document.createElement('div');t.innerHTML=html;var nb=t.querySelector('.pwpf-c1 .pwpf-cardbox');if(nb){this._morph(old,nb);nb.replaceWith(old);b.replaceChildren(...t.childNodes);this._scene();this._fitCard();return}}
+    b.className=cls;b.innerHTML=html;if(this._mode)this._pz();this._scene();this._fitCard()}
+  /* Perfil: o card do avatar ocupa toda a altura da linha (do topo do nível/Coleção ao fim das Medalhas/pedestal) */
+  _fitCard(){if(this._mode||this._tab!=='perfil')return;var r=this.querySelector('.pwpf-body.pwpf-perfil>.pwpf-pright');if(!r)return;var H=Math.max(592,Math.round(r.offsetHeight));if(Math.abs(H-(this._pch||592))>1){this._pch=H;this._body()}}
   /* atualiza o card no lugar: só troca o que mudou (imagens iguais não recarregam, nada pisca) */
   _morph(o,n){if(o.isEqualNode(n))return;if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName||o.nodeType!==1||/^PW-/.test(o.nodeName)){o.replaceWith(n);return}
     [...o.attributes].forEach(a=>{if(!n.hasAttribute(a.name))o.removeAttribute(a.name)});[...n.attributes].forEach(a=>{if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value)});
@@ -9417,7 +9423,7 @@ class PWWidgetProfile extends HTMLElement{
     var md=(p.medals||[]).map(m=>'<span class="pwpf-r4-md'+(m.got?' is-got':'')+'" role="img" aria-label="'+E(m.name)+(m.got?'':' (bloqueada)')+'" data-tip="'+E(m.name)+(m.got?'':' · próxima etapa')+'">'+PWPF_IC(m.icon||'star')+'</span>').join('');
     var tt=(p.hlTitles||[]).map(id=>this._it(id)).filter(Boolean).slice(0,3),tc=tt.map(it=>'<div class="pwpf-r4-tc pwpf-r-'+this._rk(it)+'" data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+E(it.name)+': ver descrição"><b>'+E(it.name)+'</b><span><i aria-hidden="true"></i>'+E((PWPF_RAR[this._rk(it)]||[''])[0])+'</span></div>');
     while(tc.length<3)tc.push('<div class="pwpf-r4-tc is-empty"'+(ro?'':' data-go="titles" role="button" tabindex="0"')+'><b>'+(ro?'Vazio':'Destacar título')+'</b><span>'+PWPF_IC('crown')+'</span></div>');
-    return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,264,592,{fit:true})+'</div></section>'+
+    return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,Math.round((this._pch||592)*264/592),this._pch||592,{fit:true})+'</div></section>'+
       '<section class="pwpf-pmid pwpf-r4">'+
         '<div class="pwpf-r4-lv"><b>'+E(p.level)+'</b><span>Nível do treinador</span>'+(ro?'<pw-badge size="sm" appearance="outline" class="pwpf-ro">Só para ver</pw-badge>':'')+'</div>'+
         sec('pwpf-r4-info','Informações','<div class="pwpf-r4-grid">'+info+'</div>')+

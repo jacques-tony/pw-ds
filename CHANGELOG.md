@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.196.0
+
+- `pw-widget-profile`: no Perfil o card do avatar ocupa toda a altura da linha (do topo do nível e da Coleção ao fim das Medalhas e do pedestal), mantendo a proporção; o conjunto, com as abas e as ações do header, fica centralizado na tela.
+- Demo: removidos os 5 pedestais antigos (Belzareth, Celestial, Velradon, Zarkanor, Morzakal); ficam só os pedestais em tamanho real.
+
 ## 0.195.1
 
 - `pw-widget-profile`: véu do fundo 15% mais escuro; no Perfil, o nível começa na mesma altura da Coleção e Informações, Títulos em destaque e Medalhas se distribuem até o fim do card.

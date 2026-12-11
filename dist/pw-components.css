@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.195.1 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.196.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4400,6 +4400,10 @@ pw-widget-profile .pwpf-body.pwpf-perfil:has(.pwpf-scenebox.is-real)>.pwpf-prigh
 /* v37: fundo 15% mais escuro; nível alinhado ao topo da Coleção e blocos distribuídos até o fim do card */
 pw-widget-profile .pwpf-veil{background:color-mix(in srgb,color-mix(in srgb,var(--pw-surface-base) 85%,var(--pw-black)) 86%,transparent)}
 pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-pmid.pwpf-r4{height:auto!important;align-self:stretch!important;justify-content:space-between;gap:var(--pw-space-8)}
+/* v38: card do avatar na altura toda da linha (JS _fitCard); coluna 1 acompanha a largura do card */
+pw-widget-profile .pwpf-body.pwpf-perfil{grid-template-columns:auto 400px auto!important}
+pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-c1{align-self:stretch!important;display:flex;align-items:stretch}
+pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-c1 .pwpf-cardwrap{width:auto;height:auto}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
