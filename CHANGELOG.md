@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.202.0
+
+- `pw-widget-profile`: sem abas Perfil/Vitrine. "Personalizar" abre a experiência da antiga Vitrine (categorias, detalhe, "Usar no perfil" e "Destacar no perfil"), com "Voltar ao perfil" e Esc para voltar. Saem do fluxo o antigo Personalizar com temas, conjuntos, pokébola, aro e banner.
+- Medalhas viram itens (`type:"medal"`, com `icon` e raridade) numa nova categoria; até 6 medalhas em destaque (`player.hlMedals`) aparecem no Perfil. Com a lista cheia, destacar uma nova tira a primeira destacada.
+- No perfil de outro jogador, clicar na Coleção abre a coleção dele só para ver.
+
 ## 0.201.0
 
 - Demo do `pw-widget-profile`: shinys só com as sprites animadas 45° 4x de Rapidash e Dragonite shiny; pedestais reduzidos à Lagoa das Runas (padrão, também no perfil da Lirah).
