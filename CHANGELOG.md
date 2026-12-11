@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.189.0
+
+- `pw-widget-profile`: na cena do pedestal o personagem usa o tamanho real (frame 64px a 100%), centralizado na mandala (`spots.trainer` = centro da mandala de cada pedestal). Os Pokémon seguem na escala da cena.
+
 ## 0.188.0
 
 - `pw-widget-profile`: pedestal desce até alinhar a base do desenho com o fim das Medalhas e do card do avatar (novo campo `base` no pedestal/cena: fração da altura onde o desenho termina). Coleção com os 4 itens mais juntos e centralizados.

@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.188.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.189.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -4495,6 +4495,9 @@ pw-widget-profile .pwpf-body.pwpf-perfil>:is(.pwpf-pmid,.pwpf-pright){padding-to
 pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img{align-items:flex-end}
 pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img>.pwpf-scenebox{translate:0 calc((1 - var(--pwpf-base,1)) * 100%)}
 pw-widget-profile .pwpf-box .pwpf-cols{grid-template-columns:repeat(4,auto);justify-content:center;column-gap:var(--pw-space-6)}
+/* v29: personagem em tamanho real (frame 64px a 100%) com os pés no centro da mandala (spots.trainer) */
+pw-widget-profile .pwpf-scenebox .pwpf-trainer{transform:translate(-50%,calc(-100% + 32px))}
+pw-widget-profile .pwpf-scenebox .pwpf-trainer .pwpf-spr{width:64px;height:64px}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
