@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.191.0
+
+- `pw-widget-profile`: pedestal em tamanho real (`real:true`): a imagem fica em 100% (1px da arte = 1px), a coluna 3 cresce para a largura da arte e a base continua alinhada ao fim do card. Novo pedestal animado "Gruta Ancestral" (WebP animado sem perdas, fundo preto removido), com o treinador no selo vermelho e os Pokémon nos altares.
+
 ## 0.190.1
 
 - `pw-widget-profile`: Coleção volta ao espaçamento compacto da 0.188 (a regra dependia do card removido na 0.190).

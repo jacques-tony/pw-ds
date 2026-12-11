@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.190.1 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.191.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4332,6 +4332,14 @@ pw-widget-profile .pwpf-stage2>.pwpf-clouds>.c3{width:260px}
 pw-widget-profile .pwpf-stage2>.pwpf-clouds>.c5{width:300px;height:100px}
 /* v32: coleção mantém o espaçamento compacto de 0.188 também sem card */
 pw-widget-profile .pwpf-grp .pwpf-cols{margin:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:center;column-gap:var(--pw-space-6);row-gap:var(--pw-space-2)}
+/* v33: pedestal em tamanho real (real:true) — 1px da arte = 1px; coluna 3 cresce, base no fim do card */
+pw-widget-profile .pwpf-body.pwpf-perfil:has(.pwpf-scenebox.is-real){grid-template-columns:auto 340px auto}
+pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img:has(>.pwpf-scenebox.is-real){overflow:visible;z-index:0}
+pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img>.pwpf-scenebox.is-real{flex:none;max-width:none;max-height:none;image-rendering:pixelated}
+pw-widget-profile .pwpf-pright:has(.pwpf-scenebox.is-real)>.pwpf-pcoll{position:relative;z-index:2}
+pw-widget-profile .pwpf-body.pwpf-perfil:has(.pwpf-scenebox.is-real)>:is(.pwpf-c1,.pwpf-pmid){align-self:end;height:568px}
+pw-widget-profile .pwpf-body.pwpf-perfil:has(.pwpf-scenebox.is-real)>.pwpf-pright{align-self:end;padding-top:0;padding-bottom:24px}
+pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img:has(>.pwpf-scenebox.is-real){flex:none;height:530px}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
