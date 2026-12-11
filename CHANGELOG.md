@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.195.1
+
+- `pw-widget-profile`: véu do fundo 15% mais escuro; no Perfil, o nível começa na mesma altura da Coleção e Informações, Títulos em destaque e Medalhas se distribuem até o fim do card.
+
 ## 0.195.0
 
 - `pw-widget-profile` Perfil no layout "Respiro máximo": card 264×592, coluna de 400px a 72px do card (nível 72px com rótulo ao lado; Informações em grade 2×3 com rótulo acima do valor; Títulos em destaque como cartões com borda na cor da raridade; Medalhas 40px à esquerda) e, a 72px, Coleção com números grandes sobre o rótulo, acima do pedestal (tamanho real preservado, 48px de respiro). Títulos de seção à esquerda, em caixa alta; 48px entre o header e o conteúdo.

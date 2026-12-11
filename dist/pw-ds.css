@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.195.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.195.1 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -4584,6 +4584,9 @@ pw-widget-profile .pwpf-r4-st>span{display:flex;align-items:center;gap:6px;font:
 pw-widget-profile .pwpf-r4-st :is(pw-icon,.pwpf-ic){width:14px;height:14px;color:var(--pw-text-accent)}
 pw-widget-profile .pwpf-r4-st[data-go]:hover>b{color:var(--pw-text-accent)}
 pw-widget-profile .pwpf-body.pwpf-perfil:has(.pwpf-scenebox.is-real)>.pwpf-pright{padding-bottom:0!important}
+/* v37: fundo 15% mais escuro; nível alinhado ao topo da Coleção e blocos distribuídos até o fim do card */
+pw-widget-profile .pwpf-veil{background:color-mix(in srgb,color-mix(in srgb,var(--pw-surface-base) 85%,var(--pw-black)) 86%,transparent)}
+pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-pmid.pwpf-r4{height:auto!important;align-self:stretch!important;justify-content:space-between;gap:var(--pw-space-8)}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
