@@ -4587,6 +4587,25 @@ pw-widget-profile .pwpf-box .pwpf-cols{grid-template-columns:repeat(4,auto);just
 /* v29: personagem em tamanho real (frame 64px a 100%) com os pés no centro da mandala (spots.trainer) */
 pw-widget-profile .pwpf-scenebox .pwpf-trainer{transform:translate(-50%,calc(-100% + 32px))}
 pw-widget-profile .pwpf-scenebox .pwpf-trainer .pwpf-spr{width:64px;height:64px}
+/* v30: grupos sem card; abas e ações do header presas ao bloco do Perfil, tudo centralizado */
+pw-widget-profile .pwpf-shell:has(>.pwpf-body.pwpf-perfil){grid-template-rows:auto auto;grid-template-columns:max-content;align-content:center;justify-content:center;gap:var(--pw-space-5)}
+pw-widget-profile .pwpf-shell:has(>.pwpf-body.pwpf-perfil)>.pwpf-body{align-content:start}
+pw-widget-profile .pwpf-grp{display:flex;flex-direction:column;gap:var(--pw-space-2);min-width:0}
+pw-widget-profile .pwpf-pmid,pw-widget-profile .pwpf-pright{gap:var(--pw-space-5)}
+pw-widget-profile .pwpf-pmid>.pwpf-grp{flex:none}
+pw-widget-profile .pwpf-pmid>.pwpf-bx-info{flex:1}
+pw-widget-profile .pwpf-bx-lv{flex-direction:row;align-items:center;gap:var(--pw-space-3)}
+pw-widget-profile .pwpf-bx-lv .pwpf-lv-big{font-size:40px;line-height:1;margin:0}
+pw-widget-profile .pwpf-bx-lv .pwpf-lv-lbl{font:var(--pw-text-label-md);color:var(--pw-text-secondary);text-transform:uppercase;letter-spacing:.06em}
+pw-widget-profile .pwpf-bx-lv .pwpf-ro{margin-left:auto}
+pw-widget-profile .pwpf-bx-info .pwpf-rows{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+pw-widget-profile .pwpf-pright>.pwpf-pcoll{flex:none}
+pw-widget-profile .pwpf-shell:has(>.pwpf-body.pwpf-perfil)>.pwpf-body{height:auto}
+/* v31: nuvens só na região do pedestal */
+pw-widget-profile .pwpf-stage2>.pwpf-clouds{left:-8%;right:-8%;top:0;bottom:0;height:auto;z-index:3;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+pw-widget-profile .pwpf-stage2>.pwpf-clouds>.c2{width:340px;height:120px}
+pw-widget-profile .pwpf-stage2>.pwpf-clouds>.c3{width:260px}
+pw-widget-profile .pwpf-stage2>.pwpf-clouds>.c5{width:300px;height:100px}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9182,7 +9201,7 @@ customElements.define('pw-widget-outfit',PWWidgetOutfit);
    Abre por cima do jogo, com o fundo escurecido e desfocado. Dados por .data (ou <script type="application/json">):
    { player:{name,rank,level,vip,guild:{name,role},stats:[{icon,label,value}],equip:{character,background,frame,banner,ring,ball,title},theme,owned:{cat:[ids]},highlights:[ids]},
      categories:[{id,name,short,icon,type}], items:[{id,type,name,short,rarity,origin,desc,src,new,...}], themes:[[id,nome]] }
-   Atributo readonly: perfil de outro jogador (só para ver). Eventos: open, close, change {equip,theme}, highlight {highlights,titles}, playersearch {query} (cancelável), view {player}, action {action,player} (ações sociais no topo do perfil de outro jogador; padrão: amigo, sussurrar, convidar p/ guilda). Opcionais: itens type pedestal {image,w,h,spots,base} (base = fração da altura onde termina o desenho) equipados em equip.pedestal viram a cena do Perfil; player.hlTitles (até 3 títulos em destaque), data.players (outros perfis para a busca), scene {image,w,h,spots:{trainer:[x%,y%],mons:[[x%,y%]…]}} (cena em imagem com os lugares do treinador e dos Pokémon) ou {video,poster,w,h} (cena em vídeo com bordas macias), equip.outfit (treinador na cena), destaques do tipo pokemon/shiny aparecem ao lado dele e o título destacado sobre o nome, player.status, player.house, player.since, player.medals [{icon,name,got}], stats[].go (abre a coleção na Vitrine), categories[].total, data.actions [[id,rótulo,ícone]], items[].px [largura,altura] (sprite em pixel art, ampliado sem borrar). */
+   Atributo readonly: perfil de outro jogador (só para ver). Eventos: open, close, change {equip,theme}, highlight {highlights,titles}, playersearch {query} (cancelável), view {player}, action {action,player} (ações sociais no topo do perfil de outro jogador; padrão: amigo, sussurrar, convidar p/ guilda). Opcionais: itens type pedestal {image,w,h,spots,base} (base = fração da altura onde termina o desenho) equipados em equip.pedestal viram a cena do Perfil; player.highlights (até 5 Pokémon na cena; spots.mons com 5 lugares), player.hlTitles (até 3 títulos em destaque), data.players (outros perfis para a busca), scene {image,w,h,spots:{trainer:[x%,y%],mons:[[x%,y%]…]}} (cena em imagem com os lugares do treinador e dos Pokémon) ou {video,poster,w,h} (cena em vídeo com bordas macias), equip.outfit (treinador na cena), destaques do tipo pokemon/shiny aparecem ao lado dele e o título destacado sobre o nome, player.status, player.house, player.since, player.medals [{icon,name,got}], stats[].go (abre a coleção na Vitrine), categories[].total, data.actions [[id,rótulo,ícone]], items[].px [largura,altura] (sprite em pixel art, ampliado sem borrar). */
 /* ícones da biblioteca nova (Line Icon Pack) quando existem; senão, o pw-icon */
 var PWPF_IC=n=>(typeof PW_LIP!=='undefined'&&PW_LIP[n])?'<span class="pwpf-ic" aria-hidden="true">'+pwIcon(n)+'</span>':'<pw-icon name="'+n+'"></pw-icon>';
 var PWPF_RAR={common:['Comum','neutral'],rare:['Raro','info'],epic:['Épico','new'],legendary:['Lendário','brand']},PWPF_RORD={legendary:0,epic:1,rare:2,common:3};
@@ -9302,7 +9321,7 @@ class PWWidgetProfile extends HTMLElement{
   _dest(){var p=this._d.player,ro=this._ro(),E=pwEsc,v=p.highlights.slice(0,3).map(id=>this._it(id)).filter(Boolean);
     var c=v.map(it=>'<pw-card glow="false" interactive class="pwpf-dest" data-item="'+it.id+'" data-open="1" aria-label="'+E(it.name)+': ver descrição"><span class="pwpf-dest-vis">'+this._vis(it,'dest')+'</span><span class="pwpf-dest-name">'+(it.type==='title'?'Título':E(it.name))+'</span>'+this._rtxt(it)+this._rbar(it)+'</pw-card>');
     while(c.length<3)c.push('<div class="pwpf-dest-empty">'+PWPF_IC('star')+'<span>'+(ro?'Vazio':'Escolha na Vitrine')+'</span></div>');return '<div class="pwpf-dests">'+c.join('')+'</div>'}
-  _csz(){var b=this.querySelector('.pwpf-body'),h=b&&b.clientHeight||660;h=Math.max(380,h-2);return [Math.round(h*.46),Math.round(h)]}
+  _csz(){var b=this.querySelector('.pwpf-body'),sh=this.querySelector('.pwpf-shell'),h=b&&b.clientHeight||660;if(sh&&b&&b.classList.contains('pwpf-perfil')){var cs=getComputedStyle(sh),tp=this.querySelector('.pwpf-top');h=sh.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-(tp?tp.offsetHeight:56)-parseFloat(cs.rowGap||0)}h=Math.max(380,h-2);return [Math.round(h*.46),Math.round(h)]}
   _catId(type){var c=this._d.categories.find(c=>c.type===type);return c?c.id:''}
   /* aba Perfil: card do personagem | cena (vídeo) com o treinador e os destaques no centro | painel de informações */
   /* at = [x%,y%] na cena em imagem; lá o tamanho é o original na escala da imagem (1 px da sprite = 1 px da cena; cqh = % da altura da cena) */
@@ -9312,9 +9331,9 @@ class PWWidgetProfile extends HTMLElement{
   /* cena: vídeo com bordas macias e orgânicas (sem card), treinador no centro e até 3 Pokémon destacados em volta; o título destacado fica sobre o treinador */
   _stage(){var p=this._d.player,E=pwEsc,eq=p.equip,hl=p.highlights.map(id=>this._it(id)).filter(Boolean),pk=hl.filter(i=>i.type==='pokemon'||i.type==='shiny'),ht=hl.find(i=>i.type==='title'),of=this._it(eq.outfit),sl=pk.length===1?['b']:['l','r','b'],ped=this._it(eq.pedestal),sc=ped&&ped.image?ped:(this._d.scene||{});
     /* cena em imagem (scene.image): ilha recortada com transparência; scene.spots diz onde ficam o treinador e os Pokémon, em % da imagem */
-    if(sc.image){var sp=sc.spots||{},tm=sp.trainer||[50,60],mm=sp.mons||[[30,70],[70,70],[50,35]];
+    if(sc.image){var sp=sc.spots||{},tm=sp.trainer||[50,60],mm=sp.mons||[[30,70],[70,70],[50,35],[20,50],[80,50]];
       return '<section class="pwpf-stage2 is-img"><div class="pwpf-scenebox" style="aspect-ratio:'+(sc.w||1)+'/'+(sc.h||1)+';--pwpf-base:'+(+sc.base||1)+';--pwpf-sh:'+(sc.h||612)+';width:min(100cqw,calc(100cqh * '+((sc.w||1)/(sc.h||1)).toFixed(4)+'))"><img class="pwpf-sceneimg" src="'+E(sc.image)+'" alt="">'+
-        pk.slice(0,3).map((it,i)=>this._mon(it,'p',mm[i],sc.h)).join('')+'<span class="pwpf-trainer" style="left:'+tm[0]+'%;top:'+tm[1]+'%"><span class="pwpf-actor-tag"><b>'+E(p.name)+'</b><i></i></span>'+this._outfit(of)+'</span></div></section>'}
+        pk.slice(0,5).map((it,i)=>mm[i]?this._mon(it,'p',mm[i],sc.h):'').join('')+'<span class="pwpf-trainer" style="left:'+tm[0]+'%;top:'+tm[1]+'%"><span class="pwpf-actor-tag"><b>'+E(p.name)+'</b><i></i></span>'+this._outfit(of)+'</span></div></section>'}
     return '<section class="pwpf-stage2"><div class="pwpf-vidslot"></div>'+pk.slice(0,3).map((it,i)=>this._mon(it,sl[i])).join('')+
       '<span class="pwpf-trainer">'+(ht?'<span class="pwpf-actor-tag">'+this._titleTxt(ht,'sm')+'</span>':'')+this._outfit(of)+'</span></section>'}
   _secC(t){return '<h3 class="pwpf-secc"><span>'+t+'</span></h3>'}
@@ -9325,16 +9344,16 @@ class PWWidgetProfile extends HTMLElement{
     var md=(p.medals||[]).map(m=>'<span class="pwpf-medal'+(m.got?' is-got':'')+'" role="img" aria-label="'+E(m.name)+(m.got?'':' (bloqueada)')+'" data-tip="'+E(m.name)+(m.got?'':' · próxima etapa')+'">'+PWPF_IC(m.icon||'star')+'</span>').join('');
     var tt=(p.hlTitles||[]).map(id=>this._it(id)).filter(Boolean).slice(0,3),tc=tt.map(it=>'<pw-card glow="false" interactive class="pwpf-tcard" data-item="'+it.id+'" data-open="1" aria-label="'+E(it.name)+': ver descrição">'+this._titleTxt(it,'2l')+this._rtxt(it)+this._rbar(it)+'</pw-card>');
     while(tc.length<3)tc.push('<div class="pwpf-tcard-empty"'+(ro?'':' data-go="titles" role="button" tabindex="0"')+'>'+PWPF_IC('crown')+'<span>'+(ro?'Vazio':'Destacar título')+'</span></div>');
-    /* blocos do Perfil: pw-card translúcido; só o pedestal fica fora de card */
-    var box=(c,h)=>'<pw-card glow="false" class="pwpf-box '+c+'">'+h+'</pw-card>';
-    return '<div class="pwpf-clouds" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>'+
+    /* blocos do Perfil: grupos soltos, sem card */
+    var box=(c,h)=>'<div class="pwpf-grp '+c+'">'+h+'</div>';
+    return ""+
       '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,cw,ch,{fit:true})+'</div></section>'+
-      '<section class="pwpf-pmid">'+box('pwpf-bx-lv',this._secC('Nível do treinador')+'<b class="pwpf-lv-big">'+E(p.level)+'</b>'+(ro?'<pw-badge size="sm" appearance="outline" class="pwpf-ro">Só para ver</pw-badge>':''))+
+      '<section class="pwpf-pmid">'+box('pwpf-bx-lv','<b class="pwpf-lv-big">'+E(p.level)+'</b><span class="pwpf-lv-lbl">Nível do treinador</span>'+(ro?'<pw-badge size="sm" appearance="outline" class="pwpf-ro">Só para ver</pw-badge>':''))+
         box('pwpf-bx-info',this._secC('Informações')+'<div class="pwpf-rows">'+rows.map(r=>'<div class="pwpf-row"><span class="pwpf-row-l">'+PWPF_IC(r[0])+E(r[1])+'</span><b>'+E(r[2])+'</b></div>').join('')+'</div>')+
         box('pwpf-bx-tit',this._secC('Títulos em destaque')+'<div class="pwpf-tcards">'+tc.join('')+'</div>')+
         (md?box('pwpf-bx-med',this._secC('Medalhas')+'<div class="pwpf-medals">'+md+'</div>'):'')+
       '</section>'+
-      '<section class="pwpf-pright">'+(col?box('pwpf-pcoll',this._secC('Coleção')+'<div class="pwpf-cols">'+col+'</div>'):'')+this._stage()+'</section>'}
+      '<section class="pwpf-pright">'+(col?box('pwpf-pcoll',this._secC('Coleção')+'<div class="pwpf-cols">'+col+'</div>'):'')+this._stage().replace('<div class="pwpf-scenebox"','<div class="pwpf-clouds" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>'+'<div class="pwpf-scenebox"')+'</section>'}
   /* vídeo da cena: um elemento só, criado uma vez e levado para a cena a cada render (não reinicia nem pisca) */
   _scene(){var sc=this._d.scene,slot=this.querySelector('.pwpf-vidslot'),on=!!(slot&&sc&&sc.video&&!this._mode);
     if(on&&!this._vid){var v=document.createElement('video');v.src=sc.video;if(sc.poster)v.poster=sc.poster;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.className='pwpf-vid';if(sc.w){v.style.width=sc.w+'px';v.style.height=sc.h+'px'}this._vid=v}
@@ -9386,7 +9405,7 @@ class PWWidgetProfile extends HTMLElement{
   /* destaques: até 3 Pokémon/shinies (player.highlights) e, separado, até 3 títulos (player.hlTitles) */
   _hlKey(id){var it=this._it(id);return it&&it.type==='title'?'hlTitles':'highlights'}
   _isHl(id){var p=this._d.player;return (p.highlights||[]).includes(id)||(p.hlTitles||[]).includes(id)}
-  _toggleHl(id){var p=this._d.player,k=this._hlKey(id),L=p[k]=p[k]||[],i=L.indexOf(id),out=null;if(i>=0)L.splice(i,1);else{if(L.length>=3)out=L.shift();L.push(id)}
+  _toggleHl(id){var p=this._d.player,k=this._hlKey(id),L=p[k]=p[k]||[],i=L.indexOf(id),out=null;if(i>=0)L.splice(i,1);else{if(L.length>=(k==='highlights'?5:3))out=L.shift();L.push(id)}
     if(out){var m=this._it(out).name+' saiu dos destaques para entrar '+this._it(id).name+'.',ev=new CustomEvent('notify',{bubbles:true,cancelable:true,detail:{title:k==='hlTitles'?'Títulos em destaque':'Destaques do perfil',message:m,tone:'info'}});
       /* quem hospeda pode mostrar o aviso no próprio widget de notificações (preventDefault); senão vira um pw-toast */
       if(this.dispatchEvent(ev)&&window.pwToast)pwToast(m,{tone:'info'})}

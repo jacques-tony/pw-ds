@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.189.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.190.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4311,6 +4311,25 @@ pw-widget-profile .pwpf-box .pwpf-cols{grid-template-columns:repeat(4,auto);just
 /* v29: personagem em tamanho real (frame 64px a 100%) com os pés no centro da mandala (spots.trainer) */
 pw-widget-profile .pwpf-scenebox .pwpf-trainer{transform:translate(-50%,calc(-100% + 32px))}
 pw-widget-profile .pwpf-scenebox .pwpf-trainer .pwpf-spr{width:64px;height:64px}
+/* v30: grupos sem card; abas e ações do header presas ao bloco do Perfil, tudo centralizado */
+pw-widget-profile .pwpf-shell:has(>.pwpf-body.pwpf-perfil){grid-template-rows:auto auto;grid-template-columns:max-content;align-content:center;justify-content:center;gap:var(--pw-space-5)}
+pw-widget-profile .pwpf-shell:has(>.pwpf-body.pwpf-perfil)>.pwpf-body{align-content:start}
+pw-widget-profile .pwpf-grp{display:flex;flex-direction:column;gap:var(--pw-space-2);min-width:0}
+pw-widget-profile .pwpf-pmid,pw-widget-profile .pwpf-pright{gap:var(--pw-space-5)}
+pw-widget-profile .pwpf-pmid>.pwpf-grp{flex:none}
+pw-widget-profile .pwpf-pmid>.pwpf-bx-info{flex:1}
+pw-widget-profile .pwpf-bx-lv{flex-direction:row;align-items:center;gap:var(--pw-space-3)}
+pw-widget-profile .pwpf-bx-lv .pwpf-lv-big{font-size:40px;line-height:1;margin:0}
+pw-widget-profile .pwpf-bx-lv .pwpf-lv-lbl{font:var(--pw-text-label-md);color:var(--pw-text-secondary);text-transform:uppercase;letter-spacing:.06em}
+pw-widget-profile .pwpf-bx-lv .pwpf-ro{margin-left:auto}
+pw-widget-profile .pwpf-bx-info .pwpf-rows{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+pw-widget-profile .pwpf-pright>.pwpf-pcoll{flex:none}
+pw-widget-profile .pwpf-shell:has(>.pwpf-body.pwpf-perfil)>.pwpf-body{height:auto}
+/* v31: nuvens só na região do pedestal */
+pw-widget-profile .pwpf-stage2>.pwpf-clouds{left:-8%;right:-8%;top:0;bottom:0;height:auto;z-index:3;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+pw-widget-profile .pwpf-stage2>.pwpf-clouds>.c2{width:340px;height:120px}
+pw-widget-profile .pwpf-stage2>.pwpf-clouds>.c3{width:260px}
+pw-widget-profile .pwpf-stage2>.pwpf-clouds>.c5{width:300px;height:100px}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

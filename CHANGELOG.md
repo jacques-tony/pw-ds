@@ -27,6 +27,13 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.190.0
+
+- `pw-widget-profile` Perfil: grupos (Nível, Informações, Títulos em destaque, Medalhas, Coleção) sem card; nível com o número à esquerda e o rótulo à direita.
+- O bloco do Perfil fica centralizado na tela, com as abas no canto superior esquerdo e busca/Personalizar/fechar no canto superior direito do próprio bloco.
+- Até 5 Pokémon em destaque (títulos seguem com 3); `spots.mons` com 5 lugares por pedestal (Belzareth nos nichos da referência).
+- Nuvens só na região do pedestal.
+
 ## 0.189.0
 
 - `pw-widget-profile`: na cena do pedestal o personagem usa o tamanho real (frame 64px a 100%), centralizado na mandala (`spots.trainer` = centro da mandala de cada pedestal). Os Pokémon seguem na escala da cena.
