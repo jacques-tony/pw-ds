@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.198.2
+
+- `pw-widget-profile`: borda dos Títulos em destaque na cor da raridade a 75%.
+
 ## 0.198.1
 
 - `pw-widget-profile`: Títulos em destaque em uma linha só (faixa de até 640px sob o pedestal; nome longo demais termina em reticências).
