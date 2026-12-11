@@ -4685,6 +4685,9 @@ pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-pright.pwpf-r4{gap:var(--pw-space
 pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img:has(>.pwpf-scenebox.is-real){align-items:flex-start}
 pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img>.pwpf-scenebox.is-real{translate:none}
 pw-widget-profile .pwpf-scenebox.is-real>img,pw-widget-profile .pwpf-scenebox.is-real .pwpf-sceneimg{image-rendering:auto}
+/* v40: cena sem nomes; títulos em destaque sob o pedestal (só o nome), Coleção na coluna do meio */
+pw-widget-profile .pwpf-scenebox .pwpf-mon-tag,pw-widget-profile .pwpf-scenebox .pwpf-trainer .pwpf-actor-tag{display:none}
+pw-widget-profile .pwpf-r4-tc{justify-content:center;min-height:56px}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9426,16 +9429,16 @@ class PWWidgetProfile extends HTMLElement{
     var info=rows.map(r=>'<div class="pwpf-r4-it"><span class="pwpf-r4-l">'+PWPF_IC(r[0])+E(r[1])+'</span><b>'+(r[0]==='zap'&&/online/i.test(r[2])?'<i class="pwpf-r4-dot" aria-hidden="true"></i>':'')+E(r[2])+'</b></div>').join('');
     var col=(p.stats||[]).map(s=>'<div class="pwpf-r4-st"'+(s.go?' data-go="'+E(s.go)+'" role="button" tabindex="0" data-tip="Ver na Vitrine"':'')+'><b>'+E(s.value)+'</b><span>'+PWPF_IC(s.icon||'star')+E(s.label)+'</span></div>').join('');
     var md=(p.medals||[]).map(m=>'<span class="pwpf-r4-md'+(m.got?' is-got':'')+'" role="img" aria-label="'+E(m.name)+(m.got?'':' (bloqueada)')+'" data-tip="'+E(m.name)+(m.got?'':' · próxima etapa')+'">'+PWPF_IC(m.icon||'star')+'</span>').join('');
-    var tt=(p.hlTitles||[]).map(id=>this._it(id)).filter(Boolean).slice(0,3),tc=tt.map(it=>'<div class="pwpf-r4-tc pwpf-r-'+this._rk(it)+'" data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+E(it.name)+': ver descrição"><b>'+E(it.name)+'</b><span><i aria-hidden="true"></i>'+E((PWPF_RAR[this._rk(it)]||[''])[0])+'</span></div>');
-    while(tc.length<3)tc.push('<div class="pwpf-r4-tc is-empty"'+(ro?'':' data-go="titles" role="button" tabindex="0"')+'><b>'+(ro?'Vazio':'Destacar título')+'</b><span>'+PWPF_IC('crown')+'</span></div>');
+    var tt=(p.hlTitles||[]).map(id=>this._it(id)).filter(Boolean).slice(0,3),tc=tt.map(it=>'<div class="pwpf-r4-tc pwpf-r-'+this._rk(it)+'" data-item="'+it.id+'" data-open="1" role="button" tabindex="0" aria-label="'+E(it.name)+': ver descrição"><b>'+E(it.name)+'</b></div>');
+    while(tc.length<3)tc.push('<div class="pwpf-r4-tc is-empty"'+(ro?'':' data-go="titles" role="button" tabindex="0"')+'><b>'+(ro?'Vazio':'Destacar título')+'</b></div>');
     return '<section class="pwpf-c1"><div class="pwpf-cardwrap">'+this._card(eq,Math.round((this._pch||592)*264/592),this._pch||592,{fit:true})+'</div></section>'+
       '<section class="pwpf-pmid pwpf-r4">'+
         '<div class="pwpf-r4-lv"><b>'+E(p.level)+'</b><span>Nível do treinador</span>'+(ro?'<pw-badge size="sm" appearance="outline" class="pwpf-ro">Só para ver</pw-badge>':'')+'</div>'+
         sec('pwpf-r4-info','Informações','<div class="pwpf-r4-grid">'+info+'</div>')+
-        sec('pwpf-r4-tit','Títulos em destaque','<div class="pwpf-r4-tcs">'+tc.join('')+'</div>')+
+        (col?sec('pwpf-r4-coll','Coleção','<div class="pwpf-r4-cols">'+col+'</div>'):'')+
         (md?sec('pwpf-r4-med','Medalhas','<div class="pwpf-r4-mds">'+md+'</div>'):'')+
       '</section>'+
-      '<section class="pwpf-pright pwpf-r4">'+this._stage().replace('<div class="pwpf-scenebox','<div class="pwpf-clouds" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>'+'<div class="pwpf-scenebox')+(col?sec('pwpf-pcoll','Coleção','<div class="pwpf-r4-cols">'+col+'</div>'):'')+'</section>'}
+      '<section class="pwpf-pright pwpf-r4">'+this._stage().replace('<div class="pwpf-scenebox','<div class="pwpf-clouds" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>'+'<div class="pwpf-scenebox')+sec('pwpf-pcoll pwpf-r4-tit','Títulos em destaque','<div class="pwpf-r4-tcs">'+tc.join('')+'</div>')+'</section>'}
   /* vídeo da cena: um elemento só, criado uma vez e levado para a cena a cada render (não reinicia nem pisca) */
   _scene(){var sc=this._d.scene,slot=this.querySelector('.pwpf-vidslot'),on=!!(slot&&sc&&sc.video&&!this._mode);
     if(on&&!this._vid){var v=document.createElement('video');v.src=sc.video;if(sc.poster)v.poster=sc.poster;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.className='pwpf-vid';if(sc.w){v.style.width=sc.w+'px';v.style.height=sc.h+'px'}this._vid=v}

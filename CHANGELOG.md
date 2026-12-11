@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.198.0
+
+- `pw-widget-profile`: cena do pedestal sem nomes (Pokémon e personagem); Coleção passa para a coluna do meio e Títulos em destaque para baixo do pedestal, só com o nome (sem o texto da raridade, que segue na cor da borda). Lagoa das Runas: Pokémon 10px à esquerda e abaixo, personagem 20px à esquerda.
+
 ## 0.197.0
 
 - `pw-widget-profile`: pedestal em cima e Coleção embaixo na terceira coluna, com 48px entre o desenho e a Coleção; o topo do desenho alinha com o topo do card e do nível, e a Coleção termina junto com as Medalhas.
