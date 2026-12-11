@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.193.0
+
+- `pw-widget-profile`: até 6 Pokémon em destaque (6º lugar no altar da direita das Grutas); personagem 10px mais alto nas Grutas Ancestral e Congelada.
+
 ## 0.192.0
 
 - `pw-widget-profile`: novo pedestal animado "Gruta Congelada" (tamanho real, WebP sem perdas, fundo preto removido), equipado na demo. Nuvens voltam no pedestal em tamanho real, passando ao redor da ilha (centro livre). Corrige as nuvens sumindo quando o pedestal é `real`.

@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.192.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.193.0 — https://github.com/jacques-tony/pw-ds */
 (function(){
 if(window.PWDS&&window.PWDS.version)return;
 /* estilos embutidos: basta este <script> (funciona também em páginas que não podem carregar CSS externo) */
@@ -2781,7 +2781,7 @@ customElements.define('pw-widget-outfit',PWWidgetOutfit);
    Abre por cima do jogo, com o fundo escurecido e desfocado. Dados por .data (ou <script type="application/json">):
    { player:{name,rank,level,vip,guild:{name,role},stats:[{icon,label,value}],equip:{character,background,frame,banner,ring,ball,title},theme,owned:{cat:[ids]},highlights:[ids]},
      categories:[{id,name,short,icon,type}], items:[{id,type,name,short,rarity,origin,desc,src,new,...}], themes:[[id,nome]] }
-   Atributo readonly: perfil de outro jogador (só para ver). Eventos: open, close, change {equip,theme}, highlight {highlights,titles}, playersearch {query} (cancelável), view {player}, action {action,player} (ações sociais no topo do perfil de outro jogador; padrão: amigo, sussurrar, convidar p/ guilda). Opcionais: itens type pedestal {image,w,h,spots,base} (base = fração da altura onde termina o desenho; real:true = imagem em 100%, 1px da arte = 1px de tela) equipados em equip.pedestal viram a cena do Perfil; player.highlights (até 5 Pokémon na cena; spots.mons com 5 lugares), player.hlTitles (até 3 títulos em destaque), data.players (outros perfis para a busca), scene {image,w,h,spots:{trainer:[x%,y%],mons:[[x%,y%]…]}} (cena em imagem com os lugares do treinador e dos Pokémon) ou {video,poster,w,h} (cena em vídeo com bordas macias), equip.outfit (treinador na cena), destaques do tipo pokemon/shiny aparecem ao lado dele e o título destacado sobre o nome, player.status, player.house, player.since, player.medals [{icon,name,got}], stats[].go (abre a coleção na Vitrine), categories[].total, data.actions [[id,rótulo,ícone]], items[].px [largura,altura] (sprite em pixel art, ampliado sem borrar). */
+   Atributo readonly: perfil de outro jogador (só para ver). Eventos: open, close, change {equip,theme}, highlight {highlights,titles}, playersearch {query} (cancelável), view {player}, action {action,player} (ações sociais no topo do perfil de outro jogador; padrão: amigo, sussurrar, convidar p/ guilda). Opcionais: itens type pedestal {image,w,h,spots,base} (base = fração da altura onde termina o desenho; real:true = imagem em 100%, 1px da arte = 1px de tela) equipados em equip.pedestal viram a cena do Perfil; player.highlights (até 6 Pokémon na cena; spots.mons com até 6 lugares), player.hlTitles (até 3 títulos em destaque), data.players (outros perfis para a busca), scene {image,w,h,spots:{trainer:[x%,y%],mons:[[x%,y%]…]}} (cena em imagem com os lugares do treinador e dos Pokémon) ou {video,poster,w,h} (cena em vídeo com bordas macias), equip.outfit (treinador na cena), destaques do tipo pokemon/shiny aparecem ao lado dele e o título destacado sobre o nome, player.status, player.house, player.since, player.medals [{icon,name,got}], stats[].go (abre a coleção na Vitrine), categories[].total, data.actions [[id,rótulo,ícone]], items[].px [largura,altura] (sprite em pixel art, ampliado sem borrar). */
 /* ícones da biblioteca nova (Line Icon Pack) quando existem; senão, o pw-icon */
 var PWPF_IC=n=>(typeof PW_LIP!=='undefined'&&PW_LIP[n])?'<span class="pwpf-ic" aria-hidden="true">'+pwIcon(n)+'</span>':'<pw-icon name="'+n+'"></pw-icon>';
 var PWPF_RAR={common:['Comum','neutral'],rare:['Raro','info'],epic:['Épico','new'],legendary:['Lendário','brand']},PWPF_RORD={legendary:0,epic:1,rare:2,common:3};
@@ -2913,7 +2913,7 @@ class PWWidgetProfile extends HTMLElement{
     /* cena em imagem (scene.image): ilha recortada com transparência; scene.spots diz onde ficam o treinador e os Pokémon, em % da imagem */
     if(sc.image){var sp=sc.spots||{},tm=sp.trainer||[50,60],mm=sp.mons||[[30,70],[70,70],[50,35],[20,50],[80,50]];
       return '<section class="pwpf-stage2 is-img"><div class="pwpf-scenebox'+(sc.real?' is-real':'')+'" style="aspect-ratio:'+(sc.w||1)+'/'+(sc.h||1)+';--pwpf-base:'+(+sc.base||1)+';--pwpf-sh:'+(sc.h||612)+';'+(sc.real?'width:'+sc.w+'px;height:'+sc.h+'px':'width:min(100cqw,calc(100cqh * '+((sc.w||1)/(sc.h||1)).toFixed(4)+'))')+'"><img class="pwpf-sceneimg" src="'+E(sc.image)+'" alt="">'+
-        pk.slice(0,5).map((it,i)=>mm[i]?this._mon(it,'p',mm[i],sc.h):'').join('')+'<span class="pwpf-trainer" style="left:'+tm[0]+'%;top:'+tm[1]+'%"><span class="pwpf-actor-tag"><b>'+E(p.name)+'</b><i></i></span>'+this._outfit(of)+'</span></div></section>'}
+        pk.slice(0,6).map((it,i)=>mm[i]?this._mon(it,'p',mm[i],sc.h):'').join('')+'<span class="pwpf-trainer" style="left:'+tm[0]+'%;top:'+tm[1]+'%"><span class="pwpf-actor-tag"><b>'+E(p.name)+'</b><i></i></span>'+this._outfit(of)+'</span></div></section>'}
     return '<section class="pwpf-stage2"><div class="pwpf-vidslot"></div>'+pk.slice(0,3).map((it,i)=>this._mon(it,sl[i])).join('')+
       '<span class="pwpf-trainer">'+(ht?'<span class="pwpf-actor-tag">'+this._titleTxt(ht,'sm')+'</span>':'')+this._outfit(of)+'</span></section>'}
   _secC(t){return '<h3 class="pwpf-secc"><span>'+t+'</span></h3>'}
@@ -2985,7 +2985,7 @@ class PWWidgetProfile extends HTMLElement{
   /* destaques: até 3 Pokémon/shinies (player.highlights) e, separado, até 3 títulos (player.hlTitles) */
   _hlKey(id){var it=this._it(id);return it&&it.type==='title'?'hlTitles':'highlights'}
   _isHl(id){var p=this._d.player;return (p.highlights||[]).includes(id)||(p.hlTitles||[]).includes(id)}
-  _toggleHl(id){var p=this._d.player,k=this._hlKey(id),L=p[k]=p[k]||[],i=L.indexOf(id),out=null;if(i>=0)L.splice(i,1);else{if(L.length>=(k==='highlights'?5:3))out=L.shift();L.push(id)}
+  _toggleHl(id){var p=this._d.player,k=this._hlKey(id),L=p[k]=p[k]||[],i=L.indexOf(id),out=null;if(i>=0)L.splice(i,1);else{if(L.length>=(k==='highlights'?6:3))out=L.shift();L.push(id)}
     if(out){var m=this._it(out).name+' saiu dos destaques para entrar '+this._it(id).name+'.',ev=new CustomEvent('notify',{bubbles:true,cancelable:true,detail:{title:k==='hlTitles'?'Títulos em destaque':'Destaques do perfil',message:m,tone:'info'}});
       /* quem hospeda pode mostrar o aviso no próprio widget de notificações (preventDefault); senão vira um pw-toast */
       if(this.dispatchEvent(ev)&&window.pwToast)pwToast(m,{tone:'info'})}
@@ -3348,5 +3348,5 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
  var oConf=P.confirm;P.confirm=function(){this._ok=1;var r=oConf.apply(this,arguments);if(!this.hidden)this._ok=0;return r};
  P.close=function(){clearInterval(this._wt2);if(this.hasAttribute('full')&&!this._ok&&this._init0)this._applyS(this._init0);this._ok=0;var r=oClose.apply(this,arguments);this.removeAttribute('full');return r};
 })();
-window.PWDS=Object.assign(window.PWDS||{},{version:"0.192.0"});
+window.PWDS=Object.assign(window.PWDS||{},{version:"0.193.0"});
 })();
