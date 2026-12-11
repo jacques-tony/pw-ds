@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.193.3
+
+- `pw-widget-profile`: 48px entre a Coleção e o topo do desenho do pedestal em tamanho real.
+
 ## 0.193.2
 
 - `pw-widget-profile`: personagem mais 10px acima e 5px à esquerda nas Grutas; nome dos Pokémon mais 10px próximo do sprite.
