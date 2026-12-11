@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.201.0
+
+- Demo do `pw-widget-profile`: shinys só com as sprites animadas 45° 4x de Rapidash e Dragonite shiny; pedestais reduzidos à Lagoa das Runas (padrão, também no perfil da Lirah).
+
 ## 0.200.0
 
 - `pw-widget-profile` Vitrine: Pokémon destacados ganham um brilho amarelo (`--pw-text-accent`) que percorre a linha da borda do card, em volta contínua; parado com `prefers-reduced-motion`.
