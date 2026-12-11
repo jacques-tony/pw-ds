@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.198.2 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.198.3 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -4603,6 +4603,7 @@ pw-widget-profile .pwpf-r4-tc{justify-content:center;min-height:56px}
 pw-widget-profile .pwpf-body.pwpf-perfil .pwpf-pright>.pwpf-pcoll.pwpf-r4-tit{width:100%;max-width:640px}
 pw-widget-profile .pwpf-r4-tc>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 pw-widget-profile .pwpf-r4-tc:not(.is-empty){border-color:color-mix(in srgb,var(--pwpf-r) 75%,transparent)}
+pw-widget-profile .pwpf-body.pwpf-perfil .pwpf-r4-tc{min-height:0;padding:var(--pw-space-3) 0;align-items:center;justify-content:center;text-align:center}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
