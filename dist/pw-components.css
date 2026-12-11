@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.194.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.195.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4353,6 +4353,50 @@ pw-widget-profile .pwpf-stage2:has(>.pwpf-scenebox.is-real)>.pwpf-clouds>.c5{top
 /* v35: nomes 5px mais próximos dos Pokémon e do personagem na cena */
 pw-widget-profile .pwpf-scenebox .pwpf-mon-tag{margin-bottom:-15px}
 pw-widget-profile .pwpf-scenebox .pwpf-trainer .pwpf-actor-tag{margin-bottom:calc(var(--pw-space-1) - 5px)}
+/* v36: layout "Respiro máximo" (referência 4): card 264×592 · 72px · coluna 400px · 72px · coleção + pedestal. Títulos de seção à esquerda, em caixa alta. */
+pw-widget-profile .pwpf-shell:has(>.pwpf-body.pwpf-perfil){gap:var(--pw-space-12)}
+pw-widget-profile .pwpf-body.pwpf-perfil{grid-template-columns:264px 400px auto!important;column-gap:calc(var(--pw-space-16) + var(--pw-space-2))!important;align-items:end!important;padding-top:0}
+pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-c1{height:auto!important;padding:0!important;align-self:end!important}
+pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-c1 .pwpf-cardwrap{width:264px;height:592px}
+pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-pmid.pwpf-r4{height:592px!important;padding:0!important;align-self:end!important;display:flex;flex-direction:column;gap:var(--pw-space-11);justify-content:flex-start}
+pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-pright.pwpf-r4{padding:0!important;gap:0}
+pw-widget-profile .pwpf-r4-h{margin:0;font:var(--pw-font-weight-semibold) var(--pw-font-size-sm)/1.2 var(--pw-font-body);letter-spacing:1.4px;text-transform:uppercase;color:var(--pw-text-secondary);text-align:left}
+pw-widget-profile .pwpf-r4-sec{display:flex;flex-direction:column;gap:var(--pw-space-4);min-width:0}
+pw-widget-profile .pwpf-r4-info{gap:calc(var(--pw-space-5) + 2px)}
+pw-widget-profile .pwpf-r4-lv{display:flex;align-items:baseline;gap:var(--pw-space-3)}
+pw-widget-profile .pwpf-r4-lv>b{font:var(--pw-font-weight-bold) 72px/1 var(--pw-font-title);letter-spacing:-1px;color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-r4-lv>span{font:var(--pw-font-weight-semibold) var(--pw-font-size-sm)/1 var(--pw-font-body);letter-spacing:1.2px;text-transform:uppercase;color:var(--pw-text-secondary)}
+pw-widget-profile .pwpf-r4-lv>.pwpf-ro{margin-left:auto;align-self:center}
+pw-widget-profile .pwpf-r4-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--pw-space-6) + 2px) var(--pw-space-8)}
+pw-widget-profile .pwpf-r4-it{display:flex;flex-direction:column;gap:var(--pw-space-2);min-width:0}
+pw-widget-profile .pwpf-r4-l{display:flex;align-items:center;gap:var(--pw-space-2);font:var(--pw-font-weight-medium) 13px/1.2 var(--pw-font-body);color:var(--pw-text-secondary)}
+pw-widget-profile .pwpf-r4-l :is(pw-icon,.pwpf-ic){width:15px;height:15px;color:var(--pw-text-accent);flex:none}
+pw-widget-profile .pwpf-r4-it>b{display:flex;align-items:center;gap:var(--pw-space-2);font:var(--pw-font-weight-semibold) 17px/1.2 var(--pw-font-body);color:var(--pw-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+pw-widget-profile .pwpf-r4-dot{width:8px;height:8px;border-radius:var(--pw-radius-full);background:var(--pw-status-success);flex:none}
+pw-widget-profile .pwpf-r4-tcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+pw-widget-profile .pwpf-r4-tc{display:flex;flex-direction:column;gap:6px;padding:var(--pw-space-3) 14px;border:1px solid color-mix(in srgb,var(--pwpf-r,var(--pw-border-subtle)) 34%,transparent);border-radius:var(--pw-radius-md);cursor:pointer;min-width:0}
+pw-widget-profile .pwpf-r4-tc:hover{border-color:var(--pwpf-r,var(--pw-border-strong))}
+pw-widget-profile .pwpf-r4-tc>b{font:var(--pw-font-weight-bold) var(--pw-font-size-xs)/1.35 var(--pw-font-body);letter-spacing:1.2px;text-transform:uppercase;color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-r4-tc>span{display:flex;align-items:center;gap:6px;font:var(--pw-font-weight-semibold) var(--pw-font-size-sm)/1.2 var(--pw-font-body);color:var(--pwpf-r)}
+pw-widget-profile .pwpf-r4-tc>span>i{width:6px;height:6px;border-radius:var(--pw-radius-full);background:var(--pwpf-r)}
+pw-widget-profile .pwpf-r4-tc.is-empty{border-color:var(--pw-border-subtle)}
+pw-widget-profile .pwpf-r4-tc.is-empty>b{color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-r4-tc.is-empty>span{color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-r4-tc.is-empty :is(pw-icon,.pwpf-ic){width:14px;height:14px}
+pw-widget-profile .pwpf-r4-tc.is-empty:not([data-go]){cursor:default}
+pw-widget-profile .pwpf-r4-mds{display:flex;gap:10px}
+pw-widget-profile .pwpf-r4-md{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--pw-radius-md);background:var(--pw-surface-raised);color:var(--pw-text-muted)}
+pw-widget-profile .pwpf-r4-md.is-got{color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-r4-md :is(pw-icon,.pwpf-ic){width:18px;height:18px}
+pw-widget-profile .pwpf-body.pwpf-perfil .pwpf-pright>.pwpf-pcoll.pwpf-r4-sec{width:488px;max-width:100%;align-self:center;gap:calc(var(--pw-space-5) + 2px);margin:0}
+pw-widget-profile .pwpf-r4-cols{display:flex;justify-content:space-between}
+pw-widget-profile .pwpf-r4-st{display:flex;flex-direction:column;gap:6px}
+pw-widget-profile .pwpf-r4-st[data-go]{cursor:pointer}
+pw-widget-profile .pwpf-r4-st>b{font:var(--pw-font-weight-bold) 34px/1 var(--pw-font-title);letter-spacing:-.5px;color:var(--pw-text-primary)}
+pw-widget-profile .pwpf-r4-st>span{display:flex;align-items:center;gap:6px;font:var(--pw-font-weight-medium) 13px/1.2 var(--pw-font-body);color:var(--pw-text-secondary)}
+pw-widget-profile .pwpf-r4-st :is(pw-icon,.pwpf-ic){width:14px;height:14px;color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-r4-st[data-go]:hover>b{color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-body.pwpf-perfil:has(.pwpf-scenebox.is-real)>.pwpf-pright{padding-bottom:0!important}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.195.0
+
+- `pw-widget-profile` Perfil no layout "Respiro máximo": card 264×592, coluna de 400px a 72px do card (nível 72px com rótulo ao lado; Informações em grade 2×3 com rótulo acima do valor; Títulos em destaque como cartões com borda na cor da raridade; Medalhas 40px à esquerda) e, a 72px, Coleção com números grandes sobre o rótulo, acima do pedestal (tamanho real preservado, 48px de respiro). Títulos de seção à esquerda, em caixa alta; 48px entre o header e o conteúdo.
+
 ## 0.194.0
 
 - `pw-widget-profile`: 8 novos pedestais em tamanho real (Árvore Azul, Cânion da Lagoa, Floresta Antiga, Ilha Celeste, Ruína Dourada, Santuário Nevado, Templo do Outono, Vale Lavanda), com 6 lugares para Pokémon e o personagem no selo central; nuvens ao redor.
