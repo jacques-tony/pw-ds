@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.199.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.200.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4422,6 +4422,10 @@ pw-widget-profile .pwpf-shell:has(>.pwpf-body.pwpf-vitrine){grid-template-rows:a
 pw-widget-profile .pwpf-body.pwpf-vitrine{width:var(--pwpf-gw,1530px);height:var(--pwpf-gh,592px);grid-template-columns:auto minmax(0,1fr) minmax(300px,380px);column-gap:calc(var(--pw-space-16) + var(--pw-space-2));align-items:stretch;padding:0}
 pw-widget-profile .pwpf-body.pwpf-vitrine>.pwpf-c1{height:auto;padding:0;align-self:stretch;display:flex;align-items:stretch}
 pw-widget-profile .pwpf-body.pwpf-vitrine>.pwpf-c1 .pwpf-cardwrap{width:auto;height:auto;padding:0}
+/* v43: Pokémon destacado na Vitrine: brilho que percorre a linha da borda */
+pw-widget-profile pw-card.pwpf-piece.is-hl .pwpf-hlrun{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:var(--pw-radius-md);padding:2px;background:conic-gradient(from var(--pwpf-ang),transparent 0deg,transparent 250deg,color-mix(in srgb,var(--pw-text-accent) 40%,transparent) 300deg,var(--pw-text-accent) 345deg,var(--pw-white) 355deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:pwpf-hlrun 3.2s linear infinite;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--pw-text-accent) 70%,transparent))}
+@keyframes pwpf-hlrun{to{--pwpf-ang:360deg}}
+@media (prefers-reduced-motion:reduce){pw-widget-profile pw-card.pwpf-piece.is-hl .pwpf-hlrun{animation:none;background:color-mix(in srgb,var(--pw-text-accent) 70%,transparent)}}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

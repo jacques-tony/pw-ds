@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.200.0
+
+- `pw-widget-profile` Vitrine: Pokémon destacados ganham um brilho amarelo (`--pw-text-accent`) que percorre a linha da borda do card, em volta contínua; parado com `prefers-reduced-motion`.
+
 ## 0.199.0
 
 - `pw-widget-profile`: "Shinies" passa a "Shinys" em toda a interface (filtro, coleção, título e medalha da demo).
