@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.196.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.197.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -4591,6 +4591,11 @@ pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-pmid.pwpf-r4{height:auto!importan
 pw-widget-profile .pwpf-body.pwpf-perfil{grid-template-columns:auto 400px auto!important}
 pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-c1{align-self:stretch!important;display:flex;align-items:stretch}
 pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-c1 .pwpf-cardwrap{width:auto;height:auto}
+/* v39: pedestal em cima e Coleção embaixo, 48px entre o desenho e a Coleção; topo do desenho alinhado ao topo do card/nível */
+pw-widget-profile .pwpf-body.pwpf-perfil>.pwpf-pright.pwpf-r4{gap:var(--pw-space-12)!important}
+pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img:has(>.pwpf-scenebox.is-real){align-items:flex-start}
+pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img>.pwpf-scenebox.is-real{translate:none}
+pw-widget-profile .pwpf-scenebox.is-real>img,pw-widget-profile .pwpf-scenebox.is-real .pwpf-sceneimg{image-rendering:auto}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

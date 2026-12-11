@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.197.0
+
+- `pw-widget-profile`: pedestal em cima e Coleção embaixo na terceira coluna, com 48px entre o desenho e a Coleção; o topo do desenho alinha com o topo do card e do nível, e a Coleção termina junto com as Medalhas.
+- Novo pedestal padrão "Lagoa das Runas" (animado, recortado sem perda de resolução, exibido a 681×532 para ficar no porte dos demais), com 6 pedestais para os Pokémon e o selo central para o personagem.
+
 ## 0.196.0
 
 - `pw-widget-profile`: no Perfil o card do avatar ocupa toda a altura da linha (do topo do nível e da Coleção ao fim das Medalhas e do pedestal), mantendo a proporção; o conjunto, com as abas e as ações do header, fica centralizado na tela.
