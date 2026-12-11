@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.192.0
+
+- `pw-widget-profile`: novo pedestal animado "Gruta Congelada" (tamanho real, WebP sem perdas, fundo preto removido), equipado na demo. Nuvens voltam no pedestal em tamanho real, passando ao redor da ilha (centro livre). Corrige as nuvens sumindo quando o pedestal é `real`.
+
 ## 0.191.0
 
 - `pw-widget-profile`: pedestal em tamanho real (`real:true`): a imagem fica em 100% (1px da arte = 1px), a coluna 3 cresce para a largura da arte e a base continua alinhada ao fim do card. Novo pedestal animado "Gruta Ancestral" (WebP animado sem perdas, fundo preto removido), com o treinador no selo vermelho e os Pokémon nos altares.
