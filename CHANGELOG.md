@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.193.1
+
+- `pw-widget-profile`: personagem mais 10px acima e 5px à esquerda nas Grutas; nomes dos Pokémon e do personagem 5px mais próximos dos sprites na cena.
+
 ## 0.193.0
 
 - `pw-widget-profile`: até 6 Pokémon em destaque (6º lugar no altar da direita das Grutas); personagem 10px mais alto nas Grutas Ancestral e Congelada.

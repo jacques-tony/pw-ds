@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.193.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.193.1 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4350,6 +4350,9 @@ pw-widget-profile .pwpf-stage2:has(>.pwpf-scenebox.is-real)>.pwpf-clouds>.c2{top
 pw-widget-profile .pwpf-stage2:has(>.pwpf-scenebox.is-real)>.pwpf-clouds>.c3{top:8%}
 pw-widget-profile .pwpf-stage2:has(>.pwpf-scenebox.is-real)>.pwpf-clouds>.c4{top:84%}
 pw-widget-profile .pwpf-stage2:has(>.pwpf-scenebox.is-real)>.pwpf-clouds>.c5{top:42%}
+/* v35: nomes 5px mais próximos dos Pokémon e do personagem na cena */
+pw-widget-profile .pwpf-scenebox .pwpf-mon-tag{margin-bottom:-5px}
+pw-widget-profile .pwpf-scenebox .pwpf-trainer .pwpf-actor-tag{margin-bottom:calc(var(--pw-space-1) - 5px)}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
