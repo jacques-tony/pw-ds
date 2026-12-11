@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.193.2
+
+- `pw-widget-profile`: personagem mais 10px acima e 5px à esquerda nas Grutas; nome dos Pokémon mais 10px próximo do sprite.
+
 ## 0.193.1
 
 - `pw-widget-profile`: personagem mais 10px acima e 5px à esquerda nas Grutas; nomes dos Pokémon e do personagem 5px mais próximos dos sprites na cena.
