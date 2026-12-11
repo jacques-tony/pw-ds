@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.188.0
+
+- `pw-widget-profile`: pedestal desce até alinhar a base do desenho com o fim das Medalhas e do card do avatar (novo campo `base` no pedestal/cena: fração da altura onde o desenho termina). Coleção com os 4 itens mais juntos e centralizados.
+
 ## 0.187.0
 
 - `pw-widget-profile` Perfil volta às 3 colunas, agora com cards translúcidos: card do personagem | Nível, Informações, Títulos em destaque e Medalhas | Coleção + pedestal (fora de card). Tudo alinhado ao topo e à base do card do personagem.

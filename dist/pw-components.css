@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.187.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.188.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4304,6 +4304,10 @@ pw-widget-profile .pwpf-pright pw-card.pwpf-box>.pwc-content{padding:var(--pw-sp
 pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img{flex:1 1 0;min-height:0;height:auto;display:flex;align-items:center;justify-content:center;container-type:normal}
 pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img>.pwpf-scenebox{width:auto!important;height:100%;max-width:100%;translate:0 0;scale:1}
 pw-widget-profile .pwpf-body.pwpf-perfil>:is(.pwpf-pmid,.pwpf-pright){padding-top:var(--pwpf-cardtop,24px)}
+/* v28: base do pedestal alinhada ao fim das Medalhas e do card; coleção mais junta */
+pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img{align-items:flex-end}
+pw-widget-profile .pwpf-pright>.pwpf-stage2.is-img>.pwpf-scenebox{translate:0 calc((1 - var(--pwpf-base,1)) * 100%)}
+pw-widget-profile .pwpf-box .pwpf-cols{grid-template-columns:repeat(4,auto);justify-content:center;column-gap:var(--pw-space-6)}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
