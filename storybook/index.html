@@ -4744,6 +4744,12 @@ pw-widget-profile .pwpf-seg .pwpf-segn,pw-widget-profile .pwpf-seg pw-button[ari
 pw-widget-profile .pwpf-body.pwpf-vitrine .pwpf-vhead{padding:0 14px 0 2px;box-sizing:border-box;width:100%}
 pw-widget-profile .pwpf-body.pwpf-vitrine .pwpf-cats{display:flex;width:100%;gap:var(--pw-space-2)}
 pw-widget-profile .pwpf-body.pwpf-vitrine .pwpf-cats>pw-button{flex:1 1 auto}
+/* v49: listas do Personalizar com degradê nas bordas cortadas (em vez de corte seco) */
+pw-widget-profile .pwpf-vlist{--pwf-t:0px;--pwf-b:0px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--pwf-t),#000 calc(100% - var(--pwf-b)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 var(--pwf-t),#000 calc(100% - var(--pwf-b)),transparent 100%)}
+pw-widget-profile .pwpf-vlist.is-ft{--pwf-t:40px}
+pw-widget-profile .pwpf-vlist.is-fb{--pwf-b:64px}
+pw-widget-profile .pwpf-body.pwpf-vitrine>.pwpf-mid{display:flex;flex-direction:column;min-height:0;height:100%;overflow:hidden}
+pw-widget-profile .pwpf-body.pwpf-vitrine>.pwpf-mid>.pwpf-vlist{flex:1 1 0;min-height:0;height:auto!important;overflow-y:auto}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9355,7 +9361,9 @@ class PWWidgetProfile extends HTMLElement{
     if(!this._d)this._d=this._norm(d);this._tab='perfil';this._mode='';this._cat='';this._sel='';this._view='grid';this._u='pwpf'+(++uidN);
     this.setAttribute('role','dialog');this.setAttribute('aria-modal','true');this.setAttribute('aria-labelledby',this._u+'t');if(!this.hasAttribute('open'))this.hidden=true;
     this.innerHTML='<div class="pwpf-veil" aria-hidden="true"></div><div class="pwpf-shell"><header class="pwpf-top"><div class="pwpf-who"><span class="pwpf-name" id="'+this._u+'t"></span><span class="pwpf-sub"></span></div><div class="pwpf-tabs"></div><div class="pwpf-act"></div></header><div class="pwpf-body"></div><footer class="pwpf-foot"></footer></div>';
-    this.addEventListener('submit',e=>{if(e.target.closest&&e.target.closest('.pwpf-search')){e.stopPropagation();this._search(e.detail&&e.detail.query)}});this.addEventListener('click',e=>this._click(e));
+    this.addEventListener('submit',e=>{if(e.target.closest&&e.target.closest('.pwpf-search')){e.stopPropagation();this._search(e.detail&&e.detail.query)}});
+    /* clicar num resultado da busca já abre o perfil do jogador */
+    this.addEventListener('select',e=>{if(e.target.closest&&e.target.closest('.pwpf-search')){e.stopPropagation();this._search(e.detail&&e.detail.value)}});this.addEventListener('click',e=>this._click(e));
     this.addEventListener('change',e=>{var t=e.target;if(t.closest('.pwpf-tabs')&&e.detail&&e.detail.tab){var a=e.detail.tab.dataset.t;if(a&&a!==this._tab){this._tab=a;this._render()}}
       else if(t.closest('.pwpf-cats')&&e.detail&&e.detail.tab){var c=e.detail.tab.dataset.c;if(c&&c!==this._cat){this._cat=c;this._sel='';setTimeout(()=>this._body(),180)}}
       else if(t.closest('.pwpf-parts')&&e.detail&&e.detail.value){this._part=e.detail.value;this._pz()}},true);
@@ -9453,8 +9461,10 @@ class PWWidgetProfile extends HTMLElement{
     this._body()}
   _theme(t){var r=this.querySelector('.pwpf-shell');if(!r)return;r.removeAttribute('data-pw-theme');r.removeAttribute('data-pw-palette');if(t==='preto')r.setAttribute('data-pw-palette','preto');else if(t)r.setAttribute('data-pw-theme',t)}
   _body(){var b=this.querySelector('.pwpf-body'),cls='pwpf-body pwpf-'+(this._mode?'pz':this._tab),html=this._mode?this._pzHtml():this._tab==='vitrine'?this._vitrine():this._perfil(),old=!this._mode&&b.className===cls&&b.querySelector('.pwpf-c1 .pwpf-cardbox');
-    if(old){var t=document.createElement('div');t.innerHTML=html;var nb=t.querySelector('.pwpf-c1 .pwpf-cardbox');if(nb){this._morph(old,nb);nb.replaceWith(old);b.replaceChildren(...t.childNodes);this._scene();this._fitCard();return}}
-    b.className=cls;b.innerHTML=html;if(this._mode)this._pz();this._scene();this._fitCard()}
+    if(old){var t=document.createElement('div');t.innerHTML=html;var nb=t.querySelector('.pwpf-c1 .pwpf-cardbox');if(nb){this._morph(old,nb);nb.replaceWith(old);b.replaceChildren(...t.childNodes);this._scene();this._fitCard();this._fades();return}}
+    b.className=cls;b.innerHTML=html;if(this._mode)this._pz();this._scene();this._fitCard();this._fades()}
+  /* listas com rolagem: degradê só na borda onde há conteúdo cortado */
+  _fades(){this.querySelectorAll('.pwpf-vlist').forEach(l=>{var f=()=>{l.classList.toggle('is-ft',l.scrollTop>2);l.classList.toggle('is-fb',l.scrollTop+l.clientHeight<l.scrollHeight-2)};if(!l._pwf){l._pwf=1;l.addEventListener('scroll',f,{passive:true})}f()})}
   /* Perfil: o card do avatar ocupa toda a altura da linha (do topo do nível/Coleção ao fim das Medalhas/pedestal) */
   _fitCard(){if(this._mode||this._tab!=='perfil')return;var r=this.querySelector('.pwpf-body.pwpf-perfil>.pwpf-pright');if(!r)return;var H=Math.max(592,Math.round(r.offsetHeight)),bd=this.querySelector('.pwpf-body.pwpf-perfil'),sh=this.querySelector('.pwpf-shell');if(bd&&sh){sh.style.setProperty('--pwpf-gw',bd.offsetWidth+'px');sh.style.setProperty('--pwpf-gh',H+'px')}if(Math.abs(H-(this._pch||592))>1){this._pch=H;this._body()}}
   /* atualiza o card no lugar: só troca o que mudou (imagens iguais não recarregam, nada pisca) */

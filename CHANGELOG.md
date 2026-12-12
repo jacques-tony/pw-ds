@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.205.0
+
+- `pw-widget-profile`: escolher um resultado da busca de jogadores (clique ou Enter na sugestão) já abre o perfil dele (evento `select` do `pw-search`).
+- Personalizar: listas com degradê nas bordas onde o conteúdo está cortado (em cima só depois de rolar, embaixo enquanto há mais itens), em todas as categorias; a lista passa a ocupar só a altura disponível.
+
 ## 0.204.3
 
 - `pw-widget-profile` Personalizar: a linha de categorias ocupa exatamente a largura da grade de cards (mesmo recuo da lista e da barra de rolagem), alinhando Pedestais com a borda direita dos cards em todas as categorias.

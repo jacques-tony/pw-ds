@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.204.3 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.205.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -4655,6 +4655,12 @@ pw-widget-profile .pwpf-seg .pwpf-segn,pw-widget-profile .pwpf-seg pw-button[ari
 pw-widget-profile .pwpf-body.pwpf-vitrine .pwpf-vhead{padding:0 14px 0 2px;box-sizing:border-box;width:100%}
 pw-widget-profile .pwpf-body.pwpf-vitrine .pwpf-cats{display:flex;width:100%;gap:var(--pw-space-2)}
 pw-widget-profile .pwpf-body.pwpf-vitrine .pwpf-cats>pw-button{flex:1 1 auto}
+/* v49: listas do Personalizar com degradê nas bordas cortadas (em vez de corte seco) */
+pw-widget-profile .pwpf-vlist{--pwf-t:0px;--pwf-b:0px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--pwf-t),#000 calc(100% - var(--pwf-b)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 var(--pwf-t),#000 calc(100% - var(--pwf-b)),transparent 100%)}
+pw-widget-profile .pwpf-vlist.is-ft{--pwf-t:40px}
+pw-widget-profile .pwpf-vlist.is-fb{--pwf-b:64px}
+pw-widget-profile .pwpf-body.pwpf-vitrine>.pwpf-mid{display:flex;flex-direction:column;min-height:0;height:100%;overflow:hidden}
+pw-widget-profile .pwpf-body.pwpf-vitrine>.pwpf-mid>.pwpf-vlist{flex:1 1 0;min-height:0;height:auto!important;overflow-y:auto}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
