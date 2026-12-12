@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.203.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.204.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -4622,6 +4622,23 @@ pw-widget-profile .pwpf-v-medal-det :is(pw-icon,.pwpf-ic){width:64px;height:64px
 pw-widget-profile .pwpf-v-medal-prev{width:40px;height:40px}
 pw-widget-profile .pwpf-v-medal-prev :is(pw-icon,.pwpf-ic){width:20px;height:20px}
 pw-widget-profile pw-card.pwpf-piece-medal.is-hl .pwpf-hlrun{display:block}
+/* v45: Personalizar — abas de categoria sem contagem em uma linha; segmented de Pokémon; raridade com bolinha; destaque com pin e linha amarela */
+pw-widget-profile .pwpf-body.pwpf-vitrine{grid-template-columns:auto minmax(0,1fr) minmax(260px,300px)}
+pw-widget-profile .pwpf-cats{flex-wrap:nowrap!important;white-space:nowrap}
+pw-widget-profile .pwpf-cats>pw-button{flex:none}
+pw-widget-profile .pwpf-seg{display:inline-flex;padding:3px;border:1px solid var(--pw-border-subtle);border-radius:var(--pw-radius-md);background:color-mix(in srgb,var(--pw-black) 25%,transparent)}
+pw-widget-profile .pwpf-seg>pw-tabs{gap:2px;flex-wrap:nowrap}
+pw-widget-profile .pwpf-segn{color:var(--pw-text-muted);margin-left:2px}
+pw-widget-profile .pwpf-seg pw-tab[selected] .pwpf-segn{color:inherit;opacity:.75}
+pw-widget-profile .pwpf-rbar,pw-widget-profile .pwpf-hlrun{display:none!important}
+pw-widget-profile .pwpf-rdot{display:inline-flex;align-items:center;gap:5px;font:var(--pw-font-weight-semibold) var(--pw-font-size-xs)/1.2 var(--pw-font-body);color:var(--pwpf-r,var(--pw-text-secondary))}
+pw-widget-profile .pwpf-rdot>i{width:6px;height:6px;border-radius:var(--pw-radius-full);background:currentColor;flex:none}
+pw-widget-profile .pwpf-r-shiny{--pwpf-r:var(--pw-text-accent);color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-pinb{padding:3px!important;min-width:0}
+pw-widget-profile .pwpf-pinb :is(pw-icon,.pwpf-ic){width:12px;height:12px}
+pw-widget-profile pw-card.is-hl .pwpf-hlline{position:absolute;inset:0;z-index:3;pointer-events:none;border:2px solid var(--pw-text-accent);border-radius:var(--pw-radius-md)}
+pw-widget-profile pw-card.is-hl>.pwc-content{position:relative}
+pw-widget-profile pw-card.pwpf-trow2.is-hl{position:relative}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

@@ -27,6 +27,16 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.204.0
+
+- `pw-widget-profile` Personalizar:
+  - categorias sem contagem e em uma linha só (painel de detalhe mais estreito, 260–300px);
+  - filtro de Pokémon como segmented control (`pw-tabs` dentro de um contêiner): Todos · Normais · Shinys, com a contagem;
+  - cards sem a barra colorida embaixo: raridade em texto com bolinha da mesma cor; shinys mostram "Shiny";
+  - destacado: selo só com ícone de pin (sem texto) e linha amarela no card; sai o brilho animado da borda;
+  - "Destacar no perfil" com o ícone de pin; selo de pin e "Em uso" podem aparecer juntos;
+  - Títulos sem a seção "Um formato só, em três tamanhos".
+
 ## 0.203.0
 
 - Demo do `pw-widget-profile`: 6 novos pedestais (Templo do Outono, Ilha Celeste, Árvore Azul, Santuário Nevado, Ruína Dourada, Vale Lavanda), na mesma escala da Lagoa das Runas, com os Pokémon nos 6 mini altares e o personagem no selo central.

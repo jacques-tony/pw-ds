@@ -4711,6 +4711,23 @@ pw-widget-profile .pwpf-v-medal-det :is(pw-icon,.pwpf-ic){width:64px;height:64px
 pw-widget-profile .pwpf-v-medal-prev{width:40px;height:40px}
 pw-widget-profile .pwpf-v-medal-prev :is(pw-icon,.pwpf-ic){width:20px;height:20px}
 pw-widget-profile pw-card.pwpf-piece-medal.is-hl .pwpf-hlrun{display:block}
+/* v45: Personalizar — abas de categoria sem contagem em uma linha; segmented de Pokémon; raridade com bolinha; destaque com pin e linha amarela */
+pw-widget-profile .pwpf-body.pwpf-vitrine{grid-template-columns:auto minmax(0,1fr) minmax(260px,300px)}
+pw-widget-profile .pwpf-cats{flex-wrap:nowrap!important;white-space:nowrap}
+pw-widget-profile .pwpf-cats>pw-button{flex:none}
+pw-widget-profile .pwpf-seg{display:inline-flex;padding:3px;border:1px solid var(--pw-border-subtle);border-radius:var(--pw-radius-md);background:color-mix(in srgb,var(--pw-black) 25%,transparent)}
+pw-widget-profile .pwpf-seg>pw-tabs{gap:2px;flex-wrap:nowrap}
+pw-widget-profile .pwpf-segn{color:var(--pw-text-muted);margin-left:2px}
+pw-widget-profile .pwpf-seg pw-tab[selected] .pwpf-segn{color:inherit;opacity:.75}
+pw-widget-profile .pwpf-rbar,pw-widget-profile .pwpf-hlrun{display:none!important}
+pw-widget-profile .pwpf-rdot{display:inline-flex;align-items:center;gap:5px;font:var(--pw-font-weight-semibold) var(--pw-font-size-xs)/1.2 var(--pw-font-body);color:var(--pwpf-r,var(--pw-text-secondary))}
+pw-widget-profile .pwpf-rdot>i{width:6px;height:6px;border-radius:var(--pw-radius-full);background:currentColor;flex:none}
+pw-widget-profile .pwpf-r-shiny{--pwpf-r:var(--pw-text-accent);color:var(--pw-text-accent)}
+pw-widget-profile .pwpf-pinb{padding:3px!important;min-width:0}
+pw-widget-profile .pwpf-pinb :is(pw-icon,.pwpf-ic){width:12px;height:12px}
+pw-widget-profile pw-card.is-hl .pwpf-hlline{position:absolute;inset:0;z-index:3;pointer-events:none;border:2px solid var(--pw-text-accent);border-radius:var(--pw-radius-md)}
+pw-widget-profile pw-card.is-hl>.pwc-content{position:relative}
+pw-widget-profile pw-card.pwpf-trow2.is-hl{position:relative}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9348,6 +9365,8 @@ class PWWidgetProfile extends HTMLElement{
   _novo(it){return it&&it.new?'<pw-badge size="sm" tone="success">Novo</pw-badge>':''}
   _rk(it){return it&&PWPF_RAR[it.rarity]?it.rarity:'common'}
   _rtxt(it){if(!it||!it.rarity)return '';return '<span class="pwpf-rtxt pwpf-r-'+this._rk(it)+'">'+PWPF_RAR[this._rk(it)][0]+'</span>'}
+  /* raridade em texto com bolinha da mesma cor; shinys mostram "Shiny" */
+  _rdot(it){if(!it)return '';if(it.type==='shiny')return '<span class="pwpf-rdot pwpf-r-shiny"><i aria-hidden="true"></i>Shiny</span>';if(!it.rarity)return '';var k=this._rk(it);return '<span class="pwpf-rdot pwpf-r-'+k+'"><i aria-hidden="true"></i>'+PWPF_RAR[k][0]+'</span>'}
   _catOf(it){var c=this._d.categories.find(c=>c.type===it.type);return c?c.name:''}
   _ring(a,ball,S){ball=ball||{};var E=pwEsc;S=S||96;
     if(a&&a.img){var r=a.ratio||1,H=S/r,d=2*(a.radius||.2)*S*1.04,c=a.center||[.5,.5];
@@ -9477,15 +9496,15 @@ class PWWidgetProfile extends HTMLElement{
     /* Pokémon: shinies entram como filtro dentro da coleção (Todos · Normais · Shinys) */
     if(isPk)ids=pkAll.filter(id=>{var x=this._it(id);return x&&(pkf==='all'||(pkf==='shiny')===(x.type==='shiny'))});
     var its=ids.map(id=>this._it(id)).filter(Boolean);if(!this._sel||ids.indexOf(this._sel)<0)this._sel=(ty&&this._usable({type:ty})&&ids.indexOf(p.equip[ty])>=0)?p.equip[ty]:ids[0]||'';
-    var tabs='<div class="pwpf-cats" role="group" aria-label="Coleções">'+cats.map(c=>{var on=c.id===this._cat;return '<pw-button size="sm" fx="none" particles="0" icon="'+(c.icon||'star')+'" data-cat="'+c.id+'" aria-pressed="'+on+'" '+(on?'variant="primary"':'variant="secondary" appearance="outline"')+'>'+E(c.short||c.name)+'<span class="pwpf-tcount">'+((p.owned[c.id]||[]).length+(c.type==='pokemon'?(p.owned.shinies||[]).length:0))+'</span></pw-button>'}).join('')+'</div>'+
-      (isPk?'<div class="pwpf-pkf" role="group" aria-label="Filtro">'+[['all','Todos',pkAll.length],['normal','Normais',pkAll.filter(id=>(this._it(id)||{}).type!=='shiny').length],['shiny','Shinys',pkAll.filter(id=>(this._it(id)||{}).type==='shiny').length]].map(f=>'<pw-button size="sm" fx="none" particles="0" data-pkf="'+f[0]+'" aria-pressed="'+(pkf===f[0])+'" variant="secondary"'+(pkf===f[0]?'':' appearance="outline"')+'>'+f[1]+'<span class="pwpf-tcount">'+f[2]+'</span></pw-button>').join('')+'</div>':'');
-    var star=it=>this._isHl(it.id)?'<pw-badge size="sm" tone="brand" class="pwpf-destb">Destacado</pw-badge>':'',sel=it=>it.id===this._sel?' selected':'',list;
-    if(ty==='title')list='<div class="pwpf-tl2">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-trow2" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'">'+this._titleTxt(it)+'<span class="pwpf-trow2-r">'+(this._inUse(it)?'<span class="pwpf-on">'+PWPF_IC('check')+'Em uso</span>':'')+star(it)+this._rtxt(it)+'</span></pw-card>').join('')+'</div>'+this._sizesTitle();
+    var tabs='<div class="pwpf-cats" role="group" aria-label="Coleções">'+cats.map(c=>{var on=c.id===this._cat;return '<pw-button size="sm" fx="none" particles="0" icon="'+(c.icon||'star')+'" data-cat="'+c.id+'" aria-pressed="'+on+'" '+(on?'variant="primary"':'variant="secondary" appearance="outline"')+'>'+E(c.short||c.name)+'</pw-button>'}).join('')+'</div>'+
+      (isPk?'<div class="pwpf-seg"><pw-tabs aria-label="Filtro de Pokémon">'+[['all','Todos',pkAll.length],['normal','Normais',pkAll.filter(id=>(this._it(id)||{}).type!=='shiny').length],['shiny','Shinys',pkAll.filter(id=>(this._it(id)||{}).type==='shiny').length]].map(f=>'<pw-tab show-icon="false" data-pkf="'+f[0]+'"'+(pkf===f[0]?' selected':'')+'>'+f[1]+' <span class="pwpf-segn">'+f[2]+'</span></pw-tab>').join('')+'</pw-tabs></div>':'');
+    var star=it=>this._isHl(it.id)?'<pw-badge size="sm" tone="brand" class="pwpf-destb pwpf-pinb" aria-label="Destacado" data-tip="Destacado">'+PWPF_IC('pin')+'</pw-badge>':'',sel=it=>it.id===this._sel?' selected':'',list;
+    if(ty==='title')list='<div class="pwpf-tl2">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-trow2'+(this._isHl(it.id)?' is-hl':'')+'" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'">'+(this._isHl(it.id)?'<i class="pwpf-hlline" aria-hidden="true"></i>':'')+this._titleTxt(it)+'<span class="pwpf-trow2-r">'+(this._inUse(it)?'<span class="pwpf-on">'+PWPF_IC('check')+'Em uso</span>':'')+star(it)+this._rdot(it)+'</span></pw-card>').join('')+'</div>';
     else if(ty==='character')list='<div class="pwpf-grid pwpf-grid-port">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-port" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'"><span class="pwpf-port-in">'+(it.face?this._facePct(it,.55,.4,.75):'<img class="pwpf-port-img pwpf-port-cover" src="'+E(it.portrait||it.src)+'" alt="">')+'<span class="pwpf-port-name">'+E(it.short||it.name)+'</span></span>'+this._emuso(it)+'</pw-card>').join('')+'</div>';
-    else list='<div class="pwpf-grid'+(ty==='frame'?' pwpf-grid-fr':'')+'">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-piece pwpf-piece-'+it.type+(this._isHl(it.id)&&/^(pokemon|shiny)$/.test(it.type)?' is-hl':'')+'" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'">'+(this._isHl(it.id)&&/^(pokemon|shiny)$/.test(it.type)?'<i class="pwpf-hlrun" aria-hidden="true"></i>':'')+this._emuso(it)+star(it)+
-        '<span class="pwpf-piece-vis">'+this._vis(it,'grid')+'</span><span class="pwpf-piece-name">'+E(it.short||it.name)+'</span>'+(it.type==='shiny'?'':this._rtxt(it))+this._rbar(it)+'</pw-card>').join('')+'</div>'+(ty==='frame'?this._sizesFrame(this._it(this._sel)):'');
+    else list='<div class="pwpf-grid'+(ty==='frame'?' pwpf-grid-fr':'')+'">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-piece pwpf-piece-'+it.type+(this._isHl(it.id)?' is-hl':'')+'" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'">'+(this._isHl(it.id)?'<i class="pwpf-hlline" aria-hidden="true"></i>':'')+this._emuso(it)+star(it)+
+        '<span class="pwpf-piece-vis">'+this._vis(it,'grid')+'</span><span class="pwpf-piece-name">'+E(it.short||it.name)+'</span>'+this._rdot(it)+'</pw-card>').join('')+'</div>'+(ty==='frame'?this._sizesFrame(this._it(this._sel)):'');
     var it=this._it(this._sel),o=it&&it.origin||'',cap=/^Capturado em /.test(o);
-    var det=it?'<pw-card glow="false" class="pwpf-det"><div class="pwpf-det-vis pwpf-det-'+it.type+'">'+this._vis(it,'det')+'</div><div class="pwpf-det-h"><h3>'+E(it.name)+'</h3>'+this._rtxt(it)+this._novo(it)+'</div>'+
+    var det=it?'<pw-card glow="false" class="pwpf-det"><div class="pwpf-det-vis pwpf-det-'+it.type+'">'+this._vis(it,'det')+'</div><div class="pwpf-det-h"><h3>'+E(it.name)+'</h3>'+this._rdot(it)+this._novo(it)+'</div>'+
       (cap?'<div class="pwpf-rows"><div class="pwpf-row"><span class="pwpf-row-l">'+PWPF_IC('clock')+'Capturado em</span><b>'+E(o.replace(/^Capturado em /,''))+'</b></div></div>':o?'<div class="pwpf-orig2"><small>Origem</small><b>'+E(o)+'</b></div>':'')+
       '<p>'+E(it.desc||'')+'</p><div class="pwpf-det-act">'+this._acts(it)+'</div></pw-card>':'';
     var pv=!ro&&this._usable(it)&&['frame','title','background','character'].includes(it.type)&&!this._inUse(it),eq=pv?Object.assign({},p.equip,{[it.type]:it.id}):p.equip;
@@ -9511,7 +9530,7 @@ class PWWidgetProfile extends HTMLElement{
     return b.join('')}
   _use(id){var it=this._it(id),p=this._d.player;if(!it||!this._usable(it))return;p.equip[it.type]=id;this.dispatchEvent(new CustomEvent('change',{bubbles:true,detail:{equip:Object.assign({},p.equip),theme:p.theme||''}}));this._body()}
   _hlBtn(it,sec){if(this._ro())return '<span class="pwpf-note">Só o dono escolhe os destaques.</span>';var on=this._isHl(it.id);
-    return '<pw-button size="md" fx="none" particles="0" block icon="star" '+(on||sec?'variant="secondary" appearance="outline"':'variant="primary"')+' data-hl="'+it.id+'">'+(on?'Tirar do destaque':'Destacar no perfil')+'</pw-button>'}
+    return '<pw-button size="md" fx="none" particles="0" block icon="pin" '+(on||sec?'variant="secondary" appearance="outline"':'variant="primary"')+' data-hl="'+it.id+'">'+(on?'Tirar do destaque':'Destacar no perfil')+'</pw-button>'}
   /* destaques: até 3 Pokémon/shinies (player.highlights) e, separado, até 3 títulos (player.hlTitles) */
   _hlKey(id){var it=this._it(id);return it&&it.type==='title'?'hlTitles':it&&it.type==='medal'?'hlMedals':'highlights'}
   _isHl(id){var p=this._d.player;return (p.highlights||[]).includes(id)||(p.hlTitles||[]).includes(id)||(p.hlMedals||[]).includes(id)}
