@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.207.0
+
+- `pw-widget-profile`: Títulos em destaque do Perfil usam o mesmo título com efeito do Personalizar; a faixa não alarga mais a coluna (o perfil não "pula" quando os títulos mudam).
+- Diálogo de um item aberto pelo Perfil traz as mesmas ações do Personalizar ("Destacar/Tirar do destaque" e "Usar no perfil"/"Em uso"); sai o desfoque do fundo, que espelhava o conteúdo nas bordas.
+- Corrige regra antiga dos cartões de título que achatava os enfeites dos títulos com efeito (ex.: Placa lapidada).
+
 ## 0.206.0
 
 - `pw-widget-profile`: 10 títulos com efeito (estudo 12/12) — Brilho que passa, Contorno vivo, Placa lapidada, Raio, Brasa, Gelo, Névoa sombria, Emblema, Constelação e Asas de ouro — escolhidos pelo campo `fx` (1–10) do item de título. Mesmos tamanhos da etiqueta atual (13px/30px no card, 10px/22px nas listas); animação parada com `prefers-reduced-motion`. Títulos sem `fx` continuam com a etiqueta simples.
