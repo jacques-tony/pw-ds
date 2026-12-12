@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.206.0
+
+- `pw-widget-profile`: 10 títulos com efeito (estudo 12/12) — Brilho que passa, Contorno vivo, Placa lapidada, Raio, Brasa, Gelo, Névoa sombria, Emblema, Constelação e Asas de ouro — escolhidos pelo campo `fx` (1–10) do item de título. Mesmos tamanhos da etiqueta atual (13px/30px no card, 10px/22px nas listas); animação parada com `prefers-reduced-motion`. Títulos sem `fx` continuam com a etiqueta simples.
+- Demo: os títulos passam a ser só os 10 do estudo (Lenda Ancestral é novo).
+
 ## 0.205.0
 
 - `pw-widget-profile`: escolher um resultado da busca de jogadores (clique ou Enter na sugestão) já abre o perfil dele (evento `select` do `pw-search`).
