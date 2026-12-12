@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.203.0
+
+- Demo do `pw-widget-profile`: 6 novos pedestais (Templo do Outono, Ilha Celeste, Árvore Azul, Santuário Nevado, Ruína Dourada, Vale Lavanda), na mesma escala da Lagoa das Runas, com os Pokémon nos 6 mini altares e o personagem no selo central.
+
 ## 0.202.0
 
 - `pw-widget-profile`: sem abas Perfil/Vitrine. "Personalizar" abre a experiência da antiga Vitrine (categorias, detalhe, "Usar no perfil" e "Destacar no perfil"), com "Voltar ao perfil" e Esc para voltar. Saem do fluxo o antigo Personalizar com temas, conjuntos, pokébola, aro e banner.
