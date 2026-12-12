@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.204.1
+
+- `pw-widget-profile` Personalizar: filtro de Pokémon volta a `pw-button` (tamanho xs) dentro de um contêiner com 8px de respiro e 8px entre os botões, alinhado à esquerda; destacado sem a linha amarela, só com o pin à esquerda (Em uso passa para a direita; nos títulos o pin fica antes do nome).
+
 ## 0.204.0
 
 - `pw-widget-profile` Personalizar:

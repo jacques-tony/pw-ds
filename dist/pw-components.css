@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.204.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.204.1 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4452,6 +4452,16 @@ pw-widget-profile .pwpf-pinb :is(pw-icon,.pwpf-ic){width:12px;height:12px}
 pw-widget-profile pw-card.is-hl .pwpf-hlline{position:absolute;inset:0;z-index:3;pointer-events:none;border:2px solid var(--pw-text-accent);border-radius:var(--pw-radius-md)}
 pw-widget-profile pw-card.is-hl>.pwc-content{position:relative}
 pw-widget-profile pw-card.pwpf-trow2.is-hl{position:relative}
+/* v46: segmented com pw-button xs num contêiner (8px de respiro e 8px entre botões), à esquerda; destacado só com o pin, à esquerda; Em uso à direita */
+pw-widget-profile .pwpf-seg{display:inline-flex;align-self:flex-start;gap:var(--pw-space-2);padding:var(--pw-space-2);margin:0}
+pw-widget-profile .pwpf-vhead{align-items:flex-start!important}
+pw-widget-profile .pwpf-segn{opacity:.7;margin-left:2px}
+pw-widget-profile .pwpf-hlline{display:none!important}
+pw-widget-profile .pwpf-destb{right:auto!important;left:var(--pw-space-2)!important}
+pw-widget-profile .pwpf-emuso{left:auto!important;right:var(--pw-space-2)!important}
+pw-widget-profile .pwpf-trow2 .pwpf-destb{position:static;margin-right:var(--pw-space-2)}
+pw-widget-profile pw-card.pwpf-trow2>.pwc-content{justify-content:flex-start!important}
+pw-widget-profile .pwpf-trow2 .pwpf-trow2-r{margin-left:auto}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}

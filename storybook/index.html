@@ -4728,6 +4728,16 @@ pw-widget-profile .pwpf-pinb :is(pw-icon,.pwpf-ic){width:12px;height:12px}
 pw-widget-profile pw-card.is-hl .pwpf-hlline{position:absolute;inset:0;z-index:3;pointer-events:none;border:2px solid var(--pw-text-accent);border-radius:var(--pw-radius-md)}
 pw-widget-profile pw-card.is-hl>.pwc-content{position:relative}
 pw-widget-profile pw-card.pwpf-trow2.is-hl{position:relative}
+/* v46: segmented com pw-button xs num contêiner (8px de respiro e 8px entre botões), à esquerda; destacado só com o pin, à esquerda; Em uso à direita */
+pw-widget-profile .pwpf-seg{display:inline-flex;align-self:flex-start;gap:var(--pw-space-2);padding:var(--pw-space-2);margin:0}
+pw-widget-profile .pwpf-vhead{align-items:flex-start!important}
+pw-widget-profile .pwpf-segn{opacity:.7;margin-left:2px}
+pw-widget-profile .pwpf-hlline{display:none!important}
+pw-widget-profile .pwpf-destb{right:auto!important;left:var(--pw-space-2)!important}
+pw-widget-profile .pwpf-emuso{left:auto!important;right:var(--pw-space-2)!important}
+pw-widget-profile .pwpf-trow2 .pwpf-destb{position:static;margin-right:var(--pw-space-2)}
+pw-widget-profile pw-card.pwpf-trow2>.pwc-content{justify-content:flex-start!important}
+pw-widget-profile .pwpf-trow2 .pwpf-trow2-r{margin-left:auto}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
@@ -9497,11 +9507,11 @@ class PWWidgetProfile extends HTMLElement{
     if(isPk)ids=pkAll.filter(id=>{var x=this._it(id);return x&&(pkf==='all'||(pkf==='shiny')===(x.type==='shiny'))});
     var its=ids.map(id=>this._it(id)).filter(Boolean);if(!this._sel||ids.indexOf(this._sel)<0)this._sel=(ty&&this._usable({type:ty})&&ids.indexOf(p.equip[ty])>=0)?p.equip[ty]:ids[0]||'';
     var tabs='<div class="pwpf-cats" role="group" aria-label="Coleções">'+cats.map(c=>{var on=c.id===this._cat;return '<pw-button size="sm" fx="none" particles="0" icon="'+(c.icon||'star')+'" data-cat="'+c.id+'" aria-pressed="'+on+'" '+(on?'variant="primary"':'variant="secondary" appearance="outline"')+'>'+E(c.short||c.name)+'</pw-button>'}).join('')+'</div>'+
-      (isPk?'<div class="pwpf-seg"><pw-tabs aria-label="Filtro de Pokémon">'+[['all','Todos',pkAll.length],['normal','Normais',pkAll.filter(id=>(this._it(id)||{}).type!=='shiny').length],['shiny','Shinys',pkAll.filter(id=>(this._it(id)||{}).type==='shiny').length]].map(f=>'<pw-tab show-icon="false" data-pkf="'+f[0]+'"'+(pkf===f[0]?' selected':'')+'>'+f[1]+' <span class="pwpf-segn">'+f[2]+'</span></pw-tab>').join('')+'</pw-tabs></div>':'');
+      (isPk?'<div class="pwpf-seg" role="group" aria-label="Filtro de Pokémon">'+[['all','Todos',pkAll.length],['normal','Normais',pkAll.filter(id=>(this._it(id)||{}).type!=='shiny').length],['shiny','Shinys',pkAll.filter(id=>(this._it(id)||{}).type==='shiny').length]].map(f=>'<pw-button size="xs" fx="none" particles="0" data-pkf="'+f[0]+'" aria-pressed="'+(pkf===f[0])+'" '+(pkf===f[0]?'variant="primary"':'variant="secondary" appearance="outline"')+'>'+f[1]+' <span class="pwpf-segn">'+f[2]+'</span></pw-button>').join('')+'</div>':'');
     var star=it=>this._isHl(it.id)?'<pw-badge size="sm" tone="brand" class="pwpf-destb pwpf-pinb" aria-label="Destacado" data-tip="Destacado">'+PWPF_IC('pin')+'</pw-badge>':'',sel=it=>it.id===this._sel?' selected':'',list;
-    if(ty==='title')list='<div class="pwpf-tl2">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-trow2'+(this._isHl(it.id)?' is-hl':'')+'" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'">'+(this._isHl(it.id)?'<i class="pwpf-hlline" aria-hidden="true"></i>':'')+this._titleTxt(it)+'<span class="pwpf-trow2-r">'+(this._inUse(it)?'<span class="pwpf-on">'+PWPF_IC('check')+'Em uso</span>':'')+star(it)+this._rdot(it)+'</span></pw-card>').join('')+'</div>';
+    if(ty==='title')list='<div class="pwpf-tl2">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-trow2'+(this._isHl(it.id)?' is-hl':'')+'" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'">'+star(it)+this._titleTxt(it)+'<span class="pwpf-trow2-r">'+(this._inUse(it)?'<span class="pwpf-on">'+PWPF_IC('check')+'Em uso</span>':'')+this._rdot(it)+'</span></pw-card>').join('')+'</div>';
     else if(ty==='character')list='<div class="pwpf-grid pwpf-grid-port">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-port" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'"><span class="pwpf-port-in">'+(it.face?this._facePct(it,.55,.4,.75):'<img class="pwpf-port-img pwpf-port-cover" src="'+E(it.portrait||it.src)+'" alt="">')+'<span class="pwpf-port-name">'+E(it.short||it.name)+'</span></span>'+this._emuso(it)+'</pw-card>').join('')+'</div>';
-    else list='<div class="pwpf-grid'+(ty==='frame'?' pwpf-grid-fr':'')+'">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-piece pwpf-piece-'+it.type+(this._isHl(it.id)?' is-hl':'')+'" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'">'+(this._isHl(it.id)?'<i class="pwpf-hlline" aria-hidden="true"></i>':'')+this._emuso(it)+star(it)+
+    else list='<div class="pwpf-grid'+(ty==='frame'?' pwpf-grid-fr':'')+'">'+its.map(it=>'<pw-card glow="false" interactive class="pwpf-piece pwpf-piece-'+it.type+(this._isHl(it.id)?' is-hl':'')+'" data-item="'+it.id+'"'+sel(it)+' aria-label="'+E(it.name)+'">'+this._emuso(it)+star(it)+
         '<span class="pwpf-piece-vis">'+this._vis(it,'grid')+'</span><span class="pwpf-piece-name">'+E(it.short||it.name)+'</span>'+this._rdot(it)+'</pw-card>').join('')+'</div>'+(ty==='frame'?this._sizesFrame(this._it(this._sel)):'');
     var it=this._it(this._sel),o=it&&it.origin||'',cap=/^Capturado em /.test(o);
     var det=it?'<pw-card glow="false" class="pwpf-det"><div class="pwpf-det-vis pwpf-det-'+it.type+'">'+this._vis(it,'det')+'</div><div class="pwpf-det-h"><h3>'+E(it.name)+'</h3>'+this._rdot(it)+this._novo(it)+'</div>'+
