@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.204.3
+
+- `pw-widget-profile` Personalizar: a linha de categorias ocupa exatamente a largura da grade de cards (mesmo recuo da lista e da barra de rolagem), alinhando Pedestais com a borda direita dos cards em todas as categorias.
+
 ## 0.204.2
 
 - `pw-widget-profile` Personalizar: contagem do filtro de Pokémon na mesma cor do texto do botão (preto no selecionado, claro nos demais).

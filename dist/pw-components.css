@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.204.2 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.204.3 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4464,6 +4464,10 @@ pw-widget-profile pw-card.pwpf-trow2>.pwc-content{justify-content:flex-start!imp
 pw-widget-profile .pwpf-trow2 .pwpf-trow2-r{margin-left:auto}
 /* v47: contagem do filtro na mesma cor do texto do botão, nos dois estados */
 pw-widget-profile .pwpf-seg .pwpf-segn,pw-widget-profile .pwpf-seg pw-button[aria-pressed="true"] .pwpf-segn{color:inherit!important;opacity:1!important}
+/* v48: categorias ocupam exatamente a largura da grade (mesmo recuo da lista e da barra de rolagem) */
+pw-widget-profile .pwpf-body.pwpf-vitrine .pwpf-vhead{padding:0 14px 0 2px;box-sizing:border-box;width:100%}
+pw-widget-profile .pwpf-body.pwpf-vitrine .pwpf-cats{display:flex;width:100%;gap:var(--pw-space-2)}
+pw-widget-profile .pwpf-body.pwpf-vitrine .pwpf-cats>pw-button{flex:1 1 auto}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
