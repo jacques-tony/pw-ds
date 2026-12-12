@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.207.1
+
+- `pw-widget-profile`: Títulos em destaque do Perfil com escala menor (11px/26px) e 24px entre eles.
+
 ## 0.207.0
 
 - `pw-widget-profile`: Títulos em destaque do Perfil usam o mesmo título com efeito do Personalizar; a faixa não alarga mais a coluna (o perfil não "pula" quando os títulos mudam).

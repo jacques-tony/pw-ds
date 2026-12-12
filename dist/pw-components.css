@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.207.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.207.1 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -4621,6 +4621,9 @@ pw-widget-profile .pwpf-body.pwpf-perfil .pwpf-r4-tc.is-fx .pwpf-tt{font-size:12
 pw-widget-profile .pwpf-dlg .pwd-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:color-mix(in srgb,var(--pw-black) 62%,transparent)}
 pw-widget-profile .pwpf-dlg-acts{display:flex;flex-direction:column;gap:var(--pw-space-2);width:100%}
 pw-widget-profile .pwpf-body.pwpf-perfil .pwpf-pright>.pwpf-r4-tit{contain:inline-size;width:100%}
+/* v53: títulos em destaque com mais respiro: escala menor e 24px entre eles */
+pw-widget-profile .pwpf-body.pwpf-perfil .pwpf-r4-tcs:has(.is-fx){gap:var(--pw-space-6)}
+pw-widget-profile .pwpf-body.pwpf-perfil .pwpf-r4-tc.is-fx .pwpf-tt{font-size:11px;--h:26px}
 pw-widget-profile .pwpf-perfil .pwpf-dest-vis .pwpf-fth{transform:none}
 
 pw-widget-outfit{position:absolute;z-index:30;display:block;width:calc(var(--pw-space-32) * 6 + var(--pw-space-16));font-family:var(--pw-font-body)}
