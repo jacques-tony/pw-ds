@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.207.1 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.207.2 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -1043,7 +1043,7 @@ pw-search .pws-field input::-webkit-search-cancel-button{display:none}
 pw-search .pws-kbd{flex:none;min-width:18px;height:20px;padding:0 var(--pw-space-1);box-sizing:border-box;display:grid;place-items:center;margin-right:var(--pw-space-1);
   border-radius:var(--pw-radius-xs);border:1px solid var(--pw-border-strong);border-bottom-width:2px;color:var(--pw-text-muted);
   font:var(--pw-font-weight-semibold) var(--pw-font-size-2xs)/1 var(--pw-font-body)}
-pw-search[has-value] .pws-kbd,pw-search .pws-field:focus-within .pws-kbd{display:none}
+pw-search[has-value] .pws-kbd,pw-search .pws-field:focus-within .pws-kbd,pw-search .pws-kbd[hidden]{display:none}
 pw-search .pws-clear,pw-search .pws-submit{all:unset;flex:none;cursor:pointer;display:grid;place-items:center;width:calc(var(--sr-h) - 8px);height:calc(var(--sr-h) - 8px);
   border-radius:var(--pw-radius-xs);color:var(--pw-text-muted);transition:color var(--card-dur),background var(--card-dur)}
 pw-search .pws-clear svg{width:12px;height:12px}

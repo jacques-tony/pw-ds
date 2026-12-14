@@ -27,6 +27,10 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.207.2
+
+- `pw-search`: o atalho (`.pws-kbd`) sem tecla definida ficava visível como uma caixinha vazia; agora some quando está `hidden`.
+
 ## 0.207.1
 
 - `pw-widget-profile`: Títulos em destaque do Perfil com escala menor (11px/26px) e 24px entre eles.
