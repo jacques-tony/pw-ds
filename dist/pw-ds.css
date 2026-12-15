@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.207.2 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.208.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -533,6 +533,29 @@ pw-element-item[element="sombrio"] .pwe-bg,pw-card[variant="tertiary"][element="
 pw-element-item[element="aco"] .pwe-bg,pw-card[variant="tertiary"][element="aco"]>.pwe-bg{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22%3E%3Cstyle%3E%2A%7Bfill:none;stroke:%23BBCFD2;stroke-opacity:.38;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round%7D.f%7Bfill:%23BBCFD2;fill-opacity:.45;stroke:none%7D%3C/style%3E%3Cpath d=%22M0 34h10v-8h10v-8h10v-8h10M0 40V34M10 26v14M20 18v22M30 10v30%22/%3E%3C/svg%3E") 0 0/30.0px 30.0px repeat,radial-gradient(90% 70% at 50% 115%,#8EAFB399,transparent 70%),linear-gradient(170deg,#304A52,#557F89)}
 pw-element-item[element="fada"] .pwe-bg,pw-card[variant="tertiary"][element="fada"]>.pwe-bg{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2244%22 height=%2230%22 viewBox=%220 0 44 30%22%3E%3Cstyle%3E%2A%7Bfill:none;stroke:%23F4D0E0;stroke-opacity:.38;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round%7D.f%7Bfill:%23F4D0E0;fill-opacity:.45;stroke:none%7D%3C/style%3E%3Cpath d=%22M0 20c8-12 14 8 22-2s14-10 22 2%22/%3E%3Cpath d=%22M34 3l1.2 3.3L38.5 7.5l-3.3 1.2L34 12l-1.2-3.3L29.5 7.5l3.3-1.2z%22 class=%22f%22/%3E%3Ccircle cx=%2210%22 cy=%226%22 r=%221%22 class=%22f%22/%3E%3C/svg%3E") 0 0/33.0px 22.5px repeat,radial-gradient(90% 70% at 50% 115%,#EDB0CA99,transparent 70%),linear-gradient(170deg,#70465E,#CF7DA3)}
 pw-element-item[element="normal"] .pwe-bg,pw-card[variant="tertiary"][element="normal"]>.pwe-bg{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2244%22 height=%2244%22 viewBox=%220 0 44 44%22%3E%3Cstyle%3E%2A%7Bfill:none;stroke:%23DFDED6;stroke-opacity:.38;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round%7D.f%7Bfill:%23DFDED6;fill-opacity:.45;stroke:none%7D%3C/style%3E%3Ccircle cx=%2222%22 cy=%2222%22 r=%2214%22/%3E%3Ccircle cx=%2222%22 cy=%2222%22 r=%229%22/%3E%3Ccircle cx=%2222%22 cy=%225%22 r=%221%22 class=%22f%22/%3E%3Ccircle cx=%2239%22 cy=%2222%22 r=%221%22 class=%22f%22/%3E%3Ccircle cx=%2222%22 cy=%2239%22 r=%221%22 class=%22f%22/%3E%3Ccircle cx=%225%22 cy=%2222%22 r=%221%22 class=%22f%22/%3E%3C/svg%3E") 0 0/33.0px 33.0px repeat,radial-gradient(90% 70% at 50% 115%,#C9C8BA99,transparent 70%),linear-gradient(170deg,#585956,#A0A194)}
+/* variante sólida: só a cor do elemento, sem textura (appearance="solid") */
+pw-element-item[appearance="solid"] .pwe-bg{opacity:1;background-image:none!important;background-color:var(--pwe-solid)}
+pw-element-item[appearance="solid"][disabled] .pwe-bg{filter:grayscale(.9) brightness(.6)}
+pw-element-item[appearance="solid"] .pwe-name{text-shadow:var(--pw-shadow-text-strong)}
+pw-element-item[appearance="solid"] .pwe-meta{color:var(--pw-text-primary)}
+pw-element-item[element="fogo"]{--pwe-solid:#D56932}
+pw-element-item[element="agua"]{--pwe-solid:#336BD4}
+pw-element-item[element="planta"]{--pwe-solid:#329D51}
+pw-element-item[element="eletrico"]{--pwe-solid:#D1A71C}
+pw-element-item[element="gelo"]{--pwe-solid:#33B2CA}
+pw-element-item[element="lutador"]{--pwe-solid:#B73946}
+pw-element-item[element="veneno"]{--pwe-solid:#9C3CB6}
+pw-element-item[element="terrestre"]{--pwe-solid:#B68C5A}
+pw-element-item[element="voador"]{--pwe-solid:#9084D6}
+pw-element-item[element="psiquico"]{--pwe-solid:#D04C82}
+pw-element-item[element="inseto"]{--pwe-solid:#7EAB33}
+pw-element-item[element="pedra"]{--pwe-solid:#785E47}
+pw-element-item[element="fantasma"]{--pwe-solid:#6B49A1}
+pw-element-item[element="dragao"]{--pwe-solid:#2F57B9}
+pw-element-item[element="sombrio"]{--pwe-solid:#424865}
+pw-element-item[element="aco"]{--pwe-solid:#557F89}
+pw-element-item[element="fada"]{--pwe-solid:#CF7DA3}
+pw-element-item[element="normal"]{--pwe-solid:#A0A194}
 pw-element-item:not([disabled])>pw-card:hover .pwe-icon,pw-element-item[state="hover"] .pwe-icon{transform:scale(1.08)}
 pw-element-item[selected] .pwe-icon,pw-element-item[state="selected"] .pwe-icon{transform:scale(1.08);filter:drop-shadow(0 0 6px var(--pw-glow))}
 

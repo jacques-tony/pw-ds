@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.208.0 — 2026-12-15
+
+### Adicionado
+- `pw-element-item` ganha `appearance="solid"`: pinta o item só com a cor sólida do elemento (sem a textura de fundo), sempre preenchido e no mesmo tamanho. Nova seção "Sólido" no storybook.
+
 ## 0.207.2
 
 - `pw-search`: o atalho (`.pws-kbd`) sem tecla definida ficava visível como uma caixinha vazia; agora some quando está `hidden`.
