@@ -8247,7 +8247,7 @@ customElements.define('pw-party',PWParty);
 (function(){/* tema global: padrão (sem atributo) ou clássico (html[data-pw-theme="classico"]); paleta do padrão: azul (sem atributo) ou preta (html[data-pw-palette="preto"]).
    O seletor do storybook (#dsVer: padrao | preto | classico) e Opções › Interface › Tema de cor trocam e guardam a escolha. */
   var KEY='pwds-tema',PKEY='pwds-paleta',h=document.documentElement;
-  function redraw(){document.querySelectorAll('pw-card').forEach(c=>{c._w=0;if(c._frameRender)try{c._frameRender()}catch(e){}});window.dispatchEvent(new Event('resize'))}
+  function redraw(){document.querySelectorAll('pw-card').forEach(c=>{c._w=0;if(c._frameRender)try{c.render?c.render():c._frameRender()}catch(e){}});window.dispatchEvent(new Event('resize'))}
   function sync(){var s=document.getElementById('dsVer'),cl=h.getAttribute('data-pw-theme')==='classico',pr=h.getAttribute('data-pw-palette')==='preto',v=cl?'classico':pr?'preto':'padrao';if(s&&s.value!==v)s.value=v;
     document.querySelectorAll('pw-widget-options').forEach(o=>{if(o._v){o._v.palette=pr?'Preto':'Azul';var b=o.querySelector('.pwop-sel[data-k="palette"]');if(b){b.setAttribute('data-v',o._v.palette);var l=b.querySelector('.pwbt-label');if(l)l.textContent=o._v.palette}}})}
   function palette(p){p=p==='preto'?'preto':'azul';if(p==='preto')h.setAttribute('data-pw-palette','preto');else h.removeAttribute('data-pw-palette');try{localStorage.setItem(PKEY,p)}catch(e){}redraw();sync();

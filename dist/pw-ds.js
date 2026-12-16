@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.208.2 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.208.3 — https://github.com/jacques-tony/pw-ds */
 (function(){
 if(window.PWDS&&window.PWDS.version)return;
 /* estilos embutidos: basta este <script> (funciona também em páginas que não podem carregar CSS externo) */
@@ -1488,7 +1488,7 @@ customElements.define('pw-party',PWParty);
 (function(){/* tema global: padrão (sem atributo) ou clássico (html[data-pw-theme="classico"]); paleta do padrão: azul (sem atributo) ou preta (html[data-pw-palette="preto"]).
    O seletor do storybook (#dsVer: padrao | preto | classico) e Opções › Interface › Tema de cor trocam e guardam a escolha. */
   var KEY='pwds-tema',PKEY='pwds-paleta',h=document.documentElement;
-  function redraw(){document.querySelectorAll('pw-card').forEach(c=>{c._w=0;if(c._frameRender)try{c._frameRender()}catch(e){}});window.dispatchEvent(new Event('resize'))}
+  function redraw(){document.querySelectorAll('pw-card').forEach(c=>{c._w=0;if(c._frameRender)try{c.render?c.render():c._frameRender()}catch(e){}});window.dispatchEvent(new Event('resize'))}
   function sync(){var s=document.getElementById('dsVer'),cl=h.getAttribute('data-pw-theme')==='classico',pr=h.getAttribute('data-pw-palette')==='preto',v=cl?'classico':pr?'preto':'padrao';if(s&&s.value!==v)s.value=v;
     document.querySelectorAll('pw-widget-options').forEach(o=>{if(o._v){o._v.palette=pr?'Preto':'Azul';var b=o.querySelector('.pwop-sel[data-k="palette"]');if(b){b.setAttribute('data-v',o._v.palette);var l=b.querySelector('.pwbt-label');if(l)l.textContent=o._v.palette}}})}
   function palette(p){p=p==='preto'?'preto':'azul';if(p==='preto')h.setAttribute('data-pw-palette','preto');else h.removeAttribute('data-pw-palette');try{localStorage.setItem(PKEY,p)}catch(e){}redraw();sync();
@@ -3376,5 +3376,5 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
  var oConf=P.confirm;P.confirm=function(){this._ok=1;var r=oConf.apply(this,arguments);if(!this.hidden)this._ok=0;return r};
  P.close=function(){clearInterval(this._wt2);if(this.hasAttribute('full')&&!this._ok&&this._init0)this._applyS(this._init0);this._ok=0;var r=oClose.apply(this,arguments);this.removeAttribute('full');return r};
 })();
-window.PWDS=Object.assign(window.PWDS||{},{version:"0.208.2"});
+window.PWDS=Object.assign(window.PWDS||{},{version:"0.208.3"});
 })();
