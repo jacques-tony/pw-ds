@@ -27,6 +27,11 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.208.1 — 2026-12-16
+
+### Corrigido
+- `pw-button` no tema padrão: os efeitos (anel, brilho, varredura e partículas) eram sempre escondidos, mesmo com `fx` ligado. Agora continuam desligados por padrão, mas aparecem quando `fx` é informado (`sparkle`, `glow` ou `particles`).
+
 ## 0.208.0 — 2026-12-15
 
 ### Adicionado
