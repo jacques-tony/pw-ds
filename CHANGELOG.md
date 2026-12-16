@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.209.0
+- `pw-card` no tema padrão: card primary ou secondary com `tone` (ex.: `tone="brand" appearance="outline"`) volta a ter interação com brilho na borda, na cor do tom. Brilha no hover com `interactive` ou com o novo `glow="hover"` (para cards que não são clicáveis) e fica fixo com `selected` ou `glow="on"`; `glow="false"` desliga. Exemplos na seção Outline.
+
 ## 0.208.3
 - `pw-card` com `bg-image`: a imagem de fundo sumia quando o tema ou a paleta redesenhava as molduras (o redesenho chamava só a moldura). Agora o redesenho chama `render()`, que refaz moldura e imagem.
 
