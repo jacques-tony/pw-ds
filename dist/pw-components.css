@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.208.1 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.208.2 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -2249,6 +2249,14 @@ html:not([data-pw-theme="classico"]) pw-button:is([fx="sparkle"],[fx="glow"])[fx
 html:not([data-pw-theme="classico"]) pw-button[fx="sparkle"][fx] .pwbt-sweep[class]{display:block!important}
 html:not([data-pw-theme="classico"]) pw-button:is([fx="sparkle"],[fx="particles"])[fx] .pwbt-parts[class]{display:block!important}
 html:not([data-pw-theme="classico"]) pw-button:is([fx="sparkle"],[fx="glow"])[fx]:not([disabled]):not([loading])>button:is(:hover,:focus-visible)[type],html:not([data-pw-theme="classico"]) pw-button:is([fx="sparkle"],[fx="glow"])[fx][state="hover"]>button[type]{box-shadow:0 0 var(--fx-glow) color-mix(in srgb,var(--fx-color) calc(var(--fx-glow-opacity) * 100%),transparent)!important}
+/* tema padrão: cores dos efeitos com os tokens do tema (0.208.2) — anel afastado 3px do botão e brilho em --pw-accent-active com pico --pw-white; partículas --pw-white com halo --pw-accent-active, nascem na borda de cima e sobem sobre o fundo escuro */
+html:not([data-pw-theme="classico"]) pw-button[fx]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--fx-color:var(--pw-accent-active);--fx-particle-color:var(--pw-accent-active);--fx-glow:16px;--fx-glow-opacity:.6;--fx-sweep-opacity:.8}
+html:not([data-pw-theme="classico"]) pw-button[fx][variant="danger"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--fx-color:var(--pw-status-danger);--fx-particle-color:var(--pw-status-danger)}
+html:not([data-pw-theme="classico"]) pw-button[fx][variant="success"]:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--fx-color:var(--pw-status-hp);--fx-particle-color:var(--pw-status-hp)}
+html:not([data-pw-theme="classico"]) pw-button[fx]:is(:not([variant]),[variant="primary"]):not([appearance="outline"]):not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){--b-h:var(--pw-btn-primary-bg)}
+html:not([data-pw-theme="classico"]) pw-button[fx] .pwbt-ring:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){inset:-5px;padding:2px;border-radius:calc(var(--brad) + 5px);background:conic-gradient(from var(--fx-a,0deg),transparent 0 45%,var(--fx-color) 68%,var(--pw-white) 80%,var(--fx-color) 92%,transparent 100%)}
+html:not([data-pw-theme="classico"]) pw-button[fx] .pwbt-parts i:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){bottom:calc(100% - 2px);background:var(--pw-white);box-shadow:0 0 4px var(--fx-color),0 0 8px var(--fx-color)}
+html:not([data-pw-theme="classico"]) pw-button[fx] .pwbt-parts i.st:not(:is([data-pw-theme="mewtwo"],[theme="mewtwo"],[data-pw-theme="classico"],[theme="classico"]) *):not(:is([theme="mewtwo"],[theme="classico"])){background:var(--pw-white);box-shadow:none;filter:drop-shadow(0 0 3px var(--fx-color)) drop-shadow(0 0 1px var(--fx-color))}
 
 
 /* tema Mewtwo continua na versão 1 dentro da v2 */

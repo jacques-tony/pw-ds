@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.208.2
+- `pw-button` com `fx` no tema padrão: efeitos com os tokens do tema e mais contraste. Anel afastado 3px do botão com `--pw-accent-active` e pico `--pw-white`; brilho externo `--pw-accent-active`; partículas e estrelas `--pw-white` com halo `--pw-accent-active`, saindo da borda de cima sobre o fundo; faixa de luz mais forte; o primário mantém `--pw-btn-primary-bg` no hover para a faixa aparecer. Danger e success usam `--pw-status-danger` e `--pw-status-hp`.
+
 ## 0.208.1 — 2026-12-16
 
 ### Corrigido
