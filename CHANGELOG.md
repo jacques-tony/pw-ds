@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.210.0
+- Ícones: o atributo `icon` (e `icon-end`) aceita também o endereço de uma imagem (qualquer valor com `/`, `.` ou `:`), além dos nomes de ícone. Vale para `pw-button` e todos os componentes que usam `pwIcon` — ex.: `<pw-button icon="img/coroa.webp">Ser Premium</pw-button>`.
+
 ## 0.209.0
 - `pw-card` no tema padrão: card primary ou secondary com `tone` (ex.: `tone="brand" appearance="outline"`) volta a ter interação com brilho na borda, na cor do tom. Brilha no hover com `interactive` ou com o novo `glow="hover"` (para cards que não são clicáveis) e fica fixo com `selected` ou `glow="on"`; `glow="false"` desliga. Exemplos na seção Outline.
 
