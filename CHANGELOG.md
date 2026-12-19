@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.211.0
+- `pw-pagination variant="dots"`: slider de carrossel — setas que dão a volta e um ponto por página; o atual vira pílula na cor de destaque (`--pw-text-accent`). Mesmo evento `change` com `detail.page`.
+
 ## 0.210.0
 - Ícones: o atributo `icon` (e `icon-end`) aceita também o endereço de uma imagem (qualquer valor com `/`, `.` ou `:`), além dos nomes de ícone. Vale para `pw-button` e todos os componentes que usam `pwIcon` — ex.: `<pw-button icon="img/coroa.webp">Ser Premium</pw-button>`.
 

@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.210.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.211.0 — https://github.com/jacques-tony/pw-ds */
 @import url("https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap");
 :root{
   --f-display:"Cinzel", "Trajan Pro", Georgia, serif;
@@ -1018,6 +1018,16 @@ pw-pagination button:focus-visible{outline:2px solid var(--pw-focus-ring);outlin
 pw-pagination button[aria-current="page"]{color:var(--pw-on-metal);background:linear-gradient(180deg,var(--pw-metal-0),var(--pw-metal-1));border-color:var(--pw-filament);box-shadow:0 0 10px -2px var(--pw-glow-soft)}
 pw-pagination button:disabled{opacity:.35;cursor:not-allowed}
 pw-pagination button svg{width:14px;height:14px}
+/* pw-pagination variant="dots": slider/carrossel (setas + pontos; o atual vira uma pílula na cor de destaque; as setas dão a volta) */
+pw-pagination[variant="dots"] nav{gap:var(--pw-space-2);flex-wrap:nowrap}
+pw-pagination[variant="dots"] .pwpg-dots{display:flex;align-items:center;gap:2px;height:24px;padding:0 5px;box-sizing:border-box;border-radius:var(--pw-radius-md,8px);background:color-mix(in srgb,var(--pw-surface-panel) 78%,transparent)}
+pw-pagination[variant="dots"] nav>button.pwpg-arrow{min-width:24px!important;width:24px;height:24px!important;padding:0!important}
+pw-pagination[variant="dots"] nav>button.pwpg-arrow svg{width:12px;height:12px}
+pw-pagination[variant="dots"] .pwpg-dots>button.pwpg-dot{position:relative;min-width:0!important;width:14px;height:14px!important;padding:0!important;margin:0;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer;transition:width .2s}
+pw-pagination[variant="dots"] .pwpg-dots>button.pwpg-dot::before{content:'';position:absolute;left:4px;top:4px;width:6px;height:6px;border-radius:3px;background:var(--pw-text-hint);transition:width .2s,background-color .15s}
+pw-pagination[variant="dots"] .pwpg-dots>button.pwpg-dot:hover::before{background:var(--pw-text-muted)}
+pw-pagination[variant="dots"] .pwpg-dots>button.pwpg-dot[aria-current="page"]{width:20px;cursor:default}
+pw-pagination[variant="dots"] .pwpg-dots>button.pwpg-dot[aria-current="page"]::before{width:12px;background:var(--pw-text-accent)}
 pw-pagination .pwpg-gap{min-width:20px;text-align:center;color:var(--pw-text-muted);font-size:var(--pw-font-size-sm)}
 pw-pagination[size="sm"] button{min-width:26px;height:26px;font-size:var(--pw-font-size-2xs)}
 
