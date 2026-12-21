@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.212.0
+- `pw-pagination variant="dots" arrows="false"`: mostra só os pontos (para carrosséis com as setas fora do indicador, nas extremidades).
+
 ## 0.211.0
 - `pw-pagination variant="dots"`: slider de carrossel — setas que dão a volta e um ponto por página; o atual vira pílula na cor de destaque (`--pw-text-accent`). Mesmo evento `change` com `detail.page`.
 

@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.211.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.212.0 — https://github.com/jacques-tony/pw-ds */
 (function(){
 if(window.PWDS&&window.PWDS.version)return;
 /* estilos embutidos: basta este <script> (funciona também em páginas que não podem carregar CSS externo) */
@@ -749,7 +749,7 @@ function pwToast(message,o){o=o||{};var reg=document.querySelector('.pw-toast-re
 /* ===================== dados e listas ===================== */
 /* ---------- pw-pagination ---------- */
 class PWPagination extends HTMLElement{
-  static get observedAttributes(){return ['page','total','siblings','variant']}
+  static get observedAttributes(){return ['page','total','siblings','variant','arrows']}
   connectedCallback(){if(!this._init){this._init=true;this.addEventListener('click',e=>{var b=e.target.closest('button[data-p]');if(!b||b.disabled)return;this.go(+b.dataset.p)})}this.update()}
   attributeChangedCallback(){if(this._init)this.update()}
   get page(){return Math.max(1,Math.round(pwNum(this,'page',1)))}
@@ -758,7 +758,7 @@ class PWPagination extends HTMLElement{
   update(){var t=Math.max(1,Math.round(pwNum(this,'total',1))),p=Math.min(this.page,t),s=Math.round(pwNum(this,'siblings',1)),list=[];
     if(this.getAttribute('variant')==='dots'){var icd=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="'+PW_FILL[n]+'"/></svg>',lb=this.getAttribute('label')||'Slides',d='';
       for(var k=1;k<=t;k++)d+='<button type="button" class="pwpg-dot" data-p="'+k+'"'+(k===p?' aria-current="page"':'')+' aria-label="'+pwEsc(lb)+' '+k+' de '+t+'"></button>';
-      this.innerHTML='<nav aria-label="'+pwEsc(lb)+'"><button type="button" class="pwpg-arrow" data-p="'+(p>1?p-1:t)+'" aria-label="Anterior">'+icd('chevron-left')+'</button><span class="pwpg-dots">'+d+'</span><button type="button" class="pwpg-arrow" data-p="'+(p<t?p+1:1)+'" aria-label="Próximo">'+icd('chevron-right')+'</button></nav>';return}
+      var ar=this.getAttribute('arrows')!=='false';this.innerHTML='<nav aria-label="'+pwEsc(lb)+'">'+(ar?'<button type="button" class="pwpg-arrow" data-p="'+(p>1?p-1:t)+'" aria-label="Anterior">'+icd('chevron-left')+'</button>':'')+'<span class="pwpg-dots">'+d+'</span>'+(ar?'<button type="button" class="pwpg-arrow" data-p="'+(p<t?p+1:1)+'" aria-label="Próximo">'+icd('chevron-right')+'</button>':'')+'</nav>';return}
     for(var i=1;i<=t;i++){if(i===1||i===t||(i>=p-s&&i<=p+s))list.push(i);else if(list[list.length-1]!=='…')list.push('…')}
     var ic=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="'+PW_FILL[n]+'"/></svg>';
     this.innerHTML='<nav aria-label="'+pwEsc(this.getAttribute('label')||'Paginação')+'"><button type="button" data-p="'+(p-1)+'" aria-label="Página anterior"'+(p<=1?' disabled':'')+'>'+ic('chevron-left')+'</button>'+
@@ -3379,5 +3379,5 @@ document.addEventListener('click',e=>{var b=e.target.closest&&e.target.closest('
  var oConf=P.confirm;P.confirm=function(){this._ok=1;var r=oConf.apply(this,arguments);if(!this.hidden)this._ok=0;return r};
  P.close=function(){clearInterval(this._wt2);if(this.hasAttribute('full')&&!this._ok&&this._init0)this._applyS(this._init0);this._ok=0;var r=oClose.apply(this,arguments);this.removeAttribute('full');return r};
 })();
-window.PWDS=Object.assign(window.PWDS||{},{version:"0.211.0"});
+window.PWDS=Object.assign(window.PWDS||{},{version:"0.212.0"});
 })();
