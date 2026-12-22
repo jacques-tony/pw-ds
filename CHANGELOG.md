@@ -27,6 +27,12 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.213.0
+- `pw-icon`: passa a usar a biblioteca nova (Line Icon Pack) sempre que o ícone existe nela. Antes o componente desenhava o ícone antigo mesmo no tema padrão. O tema clássico não muda.
+- `pw-icon filled`: versão cheia do ícone (estrelas de nível, moeda, estado ligado).
+- `pw-pagination`: setas com os ícones da biblioteca nova.
+- Line Icon Pack: 26 ícones novos: bar-chart, bell, calendar, card, check-circle, external, filter, gamepad, gift, grid, keyboard, login, logout, mail, monitor, more-horizontal, rotate-cw, scroll, shield, shop, sliders, sort, target, trophy, user-plus, volume.
+
 ## 0.212.0
 - `pw-pagination variant="dots" arrows="false"`: mostra só os pontos (para carrosséis com as setas fora do indicador, nas extremidades).
 
