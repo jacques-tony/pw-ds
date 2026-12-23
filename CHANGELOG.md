@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.214.0
+- Ícones `sword`, `skull` e `info` redesenhados no traço da biblioteca nova (Line Icon Pack não tem equivalentes): contorno e versão cheia. Valem em `pw-icon`, botões, menus e abas.
+
 ## 0.213.0
 - `pw-icon`: passa a usar a biblioteca nova (Line Icon Pack) sempre que o ícone existe nela. Antes o componente desenhava o ícone antigo mesmo no tema padrão. O tema clássico não muda.
 - `pw-icon filled`: versão cheia do ícone (estrelas de nível, moeda, estado ligado).
