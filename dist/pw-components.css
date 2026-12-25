@@ -1,4 +1,4 @@
-/*! Poke World Design System v0.214.0 — https://github.com/jacques-tony/pw-ds */
+/*! Poke World Design System v0.215.0 — https://github.com/jacques-tony/pw-ds */
 
 .pw-c-highlight{color:var(--pw-color-highlight)}.pw-c-next{color:var(--pw-color-next)}.pw-c-aura{color:var(--pw-color-aura)}.pw-c-alert{color:var(--pw-color-alert)}
 .pw-c-success{color:var(--pw-status-success)}.pw-c-warning{color:var(--pw-status-warning)}.pw-c-error{color:var(--pw-status-error)}.pw-c-info{color:var(--pw-status-info)}
@@ -401,6 +401,15 @@ pw-badge[tone="success"]{--b-light:var(--pw-tone-success-light);--b-base:var(--p
 pw-badge[tone="warning"]{--b-light:var(--pw-tone-warning-light);--b-base:var(--pw-tone-warning-base);--b-dark:var(--pw-tone-warning-dark)}
 pw-badge[tone="error"]  {--b-light:var(--pw-tone-error-light);--b-base:var(--pw-tone-error-base);--b-dark:var(--pw-tone-error-dark)}
 pw-badge[tone="new"]    {--b-light:var(--pw-tone-new-light);--b-base:var(--pw-tone-new-base);--b-dark:var(--pw-tone-new-dark)}
+/* dot: pílula neutra com um ponto na cor do estado, para informar sem pintar a badge inteira */
+pw-badge[dot]{--b-dot:var(--pw-tone-success-metal-1);gap:var(--pw-space-1);padding:0 calc(var(--bpx) + var(--pw-space-1));border-radius:var(--pw-radius-full);color:var(--pw-text-primary);text-shadow:none;
+  background:color-mix(in srgb,var(--pw-surface-base) 78%,transparent);border-color:color-mix(in srgb,var(--pw-white) 16%,transparent);box-shadow:none}
+pw-badge[dot]::before{content:"";flex:none;width:calc(var(--bh) / 3);height:calc(var(--bh) / 3);border-radius:50%;background:var(--b-dot)}
+pw-badge[dot="neutral"]{--b-dot:var(--pw-text-muted)}
+pw-badge[dot="info"]{--b-dot:var(--pw-tone-info-light)}
+pw-badge[dot="warning"]{--b-dot:var(--pw-tone-warning-base)}
+pw-badge[dot="error"]{--b-dot:var(--pw-tone-error-base)}
+pw-badge[dot="brand"]{--b-dot:var(--pw-metal-1)}
 
 /* ===================== COMPONENT: pw-button ===================== */
 /* referência: Adobe Spectrum (accent/primary/secondary/negative · fill/outline · sm–xl · pending)

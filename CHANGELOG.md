@@ -27,6 +27,9 @@ Todas as mudanças da biblioteca. Formato: [Keep a Changelog](https://keepachang
 
 
 
+## 0.215.0
+- `pw-badge`: novo atributo `dot` (`success` · `warning` · `error` · `info` · `brand` · `neutral`). Pílula neutra com um ponto na cor do estado, para informar sem pintar a badge inteira.
+
 ## 0.214.0
 - Ícones `sword`, `skull` e `info` redesenhados no traço da biblioteca nova (Line Icon Pack não tem equivalentes): contorno e versão cheia. Valem em `pw-icon`, botões, menus e abas.
 

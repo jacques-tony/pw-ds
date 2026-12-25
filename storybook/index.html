@@ -677,6 +677,15 @@ pw-badge[tone="success"]{--b-light:var(--pw-tone-success-light);--b-base:var(--p
 pw-badge[tone="warning"]{--b-light:var(--pw-tone-warning-light);--b-base:var(--pw-tone-warning-base);--b-dark:var(--pw-tone-warning-dark)}
 pw-badge[tone="error"]  {--b-light:var(--pw-tone-error-light);--b-base:var(--pw-tone-error-base);--b-dark:var(--pw-tone-error-dark)}
 pw-badge[tone="new"]    {--b-light:var(--pw-tone-new-light);--b-base:var(--pw-tone-new-base);--b-dark:var(--pw-tone-new-dark)}
+/* dot: pílula neutra com um ponto na cor do estado, para informar sem pintar a badge inteira */
+pw-badge[dot]{--b-dot:var(--pw-tone-success-metal-1);gap:var(--pw-space-1);padding:0 calc(var(--bpx) + var(--pw-space-1));border-radius:var(--pw-radius-full);color:var(--pw-text-primary);text-shadow:none;
+  background:color-mix(in srgb,var(--pw-surface-base) 78%,transparent);border-color:color-mix(in srgb,var(--pw-white) 16%,transparent);box-shadow:none}
+pw-badge[dot]::before{content:"";flex:none;width:calc(var(--bh) / 3);height:calc(var(--bh) / 3);border-radius:50%;background:var(--b-dot)}
+pw-badge[dot="neutral"]{--b-dot:var(--pw-text-muted)}
+pw-badge[dot="info"]{--b-dot:var(--pw-tone-info-light)}
+pw-badge[dot="warning"]{--b-dot:var(--pw-tone-warning-base)}
+pw-badge[dot="error"]{--b-dot:var(--pw-tone-error-base)}
+pw-badge[dot="brand"]{--b-dot:var(--pw-metal-1)}
 
 /* ===================== COMPONENT: pw-button ===================== */
 /* referência: Adobe Spectrum (accent/primary/secondary/negative · fill/outline · sm–xl · pending)
@@ -6055,6 +6064,7 @@ main#main{width:100%;box-sizing:border-box}
   <div class="canvas" style="display:grid;gap:18px">
     <div class="row" style="gap:10px"><pw-badge tone="success" icon="check">Concluída</pw-badge><pw-badge tone="warning" icon="warning">PP baixo</pw-badge><pw-badge tone="error">Desmaiado</pw-badge><pw-badge tone="new">Novo</pw-badge><pw-badge tone="brand" icon="boost">+12</pw-badge><pw-badge tone="info">Tutorial</pw-badge><pw-badge>Comum</pw-badge><pw-badge tone="neutral" icon="fogo">Fogo</pw-badge></div>
     <div class="row" style="gap:10px"><pw-badge appearance="outline" tone="success" icon="check">Concluída</pw-badge><pw-badge appearance="outline" tone="warning" icon="warning">PP baixo</pw-badge><pw-badge appearance="outline" tone="error">Desmaiado</pw-badge><pw-badge appearance="outline" tone="new">Novo</pw-badge><pw-badge appearance="outline" tone="brand" icon="boost">+12</pw-badge><pw-badge appearance="outline" tone="info">Tutorial</pw-badge><pw-badge appearance="outline">Comum</pw-badge><pw-badge appearance="outline" icon="fogo">Fogo</pw-badge></div>
+    <div class="row" style="gap:10px"><pw-badge dot="success">17/30 online</pw-badge><pw-badge dot="warning">Ausente</pw-badge><pw-badge dot="error">Em batalha</pw-badge><pw-badge dot="info">Na torre</pw-badge><pw-badge dot="brand">Líder</pw-badge><pw-badge dot="neutral">Offline</pw-badge><pw-badge dot="success" size="sm">17/30 online</pw-badge></div>
   </div>
   <div class="canvas" data-pw-theme="mewtwo" style="display:grid;gap:18px">
     <div class="row" style="gap:10px"><pw-badge tone="brand" icon="limit-break">Limit Break</pw-badge><pw-badge>Neutro</pw-badge><pw-badge tone="success" icon="check">Sucesso</pw-badge><pw-badge tone="error" icon="close">Falhou</pw-badge></div>
